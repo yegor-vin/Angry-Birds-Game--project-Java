@@ -1,12 +1,10 @@
 package objects;
 
-import javafx.scene.canvas.GraphicsContext;
-import javafx.scene.paint.Color;
+/*import javafx.scene.canvas.GraphicsContext;
+import javafx.scene.paint.Color;*/
 import objects.GameObject;
 import levels.Level;
 
-import java.util.ArrayList;
-import java.util.List;
 
 
 import abilityStrategy.AbilityStrategy;
@@ -18,6 +16,7 @@ public abstract class Bird extends GameObject {
     private double velocityX = 0;
     private double velocityY = 0;
     private boolean isLaunched = false;
+    private boolean canBeLaunched = true;
     protected boolean abilityUsed = false;
 
     public Bird(double x, double y, double width, double height, double mass, AbilityStrategy strategy, Level level) {
@@ -51,6 +50,14 @@ public abstract class Bird extends GameObject {
     public void launch() {
         this.isLaunched = true;
     }
+    
+    public boolean canBeLaunched() {
+        return canBeLaunched;
+    }
+
+    public void setCanBeLaunched(boolean canBeLaunched) {
+        this.canBeLaunched = canBeLaunched;
+    }
 
     public boolean getAbilityUse() {
         return this.abilityUsed;
@@ -64,10 +71,15 @@ public abstract class Bird extends GameObject {
         return this.currentLevel;
     }
 
-    public void useAbility() {
-        this.abilityUsed = true;
-        strategy.useAbility(this);
+    public void cantBeLaunched() {
+        this.canBeLaunched = false;
     }
 
+    public AbilityStrategy getStrategy() {
+        return this.strategy;
+    }
+
+    public void useAbility() {
+    }
 
 }

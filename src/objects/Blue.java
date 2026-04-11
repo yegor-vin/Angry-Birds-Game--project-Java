@@ -5,9 +5,6 @@ import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
 import levels.Level;
 
-import java.util.Collections;
-import java.util.List;
-import java.util.ArrayList;
 
 
 public class Blue extends Bird {
@@ -17,6 +14,13 @@ public class Blue extends Bird {
         super(x, y, width, height, mass, strategy, level);
         image = new Image(getClass().getResourceAsStream("/images/blue.png"));
 
+    }
+
+    @Override
+    public void useAbility() {
+        if (!getAbilityUse()) {
+            getStrategy().useAbility(this);
+        }
     }
 
 

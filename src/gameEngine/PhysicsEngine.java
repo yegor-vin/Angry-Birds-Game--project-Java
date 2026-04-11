@@ -27,9 +27,11 @@ public class PhysicsEngine {
             applyGravity(bird);
 
             if (bird.getY() + bird.getHeight() >= level.getGroundLevel()) {
+                bird.setAbilityUse();
                 bird.setY(level.getGroundLevel() - bird.getHeight());
                 bird.setVelocityY(bird.getVelocityY() * -0.3); // Bounce
                 bird.setVelocityX(bird.getVelocityX() * 0.95); // Friction
+
 
                 // Finalize stop
                 if (Math.abs(bird.getVelocityX()) < 5) bird.setVelocityX(0);
@@ -65,17 +67,16 @@ public class PhysicsEngine {
 
             boolean hasSupport = false;
 
-            // Check if object is on the ground
+
             if (obj.getY() + obj.getHeight() >= level.getGroundLevel() - 1) {
                 hasSupport = true;
             } else {
-                // Check if supported by another (living) object
+
                 for (GameObject other : dynamicObjects) {
                     if (obj == other) continue;
                     if (other instanceof Obstacle && ((Obstacle) other).isDead()) continue;
                     if (other instanceof Pig && ((Pig) other).isDead()) continue;
 
-                    // If 'other' is directly below 'obj'
                     if (Math.abs(obj.getX() - other.getX()) < Math.max(obj.getWidth(), other.getWidth()) &&
                         Math.abs((obj.getY() + obj.getHeight()) - other.getY()) < 5) {
                         hasSupport = true;
@@ -84,7 +85,7 @@ public class PhysicsEngine {
                 }
             }
 
-            // If no support, fall
+
             if (!hasSupport) {
                 obj.setY(obj.getY() + 80 * deltaTime);
             }

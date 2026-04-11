@@ -68,8 +68,8 @@ public class Slingshot {
             dy *= scale;
         }
 
-        currentX = dx +restX;
-        currentY = dy +restY;
+        currentX = dx + restX;
+        currentY = dy + restY;
 
         loadedBird.setX(currentX);
         loadedBird.setY(currentY);

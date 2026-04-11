@@ -148,7 +148,7 @@ public class Game extends Application  {
 
         if (currentBird != null) {
             if (currentBird.getIsLaunched()) {
-                 // Check if the bird has effectively stopped moving
+
                 boolean isStopped = Math.abs(currentBird.getVelocityX()) < 1.0 && Math.abs(currentBird.getVelocityY()) < 1.0;
                 if (isStopped) {
                     currentBird = currentLevel.nextBird();
@@ -171,9 +171,8 @@ public class Game extends Application  {
         slingshot.onMouseReleased();
     }
 
-    public void onAbilityClick(double x, double y) {
-        if(!currentBird.getAbilityUse() && currentBird.getIsLaunched()) {
-            currentBird.useAbility();
-        }
+    public Bird getCurrentBird() {
+        return currentBird;
     }
+
 }

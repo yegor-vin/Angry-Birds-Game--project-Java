@@ -57,12 +57,23 @@ public abstract class Level {
     }
 
     public boolean checkLoseCondition() {
-        return currentBirdIndex >= birds.size() && !checkWinCondition();
+        int launchableBirdsCount = 0;
+        for (Bird bird : birds) {
+            if (bird.canBeLaunched()) {
+                launchableBirdsCount++;
+            }
+        }
+        return currentBirdIndex >= getBirds().size() - 1 && currentBirdIndex >= launchableBirdsCount && !checkWinCondition();
     }
 
     public Bird nextBird() {
-        if (currentBirdIndex < birds.size()) {
-            return birds.get(currentBirdIndex++);
+        while (currentBirdIndex < birds.size()) {
+            Bird next = birds.get(currentBirdIndex);
+            currentBirdIndex++;
+
+            if (next.canBeLaunched()) {
+                return next;
+            }
         }
         return null;
     }

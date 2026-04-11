@@ -32,6 +32,10 @@ public class Level1 extends Level {
 
         for (int i = 0; i < numberOfObstacles; i++) {
             getObstacles().add(new Obstacle((700), (840 - 90 * i), 10, 90, "Glass", 1.5));
+            if (i > 2) {
+                getObstacles().add(new Obstacle((1000), (840 - 90 * i), 10, 90, "Glass", 1.5));
+
+            }
 
         }
     }
