@@ -1,0 +1,11 @@
+[core]
+	repositoryformatversion = 0
+	filemode = false
+	bare = true
+	symlinks = false
+	ignorecase = true
+[remote "origin"]
+	url = https://github.com/Yegor-Vinnyk/OOP--java-game.git
+[remote "target"]
+	url = https://github.com/OOP-FIIT/oop-2026-ut-9-j-abrahoim-Yegor-Vinnyk.git
+	fetch = +refs/heads/*:refs/remotes/target/*
