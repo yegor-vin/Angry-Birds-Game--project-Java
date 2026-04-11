@@ -36,6 +36,8 @@ public class PauseOverlay extends StackPane {
         });
 
         exitButton.setOnMouseClicked(e -> {
+            hide();
+
             game.exitLevel();
         });
 

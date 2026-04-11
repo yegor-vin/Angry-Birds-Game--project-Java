@@ -1,6 +1,7 @@
 package gameEngine;
 
 import javafx.animation.AnimationTimer;
+import javafx.animation.PauseTransition;
 import javafx.application.Application;
 import javafx.stage.Stage;
 import javafx.scene.Scene;
@@ -11,6 +12,7 @@ import javafx.scene.layout.Pane;
 import gameInterface.GameScreen;
 import gameInterface.MenuScreen;
 import gameInterface.LevelScreen;
+import javafx.util.Duration;
 import levels.Level;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
@@ -19,6 +21,7 @@ import objects.Bird;
 import gameEngine.InputHandler;
 import gameEngine.PhysicsEngine;
 import objects.Slingshot;
+import gameInterface.WinScreen;
 
 
 
@@ -33,6 +36,7 @@ public class Game extends Application  {
     private Slingshot slingshot;
     private StackPane root;
     private Pane currentScreen;
+    private PauseTransition pause;
 
 
     @Override
@@ -50,6 +54,8 @@ public class Game extends Application  {
         inputHandler = new InputHandler(canvas, this);
         slingshot = new Slingshot(430, 930, 100, 150);
         physicsEngine = new PhysicsEngine();
+        pause = new PauseTransition(Duration.seconds(1));
+
 
 
         stage.setTitle("Angry Birds");
@@ -118,7 +124,7 @@ public class Game extends Application  {
     }
 
     public void setLevel1() {
-        this.currentLevel = new Level1(3, 1, 5);
+        this.currentLevel = new Level1(3, 1, 5, this);
         currentLevel.setSlingshot(slingshot);
         currentLevel.initLevel();
         currentBird = currentLevel.nextBird();
@@ -151,6 +157,13 @@ public class Game extends Application  {
 
                 boolean isStopped = Math.abs(currentBird.getVelocityX()) < 1.0 && Math.abs(currentBird.getVelocityY()) < 1.0;
                 if (isStopped) {
+                    if (currentLevel.checkWinCondition()) {
+
+                        pause.setOnFinished(event -> {
+                            setWinScreen();
+                        });;
+                        pause.play();
+                    }
                     currentBird = currentLevel.nextBird();
                     slingshot.setBird(currentBird);
                 }
@@ -174,5 +187,12 @@ public class Game extends Application  {
     public Bird getCurrentBird() {
         return currentBird;
     }
+
+    public void setWinScreen() {
+        setScreen(new WinScreen(this));
+
+    }
+
+
 
 }

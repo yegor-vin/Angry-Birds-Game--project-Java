@@ -22,7 +22,6 @@ public class PhysicsEngine {
     }
 
     public void update(Bird bird, Level level) {
-        // First, handle the bird's physics
         if (bird != null && bird.getIsLaunched()) {
             applyGravity(bird);
 

@@ -5,6 +5,7 @@ import objects.Blue;
 import objects.Obstacle;
 import objects.Pig;
 import abilityStrategy.SplitStrategy;
+import gameEngine.Game;
 
 
 public class Level1 extends Level {
@@ -12,7 +13,8 @@ public class Level1 extends Level {
     private int numberOfPigs;
     private int numberOfObstacles;
 
-    public Level1(int numberOfBirds, int numberOfPigs, int numberOfObstacles) {
+    public Level1(int numberOfBirds, int numberOfPigs, int numberOfObstacles, Game game) {
+        super(game);
         this.numberOfBirds = numberOfBirds;
         this.numberOfPigs = numberOfPigs;
         this.numberOfObstacles = numberOfObstacles;

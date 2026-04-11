@@ -9,6 +9,7 @@ import objects.Pig;
 import objects.Obstacle;
 import javafx.scene.canvas.GraphicsContext;
 import objects.Slingshot;
+import gameEngine.Game;
 
 public abstract class Level {
 
@@ -20,14 +21,16 @@ public abstract class Level {
     private double groundLevel = 940;
     private Slingshot slingshot;
     private List<Bird> newBirds = new ArrayList<>();
+    private Game game;
 
 
-    public Level() {
+    public Level(Game game) {
         birds = new ArrayList<>();
         pigs = new ArrayList<>();
         obstacles = new ArrayList<>();
         score = 0;
         currentBirdIndex = 0;
+        this.game = game;
     }
 
     public void update(PhysicsEngine physicsEngine) {
@@ -43,6 +46,7 @@ public abstract class Level {
 
         pigs.removeIf(pig -> pig.isDead());
         obstacles.removeIf(obstacle -> obstacle.isDead());
+
     }
 
 

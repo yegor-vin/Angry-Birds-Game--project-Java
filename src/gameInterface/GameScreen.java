@@ -4,7 +4,6 @@ import javafx.scene.control.Button;
 import javafx.scene.layout.Pane;
 import javafx.scene.shape.SVGPath;
 import javafx.scene.paint.Color;
-import gameInterface.PauseOverlay;
 import gameEngine.Game;
 
 
@@ -39,7 +38,7 @@ public class GameScreen extends Pane {
         getChildren().addAll(pauseButton, pauseMenu);
 
         pauseButton.setOnMouseClicked(e -> {
-            pauseMenu.show();
+           pauseGame();
         });
     }
 
@@ -49,11 +48,6 @@ public class GameScreen extends Pane {
 
     private void pauseGame() {
         pauseMenu.show();
-    }
-
-    private void quitToMenu() {
-
-        // switch scene logic
     }
 
 }
