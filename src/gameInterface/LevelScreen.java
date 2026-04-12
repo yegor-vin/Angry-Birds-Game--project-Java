@@ -65,7 +65,7 @@ public class LevelScreen extends Pane {
         });
 
         level2Button.setOnMouseClicked(e -> {
-            game.levelScreen();
+            game.setLevel2();
         });
 
         level3Button.setOnMouseClicked(e -> {

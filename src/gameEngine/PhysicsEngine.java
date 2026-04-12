@@ -75,7 +75,7 @@ public class PhysicsEngine {
                     if (other instanceof Pig && ((Pig) other).isDead()) continue;
 
                     if (Math.abs(obj.getX() - other.getX()) < Math.max(obj.getWidth(), other.getWidth()) &&
-                        Math.abs((obj.getY() + obj.getHeight()) - other.getY()) < 5) {
+                        Math.abs((obj.getY() + obj.getHeight()) - other.getY()) < 2) {
                         hasSupport = true;
                         break;
                     }

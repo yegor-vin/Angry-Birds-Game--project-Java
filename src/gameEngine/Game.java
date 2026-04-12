@@ -17,6 +17,7 @@ import levels.Level;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
 import levels.Level1;
+import levels.Level2;
 import levels.Level5;
 import objects.Bird;
 import gameEngine.InputHandler;
@@ -125,7 +126,17 @@ public class Game extends Application  {
     }
 
     public void setLevel1() {
-        this.currentLevel = new Level1(3, 1, 5, this);
+        this.currentLevel = new Level1(3, 2, 12, this);
+        currentLevel.setSlingshot(slingshot);
+        currentLevel.initLevel();
+        currentBird = currentLevel.nextBird();
+        slingshot.setBird(currentBird);
+
+        levelScreen();
+    }
+
+    public void setLevel2() {
+        this.currentLevel = new Level2(3, 2, 10, this);
         currentLevel.setSlingshot(slingshot);
         currentLevel.initLevel();
         currentBird = currentLevel.nextBird();
@@ -209,10 +220,11 @@ public class Game extends Application  {
     }
     public void startNextLevel() {
         if (currentLevel instanceof Level1) {
-           setLevel5();
+           setLevel2();
+        }
+        if (currentLevel instanceof Level2) {
+           setLevel2();
         }
     }
-
-
 
 }

@@ -46,7 +46,7 @@ public class Obstacle extends GameObject {
                 g.setFill(Color.LIGHTBLUE);
                 break;
             case "Wood":
-                g.setFill(Color.BROWN);
+                g.setFill(Color.DARKORANGE);
                 break;
             case "Stone":
                 g.setFill(Color.GREY);
