@@ -17,6 +17,7 @@ import levels.Level;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
 import levels.Level1;
+import levels.Level5;
 import objects.Bird;
 import gameEngine.InputHandler;
 import gameEngine.PhysicsEngine;
@@ -133,6 +134,16 @@ public class Game extends Application  {
         levelScreen();
     }
 
+    public void setLevel5() {
+        this.currentLevel = new Level5(3, 1, 5, this);
+        currentLevel.setSlingshot(slingshot);
+        currentLevel.initLevel();
+        currentBird = currentLevel.nextBird();
+        slingshot.setBird(currentBird);
+
+        levelScreen();
+    }
+
 
     private void render() {
         gc.clearRect(0, 0, canvas.getWidth(), canvas.getHeight());
@@ -188,9 +199,18 @@ public class Game extends Application  {
         return currentBird;
     }
 
+    public Level getCurrentLevel() {
+        return currentLevel;
+    }
+
     public void setWinScreen() {
         setScreen(new WinScreen(this));
 
+    }
+    public void startNextLevel() {
+        if (currentLevel instanceof Level1) {
+           setLevel5();
+        }
     }
 
 

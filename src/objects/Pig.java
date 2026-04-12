@@ -6,7 +6,7 @@ import objects.GameObject;
 import javafx.scene.image.Image;
 
 public class Pig extends GameObject {
-    private double health = 100;
+    private double health = 150;
     private Image image;
 
 

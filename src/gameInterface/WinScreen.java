@@ -10,6 +10,7 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.SVGPath;
+import levels.Level5;
 
 
 public class WinScreen extends StackPane {
@@ -50,12 +51,20 @@ public class WinScreen extends StackPane {
         nextLevelButton.getStyleClass().addAll("button", "button--pause");
         exitButton.getStyleClass().addAll("button", "button--pause");
 
+        nextLevelButton.setOnMouseClicked(e -> {
+            game.startNextLevel();
+        });
 
         exitButton.setOnMouseClicked(e -> {
             game.exitLevel();
         });
 
-        hbox.getChildren().addAll(exitButton, nextLevelButton);
+        if (game.getCurrentLevel() instanceof Level5) {
+            hbox.getChildren().addAll(exitButton);
+        } else {
+
+            hbox.getChildren().addAll(exitButton, nextLevelButton);
+        }
         menuBox.getChildren().addAll(title, hbox);
         getChildren().addAll(menuBox);
     }
