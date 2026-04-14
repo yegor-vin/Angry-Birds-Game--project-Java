@@ -24,7 +24,7 @@ public class Level2 extends Level {
         for (int i = 0; i < numberOfBirds; i++) {
 
             if (i == 0) {
-                getBirds().add(new Red((370), 880, 50.0, 50.0, 2.5, new RedStrategy(), this));
+                getBirds().add(new Red((370), 880, 50.0, 50.0, 2, new RedStrategy(), this));
             }
         }
 
@@ -41,30 +41,30 @@ public class Level2 extends Level {
 
         for (int i = 0; i < numberOfObstacles; i++) {
             if (i < 2) {
-                getObstacles().add(new Obstacle((1000 + 80 * i), 840, 13, 90, "Wood", 3));
+                getObstacles().add(new Obstacle((1000 + 80 * i), 840, 13, 90, "Wood", 3.5));
             } else if (i > 2 && i < 5) {
                 if (i == 3) {
-                    getObstacles().add(new Obstacle((1000), (840 - 113), 13, 90, "Wood", 3));
+                    getObstacles().add(new Obstacle((1000), (840 - 113), 13, 90, "Wood", 3.5));
                 } else {
-                    getObstacles().add(new Obstacle((1000 + 80), (840 - 113), 13, 90, "Wood", 3));
+                    getObstacles().add(new Obstacle((1000 + 80), (840 - 113), 13, 90, "Wood", 3.5));
                 }
             } else if (i == 2) {
-                getObstacles().add(new Obstacle((1000), (840 - 100), 90, 13, "Wood", 3));
+                getObstacles().add(new Obstacle((1000), (840 - 100), 90, 13, "Wood", 3.5));
 
             } else if (i == 5) {
-                getObstacles().add(new Obstacle(1000, (840 - 226), 90, 13, "Wood", 3));
+                getObstacles().add(new Obstacle(1000, (840 - 226), 90, 13, "Wood", 3.5));
 
             } else if (i < 8 && i > 5) {
                 if (i == 6) {
-                    getObstacles().add(new Obstacle((1000), (840 - 226), 13, 90, "Wood", 3));
+                    getObstacles().add(new Obstacle((1000), (840 - 226), 13, 90, "Wood", 3.5));
 
                 } else {
-                    getObstacles().add(new Obstacle((1000 + 80), (840 - 226), 13, 90, "Wood", 3));
+                    getObstacles().add(new Obstacle((1000 + 80), (840 - 226), 13, 90, "Wood", 3.5));
 
                 }
 
             } else if (i == 8) {
-                getObstacles().add(new Obstacle((1000), (840 - 339), 90, 13, "Wood", 3));
+                getObstacles().add(new Obstacle((1000), (840 - 339), 90, 13, "Wood", 3.5));
 
             }
         }

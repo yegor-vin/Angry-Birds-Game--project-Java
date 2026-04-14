@@ -147,9 +147,9 @@ public class PhysicsEngine {
             }
         } else {
             if (overlapX < overlapY) {
-                bird.setX(bird.getX() + (dx > 0 ? 2 : -2));
+                bird.setX(bird.getX() + (dx > 0 ? 2 : -5));
             } else {
-                bird.setY(bird.getY() + (dy > 0 ? 2 : -2));
+                bird.setY(bird.getY() + (dy > 0 ? 2 : -5));
             }
         }
     }

@@ -19,7 +19,7 @@ public class Obstacle extends GameObject {
                 this.health = 30;
                 break;
             case "Wood":
-                this.health = 50 ;
+                this.health = 60 ;
                 break;
             case "Stone":
                 this.health = 100;

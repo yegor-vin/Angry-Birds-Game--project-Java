@@ -32,7 +32,7 @@ public class Level1 extends Level {
                 getPigs().add(new Pig((1010), (840), 70, 70, 3));
 
             } else {
-                getPigs().add(new Pig((1100), (840 - 100), 70, 70, 3));
+                getPigs().add(new Pig((1100), (840 - 170), 70, 70, 3));
 
             }
 
@@ -48,17 +48,17 @@ public class Level1 extends Level {
                     getObstacles().add(new Obstacle((1000 + 170), 840, 10, 90, "Glass", 1.5));
                 }
             } else if (i == 2) {
-                getObstacles().add(new Obstacle((1000), (840 - 90), 90, 10, "Glass", 1.5));
+                getObstacles().add(new Obstacle((1000), (840 - 92), 90, 10, "Glass", 1.5));
 
             } else if (i == 5) {
-                getObstacles().add(new Obstacle((1000 + 90), (840 - 90), 90, 10, "Glass", 1.5));
+                getObstacles().add(new Obstacle((1000 + 90), (840 - 92), 90, 10, "Glass", 1.5));
 
             } else if (i < 8 && i > 5) {
                 if (i == 6) {
-                getObstacles().add(new Obstacle((1000 + 90), (840-100), 10, 90, "Glass", 1.5));
+                getObstacles().add(new Obstacle((1000 + 90), (840-190), 10, 90, "Glass", 1.5));
 
                 }else {
-                    getObstacles().add(new Obstacle((1000 + 170), (840 - 100), 10, 90, "Glass", 1.5));
+                    getObstacles().add(new Obstacle((1000 + 170), (840 - 190), 10, 90, "Glass", 1.5));
 
                 }
 
@@ -70,16 +70,16 @@ public class Level1 extends Level {
 
             else if (i > 8 && i < 11) {
                 if (i == 9) {
-                    getObstacles().add(new Obstacle((1000 + 90), (840-200), 10, 90, "Glass", 1.5));
+                    getObstacles().add(new Obstacle((1000 + 90), (840-290), 10, 90, "Glass", 1.5));
 
                 }else {
-                    getObstacles().add(new Obstacle((1000 + 170), (840 - 200), 10, 90, "Glass", 1.5));
+                    getObstacles().add(new Obstacle((1000 + 170), (840 - 290), 10, 90, "Glass", 1.5));
 
                 }
 
             }
             else if (i == 11) {
-                getObstacles().add(new Obstacle((1000 + 90), (840 - 300), 90, 10, "Glass", 1.5));
+                getObstacles().add(new Obstacle((1000 + 90), (840 - 330), 90, 10, "Glass", 1.5));
 
             }
 
