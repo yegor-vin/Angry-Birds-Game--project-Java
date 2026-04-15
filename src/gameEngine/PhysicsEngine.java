@@ -120,7 +120,7 @@ public class PhysicsEngine {
 
         if (overlapY < overlapX && dy < 0) {
             bird.setVelocityY(Math.abs(bird.getVelocityY()) * -0.6);
-            bird.setVelocityX(bird.getVelocityX() * 1.1);
+            bird.setVelocityX(bird.getVelocityX() * 1.2);
             bird.setY(obj.getY() - bird.getHeight() - 5);
             return;
         }
@@ -147,9 +147,9 @@ public class PhysicsEngine {
             }
         } else {
             if (overlapX < overlapY) {
-                bird.setX(bird.getX() + (dx > 0 ? 2 : -5));
+                bird.setX(bird.getX() + (dx > 0 ? 5 : -5));
             } else {
-                bird.setY(bird.getY() + (dy > 0 ? 2 : -5));
+                bird.setY(bird.getY() + (dy > 0 ? 5 : -5));
             }
         }
     }

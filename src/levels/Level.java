@@ -101,6 +101,8 @@ public abstract class Level {
         pigs.clear();
         obstacles.clear();
         score = 0;
+        resetSlingshot();
+
     }
 
     public List<Bird> getBirds() {
@@ -116,7 +118,11 @@ public abstract class Level {
     }
 
     public void setSlingshot(Slingshot slingshot) {
-         this.slingshot =  slingshot;
+        this.slingshot = slingshot;
+    }
+
+    public void resetSlingshot() {
+        this.slingshot = null;
     }
 
     public void addBird(Bird bird) {

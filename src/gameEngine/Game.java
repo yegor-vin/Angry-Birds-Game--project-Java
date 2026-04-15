@@ -1,5 +1,6 @@
 package gameEngine;
 
+import gameInterface.*;
 import javafx.animation.AnimationTimer;
 import javafx.animation.PauseTransition;
 import javafx.application.Application;
@@ -9,9 +10,6 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.Pane;
-import gameInterface.GameScreen;
-import gameInterface.MenuScreen;
-import gameInterface.LevelScreen;
 import javafx.util.Duration;
 import levels.Level;
 import javafx.scene.canvas.Canvas;
@@ -23,11 +21,9 @@ import objects.Bird;
 import gameEngine.InputHandler;
 import gameEngine.PhysicsEngine;
 import objects.Slingshot;
-import gameInterface.WinScreen;
 
 
-
-public class Game extends Application  {
+public class Game extends Application {
 
     private Level currentLevel;
     private GraphicsContext gc;
@@ -57,7 +53,6 @@ public class Game extends Application  {
         slingshot = new Slingshot(430, 930, 100, 150);
         physicsEngine = new PhysicsEngine();
         pause = new PauseTransition(Duration.seconds(1));
-
 
 
         stage.setTitle("Angry Birds");
@@ -183,9 +178,17 @@ public class Game extends Application  {
 
                         pause.setOnFinished(event -> {
                             setWinScreen();
-                        });;
+                        });
+                        ;
+                        pause.play();
+                    } else if (currentLevel.checkLoseCondition()) {
+                        pause.setOnFinished(event -> {
+                            setLoseScreen();
+                        });
+                        ;
                         pause.play();
                     }
+
                     currentBird = currentLevel.nextBird();
                     slingshot.setBird(currentBird);
                 }
@@ -218,12 +221,41 @@ public class Game extends Application  {
         setScreen(new WinScreen(this));
 
     }
+
+    public void setLoseScreen() {
+        setScreen(new LoseScreen(this));
+    }
+
+    public void restartLevel() {
+        currentLevel.resetLevel();
+
+        if (currentLevel instanceof Level1) {
+            setLevel1();
+        }
+
+        if (currentLevel instanceof Level2) {
+            setLevel2();
+        }
+/*
+        if (currentLevel instanceof Level1) {
+            setLevel3();
+        }
+
+        if (currentLevel instanceof Level1) {
+            setLevel4();
+        }*/
+
+        if (currentLevel instanceof Level5) {
+            setLevel5();
+        }
+    }
+
     public void startNextLevel() {
         if (currentLevel instanceof Level1) {
-           setLevel2();
+            setLevel2();
         }
         if (currentLevel instanceof Level2) {
-           setLevel2();
+            setLevel2();
         }
     }
 

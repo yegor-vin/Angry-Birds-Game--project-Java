@@ -15,7 +15,6 @@ public class Red extends Bird{
 
     }
 
-
     @Override
     public void draw(GraphicsContext g) {
         g.drawImage(image, getX(), getY(), getWidth(), getHeight());
