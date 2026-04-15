@@ -11,18 +11,10 @@ public class Blue extends Bird {
     private Image image;
 
     public Blue(double x, double y, double width, double height, double mass,  AbilityStrategy strategy, Level level) {
-        super(x, y, width, height, mass, strategy, level);
+        super(x, y, width, height, mass, level, strategy);
         image = new Image(getClass().getResourceAsStream("/images/blue.png"));
 
     }
-
-    @Override
-    public void useAbility() {
-        if (!getAbilityUse()) {
-            getStrategy().useAbility(this);
-        }
-    }
-
 
     @Override
     public void draw(GraphicsContext g) {

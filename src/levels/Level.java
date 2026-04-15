@@ -67,7 +67,8 @@ public abstract class Level {
                 launchableBirdsCount++;
             }
         }
-        return currentBirdIndex >= getBirds().size() - 1 && currentBirdIndex >= launchableBirdsCount && !checkWinCondition();
+        // Use all launchable birds and no pigs killed means loss
+        return currentBirdIndex >= launchableBirdsCount && !checkWinCondition();
     }
 
     public Bird nextBird() {

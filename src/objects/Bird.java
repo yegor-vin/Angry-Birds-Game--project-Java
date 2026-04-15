@@ -19,10 +19,14 @@ public abstract class Bird extends GameObject {
     private boolean canBeLaunched = true;
     protected boolean abilityUsed = false;
 
-    public Bird(double x, double y, double width, double height, double mass, AbilityStrategy strategy, Level level) {
+    public Bird(double x, double y, double width, double height, double mass, Level level, AbilityStrategy strategy) {
         super(x, y, width, height, mass);
         this.strategy = strategy;
         this.currentLevel = level;
+    }
+
+    public Bird(double x, double y, double width, double height, double mass, Level level) {
+        this(x, y, width, height, mass, level, null);
     }
 
 
@@ -80,6 +84,9 @@ public abstract class Bird extends GameObject {
     }
 
     public void useAbility() {
+        if (!getAbilityUse() && getStrategy() != null) {
+            getStrategy().useAbility(this);
+        }
     }
 
 }

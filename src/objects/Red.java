@@ -9,17 +9,10 @@ import levels.Level;
 public class Red extends Bird{
     private Image image;
 
-    public Red(double x, double y, double width, double height, double mass,  AbilityStrategy strategy, Level level) {
-        super(x, y, width, height, mass, strategy, level);
+    public Red(double x, double y, double width, double height, double mass, Level level) {
+        super(x, y, width, height, mass, level);
         image = new Image(getClass().getResourceAsStream("/images/red.png"));
 
-    }
-
-    @Override
-    public void useAbility() {
-        if (!getAbilityUse()) {
-            getStrategy().useAbility(this);
-        }
     }
 
 

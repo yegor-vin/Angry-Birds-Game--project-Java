@@ -1,6 +1,9 @@
 package levels;
 
-import abilityStrategy.RedStrategy;
+
+import abilityStrategy.SpeedStrategy;
+import abilityStrategy.SplitStrategy;
+import objects.Chuck;
 import objects.Red;
 import objects.Obstacle;
 import objects.Pig;
@@ -22,18 +25,24 @@ public class Level2 extends Level {
     @Override
     public void initLevel() {
         for (int i = 0; i < numberOfBirds; i++) {
+            if (i < 2) {
+                getBirds().add(new Chuck((370 - i * 50), 870, 55.0, 55.0, 2, new SpeedStrategy(), this));
+            }
 
-            if (i == 0) {
-                getBirds().add(new Red((370), 880, 50.0, 50.0, 2, new RedStrategy(), this));
+            if (i == 2) {
+                getBirds().add(new Red((370 - 100), 880, 50.0, 50.0, 2, this));
             }
         }
 
         for (int i = 0; i < numberOfPigs; i++) {
             if (i == 0) {
-                getPigs().add(new Pig((1010), (840- 113), 70, 70, 3));
+                getPigs().add(new Pig((1015), (840), 70, 70, 3));
+
+            } else if (i == 1) {
+                getPigs().add(new Pig((1015), (840 - 177), 70, 70, 3));
 
             } else {
-                getPigs().add(new Pig((1010), (840 - 226), 70, 70, 3));
+                getPigs().add(new Pig((1015), (840 - 285), 70, 70, 3));
 
             }
 
@@ -41,30 +50,30 @@ public class Level2 extends Level {
 
         for (int i = 0; i < numberOfObstacles; i++) {
             if (i < 2) {
-                getObstacles().add(new Obstacle((1000 + 80 * i), 840, 13, 90, "Wood", 3.5));
+                getObstacles().add(new Obstacle((1000 + 82 * i), 840, 13, 90, "Wood", 3.5));
             } else if (i > 2 && i < 5) {
                 if (i == 3) {
-                    getObstacles().add(new Obstacle((1000), (840 - 113), 13, 90, "Wood", 3.5));
+                    getObstacles().add(new Obstacle((1000), (840 - 197), 13, 90, "Wood", 3.5));
                 } else {
-                    getObstacles().add(new Obstacle((1000 + 80), (840 - 113), 13, 90, "Wood", 3.5));
+                    getObstacles().add(new Obstacle((1000 + 82), (840 - 197), 13, 90, "Wood", 3.5));
                 }
             } else if (i == 2) {
-                getObstacles().add(new Obstacle((1000), (840 - 100), 90, 13, "Wood", 3.5));
+                getObstacles().add(new Obstacle((1000), (840 - 105), 97, 13, "Wood", 3.5));
 
             } else if (i == 5) {
-                getObstacles().add(new Obstacle(1000, (840 - 226), 90, 13, "Wood", 3.5));
+                getObstacles().add(new Obstacle(1000, (840 - 212), 97, 13, "Wood", 3.5));
 
             } else if (i < 8 && i > 5) {
                 if (i == 6) {
-                    getObstacles().add(new Obstacle((1000), (840 - 226), 13, 90, "Wood", 3.5));
+                    getObstacles().add(new Obstacle((1000), (840 - 305), 13, 90, "Wood", 3.5));
 
                 } else {
-                    getObstacles().add(new Obstacle((1000 + 80), (840 - 226), 13, 90, "Wood", 3.5));
+                    getObstacles().add(new Obstacle((1000 + 82), (840 - 305), 13, 90, "Wood", 3.5));
 
                 }
 
             } else if (i == 8) {
-                getObstacles().add(new Obstacle((1000), (840 - 339), 90, 13, "Wood", 3.5));
+                getObstacles().add(new Obstacle((1000), (840 - 320), 97, 13, "Wood", 3.5));
 
             }
         }

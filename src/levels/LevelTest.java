@@ -15,7 +15,7 @@ class LevelTest {
         Level1 level = new Level1(2, 2, 3, game);
         level.initLevel();
         for (Pig pig : level.getPigs()) {
-            pig.takeDamage(100);
+            pig.takeDamage(150);
         }
 
         boolean condition = level.checkWinCondition();

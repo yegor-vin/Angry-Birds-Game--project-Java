@@ -136,7 +136,7 @@ public class Game extends Application  {
     }
 
     public void setLevel2() {
-        this.currentLevel = new Level2(3, 2, 10, this);
+        this.currentLevel = new Level2(3, 3, 10, this);
         currentLevel.setSlingshot(slingshot);
         currentLevel.initLevel();
         currentBird = currentLevel.nextBird();
