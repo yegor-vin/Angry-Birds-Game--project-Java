@@ -14,8 +14,7 @@ public class Level2 extends Level {
     private int numberOfPigs;
     private int numberOfObstacles;
 
-    public Level2(int numberOfBirds, int numberOfPigs, int numberOfObstacles, Game game) {
-        super(game);
+    public Level2(int numberOfBirds, int numberOfPigs, int numberOfObstacles) {
         this.numberOfBirds = numberOfBirds;
         this.numberOfPigs = numberOfPigs;
         this.numberOfObstacles = numberOfObstacles;
@@ -27,23 +26,22 @@ public class Level2 extends Level {
         for (int i = 0; i < numberOfBirds; i++) {
             if (i < 2) {
                 getBirds().add(new Chuck((370 - i * 50), 870, 55.0, 55.0, 2, new SpeedStrategy(), this));
-            }
-
-            if (i == 2) {
+            } else if (i == 2) {
                 getBirds().add(new Red((370 - 100), 880, 50.0, 50.0, 2, this));
             }
         }
 
         for (int i = 0; i < numberOfPigs; i++) {
-            if (i == 0) {
-                getPigs().add(new Pig((1015), (840), 70, 70, 3));
-
-            } else if (i == 1) {
-                getPigs().add(new Pig((1015), (840 - 177), 70, 70, 3));
-
-            } else {
-                getPigs().add(new Pig((1015), (840 - 285), 70, 70, 3));
-
+            switch (i) {
+                case 0:
+                    getPigs().add(new Pig((1015), (840), 70, 70, 3));
+                    break;
+                case 1:
+                    getPigs().add(new Pig((1015), (840 - 177), 70, 70, 3));
+                    break;
+                case 2:
+                    getPigs().add(new Pig((1015), (840 - 285), 70, 70, 3));
+                    break;
             }
 
         }

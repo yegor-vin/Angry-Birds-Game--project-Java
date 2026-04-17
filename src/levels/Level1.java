@@ -13,8 +13,8 @@ public class Level1 extends Level {
     private int numberOfPigs;
     private int numberOfObstacles;
 
-    public Level1(int numberOfBirds, int numberOfPigs, int numberOfObstacles, Game game) {
-        super(game);
+    public Level1(int numberOfBirds, int numberOfPigs, int numberOfObstacles) {
+        super();
         this.numberOfBirds = numberOfBirds;
         this.numberOfPigs = numberOfPigs;
         this.numberOfObstacles = numberOfObstacles;

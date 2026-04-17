@@ -1,6 +1,7 @@
 package gameInterface;
 
 import javafx.scene.control.Button;
+import javafx.scene.control.Label;
 import javafx.scene.layout.Pane;
 import javafx.scene.shape.SVGPath;
 import javafx.scene.paint.Color;
@@ -9,9 +10,10 @@ import gameEngine.Game;
 
 public class GameScreen extends Pane {
     private PauseOverlay pauseMenu;
+    private Label scoreLabel;
 
     public GameScreen(Game game) {
-        setPickOnBounds(false); // Let events pass through to the canvas if not handled by buttons
+        setPickOnBounds(false);
 
         Button pauseButton = new Button();
         SVGPath svgIconPause = new SVGPath();
@@ -26,6 +28,11 @@ public class GameScreen extends Pane {
         pauseButton.setLayoutX(10);
         pauseButton.setLayoutY(10);
 
+        scoreLabel = new Label("Score: 0");
+        scoreLabel.setStyle("-fx-text-fill: white; -fx-font-size: 35; -fx-font-weight: bold;");
+        scoreLabel.setLayoutY(20);
+        scoreLabel.layoutXProperty().bind(this.widthProperty().subtract(scoreLabel.widthProperty()).subtract(50));
+
         pauseMenu = new PauseOverlay(
                 () -> resumeGame(),
                 game
@@ -35,11 +42,20 @@ public class GameScreen extends Pane {
         pauseMenu.prefWidthProperty().bind(this.widthProperty());
         pauseMenu.prefHeightProperty().bind(this.heightProperty());
 
-        getChildren().addAll(pauseButton, pauseMenu);
+        getChildren().addAll(pauseButton, scoreLabel, pauseMenu);
 
         pauseButton.setOnMouseClicked(e -> {
            pauseGame();
         });
+
+
+        if (game.getCurrentLevel() != null) {
+            game.getCurrentLevel().addScore(0);
+        }
+    }
+
+    public void updateScore(int score) {
+        scoreLabel.setText("Score: " + score);
     }
 
     private void resumeGame() {

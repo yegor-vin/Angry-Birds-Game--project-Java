@@ -9,10 +9,10 @@ import objects.Bird;
 import gameEngine.Game;
 
 class LevelTest {
-    private Game game = new Game();
+
     @Test
     void levelWinTest_allPigsDead() {
-        Level1 level = new Level1(2, 2, 3, game);
+        Level1 level = new Level1(2, 2, 3);
         level.initLevel();
         for (Pig pig : level.getPigs()) {
             pig.takeDamage(150);
@@ -24,7 +24,7 @@ class LevelTest {
 
     @Test
     void levelWinTest_allPigsAlive() {
-        Level1 level = new Level1(2, 2, 3, game);
+        Level1 level = new Level1(2, 2, 3);
         level.initLevel();
         for (Pig pig : level.getPigs()) {
             pig.takeDamage(10);
@@ -36,7 +36,7 @@ class LevelTest {
 
     @Test
     void levelLoseTest_noBirds_noPigs() {
-        Level1 level = new Level1(0, 0, 3, game);
+        Level1 level = new Level1(0, 0, 3);
         level.initLevel();
 
         boolean condition = level.checkLoseCondition();
@@ -46,7 +46,7 @@ class LevelTest {
 
     @Test
     void levelLoseTest_noBirds_PigsAlive() {
-        Level1 level = new Level1(0, 3, 3, game);
+        Level1 level = new Level1(0, 3, 3);
         level.initLevel();
 
         boolean condition = level.checkLoseCondition();
@@ -56,7 +56,7 @@ class LevelTest {
 
     @Test
     void levelLoseTest_BirdsExist_noPigs() {
-        Level1 level = new Level1(2, 0, 3, game);
+        Level1 level = new Level1(2, 0, 3);
         level.initLevel();
 
         boolean condition = level.checkLoseCondition();
@@ -67,7 +67,7 @@ class LevelTest {
 
     @Test
     void levelNextBirdTest_BirdExists() {
-        Level1 level = new Level1(2, 2, 3, game);
+        Level1 level = new Level1(2, 2, 3);
         level.initLevel();
 
         Bird bird1 = level.nextBird();
@@ -78,7 +78,7 @@ class LevelTest {
 
     @Test
     void levelNextBirdTest_NoBirds() {
-        Level1 level = new Level1(0, 2, 3, game);
+        Level1 level = new Level1(0, 2, 3);
         level.initLevel();
 
         Bird bird1 = level.nextBird();
@@ -89,7 +89,7 @@ class LevelTest {
 
     @Test
     void levelScoreAddTest() {
-        Level1 level = new Level1(0, 2, 3, game);
+        Level1 level = new Level1(0, 2, 3);
 
         level.addScore(10);
         int score = level.getScore();

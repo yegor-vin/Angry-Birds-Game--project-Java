@@ -5,6 +5,7 @@ import objects.Bird;
 import objects.GameObject;
 import objects.Pig;
 import objects.Obstacle;
+
 import java.util.List;
 import java.util.ArrayList;
 
@@ -42,7 +43,7 @@ public class PhysicsEngine {
                     }
                 }
             }
-            
+
             for (Obstacle o : level.getObstacles()) {
                 if (!o.isDead() && checkCollision(bird, o)) {
                     resolveCollision(o, bird);
@@ -75,7 +76,7 @@ public class PhysicsEngine {
                     if (other instanceof Pig && ((Pig) other).isDead()) continue;
 
                     if (Math.abs(obj.getX() - other.getX()) < Math.max(obj.getWidth(), other.getWidth()) &&
-                        Math.abs((obj.getY() + obj.getHeight()) - other.getY()) < 2) {
+                            Math.abs((obj.getY() + obj.getHeight()) - other.getY()) < 2) {
                         hasSupport = true;
                         break;
                     }
@@ -101,7 +102,7 @@ public class PhysicsEngine {
 
         double dx = birdCenterX - objCenterX;
         double dy = birdCenterY - objCenterY;
-        
+
         double combinedHalfWidth = (bird.getWidth() + obj.getWidth()) / 2;
         double combinedHalfHeight = (bird.getHeight() + obj.getHeight()) / 2;
 
@@ -125,25 +126,25 @@ public class PhysicsEngine {
             return;
         }
 
-        double birdMass =  bird.getMass();
+        double birdMass = bird.getMass();
         double objMass = obj.getMass();
-        
+
         double slowdown = birdMass / (birdMass + (objMass * 0.5));
         slowdown = Math.max(0.2, Math.min(0.95, slowdown));
-        
+
         bird.setVelocityX(bird.getVelocityX() * slowdown);
         bird.setVelocityY(bird.getVelocityY() * slowdown);
 
         double bounceChance = objMass / birdMass;
-        
-        if (bounceChance > 2.0) { 
+
+        if (bounceChance > 2.0) {
             double bounceFactor = 0.3;
             if (overlapX < overlapY) {
                 bird.setVelocityX(bird.getVelocityX() * -bounceFactor);
-                bird.setX(bird.getX() + (dx > 0 ? 5 : -5));
+                bird.setX(bird.getX() + (dx > 0 ? 6 : -6));
             } else {
                 bird.setVelocityY(bird.getVelocityY() * -bounceFactor);
-                bird.setY(bird.getY() + (dy > 0 ? 5 : -5));
+                bird.setY(bird.getY() + (dy > 0 ? 6 : -6));
             }
         } else {
             if (overlapX < overlapY) {

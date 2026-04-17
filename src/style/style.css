@@ -1,3 +1,4 @@
+
 .button {
 -fx-background-color: FAEE00;
 -fx-text-fill: white;
@@ -32,7 +33,7 @@
 }
 
 
-/*Think of adding smooth transitions*/
+
 .button:hover {
 -fx-background-color: #2980b9;
 -fx-cursor: hand;

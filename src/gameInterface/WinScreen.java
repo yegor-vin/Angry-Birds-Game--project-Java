@@ -14,6 +14,7 @@ import levels.Level5;
 
 
 public class WinScreen extends StackPane {
+    private Label scoreLabel;
     public WinScreen(Game game) {
         this.setStyle("-fx-background-color: rgba(0, 0, 0, 0.7)");
         this.setVisible(true);
@@ -40,12 +41,15 @@ public class WinScreen extends StackPane {
         svgIconPlay.setFill(Color.WHITE);
         nextLevelButton.setGraphic(svgIconPlay);
 
+        scoreLabel = new Label(game.getCurrentLevel().getScore() + " POINTS");
+        scoreLabel.setStyle("-fx-text-fill: white; -fx-font-size: 40; -fx-font-weight: bold;");
+
         VBox menuBox = new VBox(20);
         HBox hbox = new HBox(30);
         hbox.setAlignment(Pos.CENTER);
         menuBox.setAlignment(Pos.CENTER);
 
-        Label title = new Label("YOU WON!");
+        Label title = new Label("VICTORY!");
         title.setStyle("-fx-text-fill: white;" + "-fx-font-size: 50;" + "-fx-font-weight: bold;");
 
         nextLevelButton.getStyleClass().addAll("button", "button--pause");
@@ -65,7 +69,7 @@ public class WinScreen extends StackPane {
 
             hbox.getChildren().addAll(exitButton, nextLevelButton);
         }
-        menuBox.getChildren().addAll(title, hbox);
+        menuBox.getChildren().addAll(title,scoreLabel, hbox);
         getChildren().addAll(menuBox);
     }
 

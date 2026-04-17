@@ -9,7 +9,7 @@ import objects.Pig;
 import objects.Obstacle;
 import javafx.scene.canvas.GraphicsContext;
 import objects.Slingshot;
-import gameEngine.Game;
+
 
 public abstract class Level {
 
@@ -21,16 +21,15 @@ public abstract class Level {
     private double groundLevel = 940;
     private Slingshot slingshot;
     private List<Bird> newBirds = new ArrayList<>();
-    private Game game;
 
 
-    public Level(Game game) {
+    public Level() {
         birds = new ArrayList<>();
         pigs = new ArrayList<>();
         obstacles = new ArrayList<>();
         score = 0;
         currentBirdIndex = 0;
-        this.game = game;
+
     }
 
     public void update(PhysicsEngine physicsEngine) {
@@ -43,9 +42,32 @@ public abstract class Level {
         birds.addAll(newBirds);
         newBirds.clear();
 
+        for (int i = 0; i < pigs.size(); i++) {
+            if (pigs.get(i).isDead()) {
+                pigs.remove(i);
+                addScore(500);
+                i--;
+            }
+        }
+        for (int i = 0; i < obstacles.size(); i++) {
+            if (obstacles.get(i).isDead()) {
 
-        pigs.removeIf(pig -> pig.isDead());
-        obstacles.removeIf(obstacle -> obstacle.isDead());
+                switch(obstacles.get(i).getType()) {
+                    case "Glass":
+                        addScore(100);
+                        break;
+                    case "Wood":
+                        addScore(200);
+                        break;
+                    case "Stone":
+                        addScore(300);
+                        break;
+                }
+                obstacles.remove(i);
+                i--;
+            }
+        }
+
 
     }
 
@@ -67,7 +89,7 @@ public abstract class Level {
                 launchableBirdsCount++;
             }
         }
-        // Use all launchable birds and no pigs killed means loss
+
         return currentBirdIndex >= launchableBirdsCount && !checkWinCondition();
     }
 

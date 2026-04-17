@@ -11,12 +11,9 @@ import javafx.scene.image.ImageView;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.Pane;
 import javafx.util.Duration;
-import levels.Level;
+import levels.*;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
-import levels.Level1;
-import levels.Level2;
-import levels.Level5;
 import objects.Bird;
 import gameEngine.InputHandler;
 import gameEngine.PhysicsEngine;
@@ -121,7 +118,7 @@ public class Game extends Application {
     }
 
     public void setLevel1() {
-        this.currentLevel = new Level1(3, 2, 12, this);
+        this.currentLevel = new Level1(3, 2, 12);
         currentLevel.setSlingshot(slingshot);
         currentLevel.initLevel();
         currentBird = currentLevel.nextBird();
@@ -131,7 +128,17 @@ public class Game extends Application {
     }
 
     public void setLevel2() {
-        this.currentLevel = new Level2(3, 3, 10, this);
+        this.currentLevel = new Level2(3, 3, 9);
+        currentLevel.setSlingshot(slingshot);
+        currentLevel.initLevel();
+        currentBird = currentLevel.nextBird();
+        slingshot.setBird(currentBird);
+
+        levelScreen();
+    }
+
+    public void setLevel3() {
+        this.currentLevel = new Level3(4, 4, 15);
         currentLevel.setSlingshot(slingshot);
         currentLevel.initLevel();
         currentBird = currentLevel.nextBird();
@@ -141,7 +148,7 @@ public class Game extends Application {
     }
 
     public void setLevel5() {
-        this.currentLevel = new Level5(3, 1, 5, this);
+        this.currentLevel = new Level5(3, 1, 5);
         currentLevel.setSlingshot(slingshot);
         currentLevel.initLevel();
         currentBird = currentLevel.nextBird();
@@ -168,6 +175,10 @@ public class Game extends Application {
 
     public void update() {
         currentLevel.update(physicsEngine);
+
+        if (currentScreen instanceof GameScreen) {
+            ((GameScreen) currentScreen).updateScore(currentLevel.getScore());
+        }
 
         if (currentBird != null) {
             if (currentBird.getIsLaunched()) {
@@ -231,16 +242,12 @@ public class Game extends Application {
 
         if (currentLevel instanceof Level1) {
             setLevel1();
-        }
-
-        if (currentLevel instanceof Level2) {
+        } else if (currentLevel instanceof Level2) {
             setLevel2();
-        }
-/*
-        if (currentLevel instanceof Level1) {
+        } else if (currentLevel instanceof Level3) {
             setLevel3();
         }
-
+/*
         if (currentLevel instanceof Level1) {
             setLevel4();
         }*/
@@ -253,9 +260,8 @@ public class Game extends Application {
     public void startNextLevel() {
         if (currentLevel instanceof Level1) {
             setLevel2();
-        }
-        if (currentLevel instanceof Level2) {
-            setLevel2();
+        } else if (currentLevel instanceof Level2) {
+            setLevel3();
         }
     }
 

@@ -53,7 +53,7 @@ public class LoseScreen extends StackPane {
         hbox.setAlignment(Pos.CENTER);
         menuBox.setAlignment(Pos.CENTER);
 
-        Label title = new Label("YOU LOST");
+        Label title = new Label("DEFEAT");
         title.setStyle("-fx-text-fill: white;" + "-fx-font-size: 50;" + "-fx-font-weight: bold;");
 
         restartButton.getStyleClass().addAll("button", "button--pause");
