@@ -1,4 +1,5 @@
 package gameInterface;
+
 import javafx.scene.control.Button;
 import javafx.scene.layout.Pane;
 import javafx.scene.shape.SVGPath;
@@ -73,7 +74,7 @@ public class LevelScreen extends Pane {
         });
 
         level4Button.setOnMouseClicked(e -> {
-            game.levelScreen();
+            game.setLevel4();
         });
 
         level5Button.setOnMouseClicked(e -> {

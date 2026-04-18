@@ -17,7 +17,7 @@ public class PhysicsEngine {
     public void applyGravity(Bird bird) {
         bird.setVelocityY(bird.getVelocityY() + gravity * deltaTime);
 
-        // Apply horizontal and vertical movement
+
         bird.setX(bird.getX() + bird.getVelocityX() * deltaTime);
         bird.setY(bird.getY() + bird.getVelocityY() * deltaTime);
     }
@@ -141,10 +141,10 @@ public class PhysicsEngine {
             double bounceFactor = 0.3;
             if (overlapX < overlapY) {
                 bird.setVelocityX(bird.getVelocityX() * -bounceFactor);
-                bird.setX(bird.getX() + (dx > 0 ? 6 : -6));
+                bird.setX(bird.getX() + (dx > 0 ? 5 : -5));
             } else {
                 bird.setVelocityY(bird.getVelocityY() * -bounceFactor);
-                bird.setY(bird.getY() + (dy > 0 ? 6 : -6));
+                bird.setY(bird.getY() + (dy > 0 ? 5 : -5));
             }
         } else {
             if (overlapX < overlapY) {

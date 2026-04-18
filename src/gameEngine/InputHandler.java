@@ -22,10 +22,8 @@ public class InputHandler {
         if (currentBird != null && currentBird.getIsLaunched()) {
             currentBird.useAbility();
         } else {
-
             game.onMousePressed(e.getX(), e.getY());
         }
-
 
     }
 

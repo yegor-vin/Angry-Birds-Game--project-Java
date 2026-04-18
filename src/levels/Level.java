@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.ArrayList;
 
 import gameEngine.PhysicsEngine;
+import javafx.scene.paint.Color;
 import objects.Bird;
 import objects.Pig;
 import objects.Obstacle;
@@ -21,7 +22,7 @@ public abstract class Level {
     private double groundLevel = 940;
     private Slingshot slingshot;
     private List<Bird> newBirds = new ArrayList<>();
-
+    private List<ExplosionEffect> explosions = new ArrayList<>();
 
     public Level() {
         birds = new ArrayList<>();
@@ -68,6 +69,7 @@ public abstract class Level {
             }
         }
 
+        explosions.removeIf(ExplosionEffect::isFinished);
 
     }
 
@@ -123,6 +125,7 @@ public abstract class Level {
         pigs.clear();
         obstacles.clear();
         score = 0;
+        explosions.clear();
         resetSlingshot();
 
     }
@@ -150,6 +153,10 @@ public abstract class Level {
     public void addBird(Bird bird) {
         newBirds.add(bird);
     }
+    
+    public void addExplosion(double x, double y, double radius) {
+        explosions.add(new ExplosionEffect(x, y, radius));
+    }
 
     public abstract void initLevel();
 
@@ -166,6 +173,48 @@ public abstract class Level {
         for (Obstacle o : getObstacles()) {
             o.draw(g);
         }
+
+
+        for (ExplosionEffect e : explosions) {
+            e.draw(g);
+        }
     }
 
+
+    private static class ExplosionEffect {
+        private double x, y, radius;
+        private double currentRadius = 0;
+        private double alpha = 1.0;
+        private long startTime;
+        private long duration = 100;
+
+        public ExplosionEffect(double x, double y, double radius) {
+            this.x = x;
+            this.y = y;
+            this.radius = radius;
+            this.startTime = System.currentTimeMillis();
+        }
+
+        public void draw(GraphicsContext g) {
+            long elapsed = System.currentTimeMillis() - startTime;
+            double progress = (double) elapsed / duration;
+
+            if (progress > 1.0) progress = 1.0;
+
+            currentRadius = radius * progress;
+            alpha = 1.0 - progress;
+
+            g.setGlobalAlpha(alpha);
+            g.setFill(Color.BLACK);
+            g.fillOval(x - currentRadius, y - currentRadius, currentRadius * 2, currentRadius * 2);
+            g.setStroke(Color.YELLOW);
+            g.setLineWidth(3);
+            g.strokeOval(x - currentRadius, y - currentRadius, currentRadius * 2, currentRadius * 2);
+            g.setGlobalAlpha(1.0);
+        }
+
+        public boolean isFinished() {
+            return System.currentTimeMillis() - startTime > duration;
+        }
+    }
 }

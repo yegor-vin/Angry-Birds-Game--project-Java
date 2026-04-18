@@ -22,16 +22,16 @@ public class Level3 extends Level {
         for (int i = 0; i < numberOfBirds; i++) {
             switch (i) {
                 case 0:
-                    getBirds().add(new Blue(370, 870, 60.0, 60.0, 2, new SplitStrategy(), this));
+                    getBirds().add(new Blue(370, 870, 60.0, 60.0, 1, new SplitStrategy(), this));
                     break;
                 case 1:
-                    getBirds().add(new Red((370 - 60), 880, 50.0, 50.0, 2, this));
+                    getBirds().add(new Red((370 - 60), 880, 50.0, 50.0, 2.5, this));
                     break;
                 case 2:
-                    getBirds().add(new Chuck((370 - 120), 870, 55.0, 55.0, 2, new SpeedStrategy(), this));
+                    getBirds().add(new Chuck((370 - 120), 870, 55.0, 55.0, 2.5, new SpeedStrategy(), this));
                     break;
                 case 3:
-                    getBirds().add(new Chuck((370 - 180), 870, 55.0, 55.0, 2, new SpeedStrategy(), this));
+                    getBirds().add(new Chuck((370 - 180), 870, 55.0, 55.0, 2.5, new SpeedStrategy(), this));
                     break;
             }
         }

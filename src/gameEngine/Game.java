@@ -147,6 +147,16 @@ public class Game extends Application {
         levelScreen();
     }
 
+    public void setLevel4() {
+        this.currentLevel = new Level4(4, 4, 8);
+        currentLevel.setSlingshot(slingshot);
+        currentLevel.initLevel();
+        currentBird = currentLevel.nextBird();
+        slingshot.setBird(currentBird);
+
+        levelScreen();
+    }
+
     public void setLevel5() {
         this.currentLevel = new Level5(3, 1, 5);
         currentLevel.setSlingshot(slingshot);
@@ -246,13 +256,9 @@ public class Game extends Application {
             setLevel2();
         } else if (currentLevel instanceof Level3) {
             setLevel3();
-        }
-/*
-        if (currentLevel instanceof Level1) {
+        } else if (currentLevel instanceof Level4) {
             setLevel4();
-        }*/
-
-        if (currentLevel instanceof Level5) {
+        } else if (currentLevel instanceof Level5) {
             setLevel5();
         }
     }
@@ -262,6 +268,10 @@ public class Game extends Application {
             setLevel2();
         } else if (currentLevel instanceof Level2) {
             setLevel3();
+        } else if (currentLevel instanceof Level3) {
+            setLevel4();
+        } else if (currentLevel instanceof Level4) {
+            setLevel5();
         }
     }
 

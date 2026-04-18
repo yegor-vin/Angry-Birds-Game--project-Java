@@ -14,7 +14,7 @@ public class SplitStrategy implements AbilityStrategy {
         Bird upperBird = new Blue(bird.getX(), bird.getY(), 60.0, 60.0, 1, this, bird.getCurrentLevel());
         upperBird.setAbilityUse();
 
-        Bird lowerBird = new Blue(bird.getX(), bird.getY(), 60.0, 60.0, 1, this,  bird.getCurrentLevel());
+        Bird lowerBird = new Blue(bird.getX(), bird.getY(), 60.0, 60.0, 1, this, bird.getCurrentLevel());
         lowerBird.setAbilityUse();
 
         upperBird.launch();

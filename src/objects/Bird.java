@@ -75,10 +75,6 @@ public abstract class Bird extends GameObject {
         return this.currentLevel;
     }
 
-    public void cantBeLaunched() {
-        this.canBeLaunched = false;
-    }
-
     public AbilityStrategy getStrategy() {
         return this.strategy;
     }

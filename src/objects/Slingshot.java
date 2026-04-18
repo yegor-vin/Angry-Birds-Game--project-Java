@@ -48,9 +48,15 @@ public class Slingshot {
     public void onMousePressed(double x, double y) {
         if (loadedBird == null) return;
 
-        isDragged = true;
-        this.currentX = x;
-        this.currentY = y;
+
+        double hitRadius = 100;
+        double dx = x - restX;
+        double dy = y - restY;
+        if (Math.sqrt(dx * dx + dy * dy) < hitRadius) {
+            isDragged = true;
+            this.currentX = x;
+            this.currentY = y;
+        }
 
     }
 
@@ -98,6 +104,27 @@ public class Slingshot {
                 centerY - height, width, height);
 
         if (isDragged && loadedBird != null) {
+            double simX = loadedBird.getX() + loadedBird.getWidth() / 2;
+            double simY = loadedBird.getY() + loadedBird.getHeight() / 2;
+            double simVX = (restX - currentX) * power;
+            double simVY = (restY - currentY) * power;
+            double gravity = 400;
+            double tStep = 0.13;
+
+            g.setFill(Color.WHITE);
+            g.setGlobalAlpha(1.0);
+            for (int i = 1; i < 7; i++) {
+                double t = i * tStep;
+                double nextX = simX + simVX * t;
+                double nextY = simY + simVY * t + 0.5 * gravity * t * t;
+                
+                double dotSize = 8;
+                
+                g.fillOval(nextX - dotSize/2, nextY - dotSize/2, dotSize, dotSize);
+            }
+
+
+
             g.setStroke(Color.rgb(48, 23, 8));
             g.setLineWidth(10);
 
