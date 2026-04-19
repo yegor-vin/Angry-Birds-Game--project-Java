@@ -9,10 +9,27 @@ import objects.Obstacle;
 import java.util.List;
 import java.util.ArrayList;
 
-public class PhysicsEngine {
+/**
+ * Handles all physics calculations in the game.
+ *
+ * Responsible for:
+ * - Applying gravity and motion updates
+ * - Detecting and resolving collisions
+ * - Simulating object interactions (birds, pigs, obstacles)
+ * - Handling chain reactions (falling structures)
+ */
 
+public class PhysicsEngine {
+    /** Gravity applied to bird*/
     private double gravity = 400;
+    /** Time per one frame*/
     private double deltaTime = 0.016; // Approximately 60 FPS
+
+    /**
+     * Applies gravity on launched bird and updates its position.
+     *
+     * @param bird, the bird to update coords.
+     * */
 
     public void applyGravity(Bird bird) {
         bird.setVelocityY(bird.getVelocityY() + gravity * deltaTime);
@@ -21,6 +38,19 @@ public class PhysicsEngine {
         bird.setX(bird.getX() + bird.getVelocityX() * deltaTime);
         bird.setY(bird.getY() + bird.getVelocityY() * deltaTime);
     }
+
+    /**
+     * Updates physics for the current frame.
+     *
+     * Handles:
+     * - Bird movement
+     * - Ground collision (bounce + friction)
+     * - Collision with pigs and obstacles
+     * - Chain reaction effects
+     *
+     * @param bird current active bird
+     * @param level current level state
+     */
 
     public void update(Bird bird, Level level) {
         if (bird != null && bird.getIsLaunched()) {
@@ -53,6 +83,14 @@ public class PhysicsEngine {
 
         handleChainReaction(level);
     }
+
+    /**
+     * Simulates falling of unsupported objects (chain reactions).
+     *
+     * Objects without ground or structural support will fall down.
+     *
+     * @param level current level
+     */
 
     private void handleChainReaction(Level level) {
         List<GameObject> dynamicObjects = new ArrayList<>();
@@ -90,10 +128,31 @@ public class PhysicsEngine {
         }
     }
 
+    /**
+     *Checking for collisions between bird and object
+     *
+     * @param bird the bird
+     * @param object the target object to check collision with
+     * @return true if object and bird intersect, false otherwise
+     */
+
     public boolean checkCollision(Bird bird, GameObject object) {
         return bird.intersects(object);
     }
 
+
+
+    /**
+     * Resolves collision between a bird and a game object.
+     *
+     * Handles:
+     * - Damage calculation
+     * - Velocity changes for bird(bounce, slowdown)
+     * - Position correction of bird
+     *
+     * @param obj object hit (Pig or Obstacle)
+     * @param bird the bird causing collision
+     */
     public void resolveCollision(GameObject obj, Bird bird) {
         double birdCenterX = bird.getX() + bird.getWidth() / 2;
         double birdCenterY = bird.getY() + bird.getHeight() / 2;

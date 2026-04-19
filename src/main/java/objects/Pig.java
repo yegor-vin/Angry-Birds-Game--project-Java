@@ -8,12 +8,10 @@ import javafx.scene.image.Image;
 public class Pig extends GameObject {
     private double health = 150;
     private Image image;
-    private boolean isKing;
 
 
     public Pig(double x, double y, double width, double height, double mass, boolean isKing) {
         super(x, y, width, height, mass);
-        this.isKing = isKing;
         if (isKing) {
             image = new Image(getClass().getResourceAsStream("/images/kingPig.png"));
         } else {

@@ -19,21 +19,44 @@ import gameEngine.InputHandler;
 import gameEngine.PhysicsEngine;
 import objects.Slingshot;
 
+/**
+ * Main game class for the Angry Birds application.
+ *
+ * This class is responsible for:
+ * - Initializing the JavaFX application
+ * - Managing scenes and screens (menu, levels, win/lose)
+ * - Handling the game loop (update + render)
+ * - Controlling level transitions and game state
+ */
 
 public class Game extends Application {
-
+    /** Current active level */
     private Level currentLevel;
+    /** Graphics content used for drawing */
     private GraphicsContext gc;
+    /** Canvas for reading game objects */
     private Canvas canvas;
+    /** Current active bird */
     private Bird currentBird;
+    /** Physics engine for handling movement and collisions */
     private PhysicsEngine physicsEngine;
+    /** Handles user input (mouse interactions) */
     private InputHandler inputHandler;
+    /** Slingshot used to launch birds */
     private Slingshot slingshot;
+    /** Root container for all UI elements */
     private StackPane root;
+    /** Currently displayed screen */
     private Pane currentScreen;
+    /** Provides pause before Victory and Defeat screens are set */
     private PauseTransition pause;
 
-
+    /**
+     * Entry point for JavaFX application.
+     * Initializes UI components, scene, and starts the game loop.
+     *
+     * @param stage primary application window
+     */
     @Override
     public void start(Stage stage) {
 
@@ -72,6 +95,10 @@ public class Game extends Application {
 
     }
 
+    /**
+     * Starts the main game loop using AnimationTimer.
+     * Continuously updates and renders the game.
+     */
     private void startGameLoop() {
         new AnimationTimer() {
             @Override
@@ -84,7 +111,12 @@ public class Game extends Application {
         }.start();
     }
 
-
+    /**
+     * Sets the current visible screen.
+     * Removes the previous screen and adds the new one.
+     *
+     * @param screen the new screen to display
+     */
     public void setScreen(Pane screen) {
 
         if (currentScreen != null) {
@@ -99,24 +131,25 @@ public class Game extends Application {
 
     }
 
+    /** Displays the main menu screen */
     public void selectMenuScreen() {
         setScreen(new MenuScreen(this));
 
 
     }
-
+    /** Displays the level selection screen */
     public void selectLevelScreen() {
 
         setScreen(new LevelScreen(this));
 
 
     }
-
+    /** Displays the game screen */
     public void levelScreen() {
         setScreen(new GameScreen(this));
 
     }
-
+    /** Set level 1 as current level, start and initialize it */
     public void setLevel1() {
         this.currentLevel = new Level1(3, 2, 12);
         currentLevel.setSlingshot(slingshot);
@@ -126,7 +159,7 @@ public class Game extends Application {
 
         levelScreen();
     }
-
+    /** Set level 2 as current level, start and initialize it */
     public void setLevel2() {
         this.currentLevel = new Level2(3, 3, 9);
         currentLevel.setSlingshot(slingshot);
@@ -136,7 +169,7 @@ public class Game extends Application {
 
         levelScreen();
     }
-
+    /** Set level 3 as current level, start and initialize it */
     public void setLevel3() {
         this.currentLevel = new Level3(4, 4, 15);
         currentLevel.setSlingshot(slingshot);
@@ -146,7 +179,7 @@ public class Game extends Application {
 
         levelScreen();
     }
-
+    /** Set level 4 as current level, start and initialize it */
     public void setLevel4() {
         this.currentLevel = new Level4(3, 3, 8);
         currentLevel.setSlingshot(slingshot);
@@ -156,7 +189,7 @@ public class Game extends Application {
 
         levelScreen();
     }
-
+    /** Set level 5 as current level, start and initialize it */
     public void setLevel5() {
         this.currentLevel = new Level5(4, 4, 16);
         currentLevel.setSlingshot(slingshot);
@@ -167,7 +200,9 @@ public class Game extends Application {
         levelScreen();
     }
 
-
+    /**
+     * Renders all game objects onto the canvas.
+     */
     private void render() {
         gc.clearRect(0, 0, canvas.getWidth(), canvas.getHeight());
         if (this.currentLevel != null) {
@@ -175,7 +210,9 @@ public class Game extends Application {
         }
 
     }
-
+    /**
+     * Exits the level, resets level and returning on level select screen.
+     */
     public void exitLevel() {
         currentLevel.resetLevel();
         currentLevel = null;
@@ -183,6 +220,9 @@ public class Game extends Application {
         selectLevelScreen();
     }
 
+    /**
+     * Updates game logic, including physics and win/lose conditions, setting next bird in slingshot if launched bird is stopped.
+     */
     public void update() {
         currentLevel.update(physicsEngine);
 
@@ -216,16 +256,24 @@ public class Game extends Application {
             }
         }
     }
-
+    /**
+     * Handles mouse press event on slingshot
+     */
     public void onMousePressed(double x, double y) {
         slingshot.onMousePressed(x, y);
 
     }
 
+    /**
+     * Handles mouse drag event on slingshot.
+     */
     public void onMouseDragged(double x, double y) {
         slingshot.onMouseDragged(x, y);
     }
 
+    /**
+     * Handles mouse release event on slingshot
+     */
     public void onMouseReleased(double x, double y) {
         slingshot.onMouseReleased();
     }
@@ -238,15 +286,24 @@ public class Game extends Application {
         return currentLevel;
     }
 
+    /**
+     * Displays win screen.
+     */
     public void setWinScreen() {
         setScreen(new WinScreen(this));
 
     }
-
+    /**
+     * Displays lose screen.
+     */
     public void setLoseScreen() {
         setScreen(new LoseScreen(this));
     }
 
+
+    /**
+     * Restarts the current level.
+     */
     public void restartLevel() {
         currentLevel.resetLevel();
 
@@ -263,6 +320,9 @@ public class Game extends Application {
         }
     }
 
+    /**
+     * Starts next level based on current level.
+     */
     public void startNextLevel() {
         if (currentLevel instanceof Level1) {
             setLevel2();
