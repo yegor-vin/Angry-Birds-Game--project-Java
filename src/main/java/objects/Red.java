@@ -1,0 +1,23 @@
+package objects;
+
+
+import abilityStrategy.AbilityStrategy;
+import javafx.scene.canvas.GraphicsContext;
+import javafx.scene.image.Image;
+import levels.Level;
+
+public class Red extends Bird{
+    private Image image;
+
+    public Red(double x, double y, double width, double height, double mass, Level level) {
+        super(x, y, width, height, mass, level);
+        image = new Image(getClass().getResourceAsStream("/images/red.png"));
+
+    }
+
+    @Override
+    public void draw(GraphicsContext g) {
+        g.drawImage(image, getX(), getY(), getWidth(), getHeight());
+    }
+
+}
