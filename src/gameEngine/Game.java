@@ -148,7 +148,7 @@ public class Game extends Application {
     }
 
     public void setLevel4() {
-        this.currentLevel = new Level4(4, 4, 8);
+        this.currentLevel = new Level4(3, 3, 8);
         currentLevel.setSlingshot(slingshot);
         currentLevel.initLevel();
         currentBird = currentLevel.nextBird();
@@ -158,7 +158,7 @@ public class Game extends Application {
     }
 
     public void setLevel5() {
-        this.currentLevel = new Level5(3, 1, 5);
+        this.currentLevel = new Level5(4, 4, 16);
         currentLevel.setSlingshot(slingshot);
         currentLevel.initLevel();
         currentBird = currentLevel.nextBird();

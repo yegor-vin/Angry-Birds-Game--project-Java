@@ -8,11 +8,17 @@ import javafx.scene.image.Image;
 public class Pig extends GameObject {
     private double health = 150;
     private Image image;
+    private boolean isKing;
 
 
-    public Pig(double x, double y, double width, double height, double mass) {
+    public Pig(double x, double y, double width, double height, double mass, boolean isKing) {
         super(x, y, width, height, mass);
-        image = new Image(getClass().getResourceAsStream("/images/pig.png"));
+        this.isKing = isKing;
+        if (isKing) {
+            image = new Image(getClass().getResourceAsStream("/images/kingPig.png"));
+        } else {
+            image = new Image(getClass().getResourceAsStream("/images/pig.png"));
+        }
     }
 
     public void takeDamage(double damage) {
@@ -26,7 +32,7 @@ public class Pig extends GameObject {
 
     @Override
     public void draw(GraphicsContext g) {
-           g.drawImage(image, getX(),getY(), getWidth(), getHeight());
+        g.drawImage(image, getX(), getY(), getWidth(), getHeight());
 
     }
 }

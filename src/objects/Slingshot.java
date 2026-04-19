@@ -29,7 +29,7 @@ public class Slingshot {
         this.centerY = y;
         this.width = width;
         this.height = height;
-        this.maxDistance = width; // Increased max drag distance
+        this.maxDistance = width;
 
         image = new Image(getClass().getResourceAsStream("/images/slingshot.png"));
     }

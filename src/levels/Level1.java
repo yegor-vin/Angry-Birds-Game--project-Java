@@ -1,11 +1,11 @@
 package levels;
 
-import levels.Level;
+
 import objects.Blue;
 import objects.Obstacle;
 import objects.Pig;
 import abilityStrategy.SplitStrategy;
-import gameEngine.Game;
+
 
 
 public class Level1 extends Level {
@@ -29,10 +29,10 @@ public class Level1 extends Level {
 
         for (int i = 0; i < numberOfPigs; i++) {
             if (i == 0) {
-                getPigs().add(new Pig((1010), (840), 70, 70, 3));
+                getPigs().add(new Pig((1010), (840), 70, 70, 3, false));
 
             } else {
-                getPigs().add(new Pig((1100), (840 - 170), 70, 70, 3));
+                getPigs().add(new Pig((1100), (840 - 170), 70, 70, 3, false));
 
             }
 

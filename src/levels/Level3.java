@@ -3,7 +3,7 @@ package levels;
 import abilityStrategy.SpeedStrategy;
 import abilityStrategy.SplitStrategy;
 import objects.*;
-import gameEngine.Game;
+
 
 public class Level3 extends Level {
     private int numberOfBirds;
@@ -39,16 +39,16 @@ public class Level3 extends Level {
         for (int i = 0; i < numberOfPigs; i++) {
             switch (i) {
                 case 0:
-                    getPigs().add(new Pig((1015 + 83), (840), 70, 70, 3));
+                    getPigs().add(new Pig((1015 + 83), (840), 70, 70, 3, false));
                     break;
                 case 1:
-                    getPigs().add(new Pig((1015 + 48), (840 - 177), 70, 70, 3));
+                    getPigs().add(new Pig((1015 + 48), (840 - 177), 70, 70, 3, false));
                     break;
                 case 2:
-                    getPigs().add(new Pig((1015 + 131), (840 - 177), 70, 70, 3));
+                    getPigs().add(new Pig((1015 + 131), (840 - 177), 70, 70, 3, false));
                     break;
                 case 3:
-                    getPigs().add(new Pig((1012 + 87), (840 - 400), 70, 70, 3));
+                    getPigs().add(new Pig((1012 + 87), (840 - 400), 70, 70, 3, false));
                     break;
             }
 

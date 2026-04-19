@@ -22,7 +22,7 @@ public class Obstacle extends GameObject {
                 this.health = 60 ;
                 break;
             case "Stone":
-                this.health = 100;
+                this.health = 130;
                 break;
         }
     }

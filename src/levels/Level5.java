@@ -1,11 +1,7 @@
 package levels;
 
-import abilityStrategy.SplitStrategy;
-import gameEngine.Game;
-import objects.Blue;
-import objects.Obstacle;
-import objects.Pig;
-import levels.Level;
+import abilityStrategy.ExplodeStrategy;
+import objects.*;
 
 public class Level5 extends Level {
     private int numberOfBirds;
@@ -22,21 +18,91 @@ public class Level5 extends Level {
     @Override
     public void initLevel() {
         for (int i = 0; i < numberOfBirds; i++) {
-            getBirds().add(new Blue((370 - i * 50), 880, 60.0, 60.0, 1, new SplitStrategy(), this));
+            if (i < 2) {
+                getBirds().add(new Bomb((370 - 60 * i), 870, 60.0, 60.0, 5, new ExplodeStrategy(), this));
+
+            } else if (i == 2) {
+                getBirds().add(new Terence((370 - 130), (870 - 5), 65.0, 65.0, 8, this));
+
+            } else {
+                getBirds().add(new Terence((370 - 200), (870 - 5), 65.0, 65.0, 8, this));
+
+            }
+
         }
 
         for (int i = 0; i < numberOfPigs; i++) {
-            getPigs().add(new Pig((700), (840 - 90 * 5), 80, 80, 3));
+            switch (i) {
+                case 0:
+                    getPigs().add(new Pig((1019 + 87), (840), 70, 70, 3, false));
+                    break;
+                case 1:
+                    getPigs().add(new Pig((1019 + 87), (840 - 180), 70, 70, 3, false));
+                    break;
+                case 2:
+                    getPigs().add(new Pig((1019 + 87), (840 - 360), 70, 70, 3, false));
+                    break;
+                case 3:
+                    getPigs().add(new Pig((1455), (840 - 160), 100, 100, 5, true));
+                    break;
+            }
 
         }
 
         for (int i = 0; i < numberOfObstacles; i++) {
-            getObstacles().add(new Obstacle((700), (840 - 90 * i), 10, 90, "Glass", 1.5));
-            if (i > 2) {
-                getObstacles().add(new Obstacle((1000), (840 - 90 * i), 10, 90, "Glass", 1.5));
+            if (i < 2) {
+                getObstacles().add(new Obstacle((1000 + 87 * i), 840, 17, 90, "Stone", 10));
+            } else if (i == 3) {
+                getObstacles().add(new Obstacle((1000 + 178), 840, 17, 90, "Stone", 10));
+            } else if (i == 2) {
+                getObstacles().add(new Obstacle((1000), (840 - 110), 97, 17, "Stone", 10));
+            } else if (i == 4) {
+                getObstacles().add(new Obstacle((1000 + 98), (840 - 110), 97, 17, "Stone", 10));
+            } else if (i > 4 && i < 8) {
+                if (i == 5) {
+                    getObstacles().add(new Obstacle((1000), (840 - 202), 17, 90, "Stone", 10));
+
+                } else if (i == 6) {
+                    getObstacles().add(new Obstacle((1000 + 87), (840 - 202), 17, 90, "Stone", 10));
+
+                } else if (i == 7) {
+                    getObstacles().add(new Obstacle((1000), (840 - 223), 97, 17, "Stone", 10));
+
+                }
+            }
+            else if (i == 8) {
+                getObstacles().add(new Obstacle((1000 + 178), (840 - 202), 17, 90, "Stone", 10));
+            }
+            else if (i == 9) {
+                getObstacles().add(new Obstacle((1000 + 98), (840 - 223), 97, 17, "Stone", 10));
 
             }
 
+            else if (i > 9 && i < 13) {
+                if (i == 10) {
+                    getObstacles().add(new Obstacle((1000), (840 - 315), 17, 90, "Stone", 10));
+
+                } else if (i == 11) {
+                    getObstacles().add(new Obstacle((1000 + 87), (840 - 315), 17, 90, "Stone", 10));
+
+                } else if (i == 12) {
+                    getObstacles().add(new Obstacle((1000), (840 - 336), 97, 17, "Stone", 10));
+
+                }
+            }
+
+            else if (i == 13) {
+                getObstacles().add(new Obstacle((1000 + 178), (840 - 315), 17, 90, "Stone", 10));
+            }
+            else if (i == 14) {
+                getObstacles().add(new Obstacle((1000 + 98), (840 - 336), 97, 17, "Stone", 10));
+
+            }
+
+            else if (i == 15) {
+                getObstacles().add(new Obstacle((1450), 840 , 100, 80, "Stone", 15));
+
+            }
         }
     }
 

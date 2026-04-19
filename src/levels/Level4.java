@@ -2,9 +2,8 @@ package levels;
 
 import abilityStrategy.ExplodeStrategy;
 import abilityStrategy.SpeedStrategy;
-import abilityStrategy.SplitStrategy;
 import objects.*;
-import gameEngine.Game;
+
 
 public class Level4 extends Level {
     private int numberOfBirds;
@@ -25,9 +24,9 @@ public class Level4 extends Level {
                 getBirds().add(new Chuck((370), 870, 55.0, 55.0, 2, new SpeedStrategy(), this));
 
             } else if (i == 1) {
-                getBirds().add(new Bomb((370 - 60), 870, 55.0, 55.0, 5, new ExplodeStrategy(), this));
+                getBirds().add(new Bomb((370 - 60), 870, 60.0, 60.0, 5, new ExplodeStrategy(), this));
             } else if (i == 2) {
-                getBirds().add(new Bomb((370 - 120), 870, 55.0, 55.0, 5, new ExplodeStrategy(), this));
+                getBirds().add(new Bomb((370 - 120), 870, 60.0, 60.0, 5, new ExplodeStrategy(), this));
 
             }
 
@@ -36,13 +35,13 @@ public class Level4 extends Level {
         for (int i = 0; i < numberOfPigs; i++) {
             switch (i) {
                 case 0:
-                    getPigs().add(new Pig((1019 + 87), (840), 70, 70, 3));
+                    getPigs().add(new Pig((1019 + 87), (840), 70, 70, 3, false));
                     break;
                 case 1:
-                    getPigs().add(new Pig((1015 + 48), (840 - 180), 70, 70, 3));
+                    getPigs().add(new Pig((1015 + 48), (840 - 180), 70, 70, 3, false));
                     break;
                 case 2:
-                    getPigs().add(new Pig((1019), (840), 70, 70, 3));
+                    getPigs().add(new Pig((1019), (840), 70, 70, 3, false));
                     break;
             }
 
