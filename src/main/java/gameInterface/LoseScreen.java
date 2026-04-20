@@ -14,8 +14,33 @@ import javafx.scene.shape.SVGPath;
 import levels.Level5;
 
 
+/**
+ * Represents the "lose" (defeat) overlay displayed when the player fails a level.
+ *
+ * This screen appears on top of the current game view and blocks user interaction
+ * with underlying elements. It provides options to either restart the level
+ * or exit back to the menu.
+ *
+ * The layout consists of:
+ *  A title indicating defeat
+ *  A restart button to replay the current level
+ *  >An exit button to leave the level
+ *
+ * User interactions are handled via mouse click event handlers, which delegate
+ * control to the {@link Game} instance.
+ */
 public class LoseScreen extends StackPane {
 
+    /**
+     * Constructs the lose screen overlay.
+     * <p>
+     * Initializes UI components, applies styling, and sets up event handlers
+     * for restarting or exiting the level. The overlay consumes mouse events
+     * to prevent interaction with underlying UI elements.
+     * </p>
+     *
+     * @param game the main game instance used to control level flow
+     */
     public LoseScreen(Game game) {
         this.setStyle("-fx-background-color: rgba(0, 0, 0, 0.7)");
         this.setVisible(true);

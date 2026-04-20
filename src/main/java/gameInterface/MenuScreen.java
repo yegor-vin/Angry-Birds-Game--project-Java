@@ -8,12 +8,31 @@ import javafx.scene.paint.Color;
 import javafx.scene.layout.Pane;
 import gameEngine.Game;
 
-
+/**
+ * Represents the main menu screen of the game.
+ *
+ * This screen is the entry point for user interaction and provides options
+ * to start the game or exit the application. It includes a title image,
+ * a play button for navigating to the level selection screen, and an exit
+ * button for terminating the application.
+ *
+ * The layout uses property bindings to dynamically position elements
+ * relative to the screen size.
+ *
+ * User interactions are handled by mouse click event listeners,
+ * which delegate control to the {@link Game} instance or the system.
+ */
 public class MenuScreen extends Pane {
 
     public MenuScreen(Game game) {
 
-
+        /**
+         * Constructs the main menu screen.
+         * Initializes UI components, applies styling, loads graphical resources,
+         * and registers event handlers for user interaction.
+         *
+         * @param game the main game instance used for screen navigation
+         */
         Button playButton = new Button("PLAY");
         Button exitButton = new Button("");
 
