@@ -8,10 +8,35 @@ import javafx.scene.paint.Color;
 import gameEngine.Game;
 
 
+
+/**
+ * Represents the main in-game UI overlay displayed during gameplay.
+ *
+ * This class is responsible for rendering and managing user interface elements
+ * such as the pause button, score display, and pause menu overlay.
+ * It interacts with the {@link Game} instance to control game state (pause/resume)
+ * and reflect score updates.
+ *
+ * The layout dynamically adjusts to the size of the parent container using
+ * property bindings.
+ */
 public class GameScreen extends Pane {
+    /** Overlay displayed when the game is paused */
     private PauseOverlay pauseMenu;
+    /** Label displayed the current score */
     private Label scoreLabel;
 
+
+    /**
+     * Class constructor that constructs the UI components such as:
+     *
+     *  - Pause button with svg icon
+     *  - Score Label that positioned dynamically
+     *  - Pause menu overlay
+     *
+     *   Also binds layout properties and sets up event handlers.
+     *   @param game the main game instance used to control game state
+     * */
     public GameScreen(Game game) {
         setPickOnBounds(false);
 
@@ -54,14 +79,28 @@ public class GameScreen extends Pane {
         }
     }
 
+
+    /**
+     * Updates the displayed score.
+     *
+     * @param score the current score to be shown on the screen
+     */
     public void updateScore(int score) {
         scoreLabel.setText("Score: " + score);
     }
 
+
+    /**
+     * Resumes to game by hiding pause overlay.
+     */
     private void resumeGame() {
         pauseMenu.hide();
     }
 
+
+    /**
+     * Pauses the game by showing the pause overlay.
+     */
     private void pauseGame() {
         pauseMenu.show();
     }

@@ -7,9 +7,35 @@ import javafx.scene.paint.Color;
 import gameEngine.Game;
 import levels.Level1;
 
+/**
+ * Represents the level selection screen of the game.
+ *
+ * This class provides a user interface that allows the player to choose
+ * between different game levels or return to the main menu.
+ * Each level is represented by a button, and selecting a level triggers
+ * the corresponding method in the {@link Game} class.
+ *
+ * The screen includes:
+ * Five level selection buttons
+ * back button to return to the main menu
+ *
+ *
+ *
+ * User interactions are handled by event listeners that detect mouse click,
+ * which delegate control to the {@link Game} instance.
+ */
 public class LevelScreen extends Pane {
 
-
+    /**
+     * Constructs the level selection screen.
+     *
+     * Initializes all UI components, applies styling, sets their positions,
+     * and registers event handlers for user interaction.
+     *
+     *
+     * @param game the main game instance used to set levels
+     *             and navigate between screens
+     */
     public LevelScreen(Game game) {
 
         Button level1Button = new Button("1");
@@ -91,6 +117,5 @@ public class LevelScreen extends Pane {
 
 
     }
-
 
 }
