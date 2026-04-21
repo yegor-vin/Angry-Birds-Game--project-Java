@@ -24,7 +24,7 @@ import levels.Level5;
  * The layout consists of:
  *  A title indicating defeat
  *  A restart button to replay the current level
- *  >An exit button to leave the level
+ *  An exit button to leave the level
  *
  * User interactions are handled via mouse click event handlers, which delegate
  * control to the {@link Game} instance.

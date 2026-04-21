@@ -12,9 +12,42 @@ import javafx.scene.paint.Color;
 import javafx.scene.shape.SVGPath;
 import levels.Level5;
 
-
+/**
+ * Represents the "win" (victory) overlay displayed when the player wins a level.
+ *
+ * This screen appears on top of the current game view and blocks user interaction
+ * with underlying elements. It provides options to either move to next level
+ * or exit back to the menu.
+ *
+ * The layout consists of:
+ *  A title indicating victory
+ *  A label displaying the player's score
+ *  A button to move to next level
+ *  An exit button to leave the level
+ *
+ * If the current level is the last one (e.g., {@link Level5}), the option
+ * to proceed to the next level is not shown.
+ *
+ * User interactions are handled via mouse click event handlers, which delegate
+ * control to the {@link Game} instance.
+ */
 public class WinScreen extends StackPane {
+    /** Label displaying the final score achieved by the player */
     private Label scoreLabel;
+
+
+    /**
+     * Constructs the win screen overlay.
+     * <p>
+     * Initializes UI components, applies styling, displays the current score,
+     * and sets up event handlers for navigating to the next level or exiting
+     * the current level. Mouse events are consumed to prevent interaction
+     * with underlying UI elements.
+     * </p>
+     *
+     * @param game the main game instance used to control level progression
+     *             and navigation
+     */
     public WinScreen(Game game) {
         this.setStyle("-fx-background-color: rgba(0, 0, 0, 0.7)");
         this.setVisible(true);
