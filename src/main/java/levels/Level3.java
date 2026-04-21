@@ -4,12 +4,34 @@ import abilityStrategy.SpeedStrategy;
 import abilityStrategy.SplitStrategy;
 import objects.*;
 
-
+/**
+ * Concrete implementation of a game level 3.
+ *
+ * This class defines the initial configuration of Level 3, including
+ * the number and placement of birds, pigs, and obstacles.
+ *
+ * The level uses {@link Red}, {@link Chuck} and {@link Blue} birds with a {@link SpeedStrategy} and {@link SplitStrategy},
+ * and constructs a predefined obstacle structure made of wooden and glass elements.
+ *
+ * The layout and composition of entities are determined by the parameters
+ * provided to the constructor.
+ */
 public class Level3 extends Level {
+    /** Number of birds available to the player */
     private int numberOfBirds;
+    /** Number of pigs in the level */
     private int numberOfPigs;
+    /** Number of obstacles in the level */
     private int numberOfObstacles;
 
+
+    /**
+     * Constructs Level 3 with the specified configuration.
+     *
+     * @param numberOfBirds      number of birds to initialize
+     * @param numberOfPigs       number of pigs to initialize
+     * @param numberOfObstacles  number of obstacles to initialize
+     */
     public Level3(int numberOfBirds, int numberOfPigs, int numberOfObstacles) {
         this.numberOfBirds = numberOfBirds;
         this.numberOfPigs = numberOfPigs;
@@ -17,6 +39,18 @@ public class Level3 extends Level {
 
     }
 
+
+    /**
+     * Initializes the level by creating and positioning all game entities, overrides the Level class method "initLevel".
+     *
+     * This includes:
+     * - Spawning birds at the starting position
+     * - Placing pigs at predefined coordinates
+     * - Constructing a multi-layer obstacle structure
+     *
+     * Obstacles are arranged using conditional logic to form a vertical
+     * structure composed of wooden and glass elements.
+     */
     @Override
     public void initLevel() {
         for (int i = 0; i < numberOfBirds; i++) {

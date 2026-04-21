@@ -2,17 +2,37 @@ package levels;
 
 
 import abilityStrategy.SpeedStrategy;
-import objects.Chuck;
-import objects.Red;
-import objects.Obstacle;
-import objects.Pig;
+import abilityStrategy.SplitStrategy;
+import objects.*;
 
-
+/**
+ * Concrete implementation of a game level 2.
+ *
+ * This class defines the initial configuration of Level 2, including
+ * the number and placement of birds, pigs, and obstacles.
+ *
+ * The level uses {@link Red} and {@link Chuck} birds with a {@link SpeedStrategy},
+ * and constructs a predefined obstacle structure made of wooden elements.
+ *
+ * The layout and composition of entities are determined by the parameters
+ * provided to the constructor.
+ */
 public class Level2 extends Level {
+    /** Number of birds available to the player */
     private int numberOfBirds;
+    /** Number of pigs in the level */
     private int numberOfPigs;
+    /** Number of obstacles in the level */
     private int numberOfObstacles;
 
+
+    /**
+     * Constructs Level 2 with the specified configuration.
+     *
+     * @param numberOfBirds      number of birds to initialize
+     * @param numberOfPigs       number of pigs to initialize
+     * @param numberOfObstacles  number of obstacles to initialize
+     */
     public Level2(int numberOfBirds, int numberOfPigs, int numberOfObstacles) {
         this.numberOfBirds = numberOfBirds;
         this.numberOfPigs = numberOfPigs;
@@ -20,6 +40,17 @@ public class Level2 extends Level {
 
     }
 
+    /**
+     * Initializes the level by creating and positioning all game entities, overrides the Level class method "initLevel".
+     *
+     * This includes:
+     * - Spawning birds at the starting position
+     * - Placing pigs at predefined coordinates
+     * - Constructing a multi-layer obstacle structure
+     *
+     * Obstacles are arranged using conditional logic to form a vertical
+     * structure composed of wooden elements.
+     */
     @Override
     public void initLevel() {
         for (int i = 0; i < numberOfBirds; i++) {
