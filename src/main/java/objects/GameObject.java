@@ -2,14 +2,38 @@ package objects;
 
 import javafx.scene.canvas.GraphicsContext;
 
-public abstract class GameObject {
 
+/**
+ * Abstract base class representing a generic object in the game world.
+ *
+ * A game object defines common physical properties such as position,
+ * size, and mass. It also provides basic functionality like intersection
+ * detection and rendering.
+ *
+ * All interactive entities in the game (e.g., birds, pigs, obstacles)
+ * extend this class and implement their own rendering logic.
+ */
+public abstract class GameObject {
+    /** X-coordinate of the object */
     private double x;
+    /** Y-coordinate of the object */
     private double y;
+    /** Width of the object */
     private double width;
+    /** Height of the object */
     private double height;
+    /** Mass of the object */
     private double mass;
 
+    /**
+     * Constructs a game object with specified position, size, and mass.
+     *
+     * @param x      initial x-coordinate
+     * @param y      initial y-coordinate
+     * @param width  width of the object
+     * @param height height of the object
+     * @param mass   mass of the object
+     */
     public GameObject(double x, double y, double width, double height, double mass) {
         this.x = x;
         this.y = y;
@@ -46,8 +70,25 @@ public abstract class GameObject {
         this.y = y;
     }
 
+
+    /**
+     * Abstract method that renders the object.
+     *
+     * Must be implemented by subclasses to define how the object
+     * is drawn on the screen.
+     *
+     * @param g the graphics context used for drawing
+     */
     public abstract void draw(GraphicsContext g);
 
+    /**
+     * Checks whether this object intersects with another object by comparing their bounding boxes.
+     *
+     * Uses axis-aligned bounding box collision detection.
+     *
+     * @param other the other game object
+     * @return true if the objects overlap, false otherwise
+     */
     public boolean intersects(GameObject other) {
         return x < other.x + other.width &&
                 x + width > other.x &&

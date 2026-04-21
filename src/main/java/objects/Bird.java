@@ -1,28 +1,70 @@
 package objects;
 
 
-import objects.GameObject;
 import levels.Level;
 
 
 
 import abilityStrategy.AbilityStrategy;
 
+/**
+ * Abstract base class representing a bird in the game.
+ *
+ * A bird is a dynamic game object that can be launched, move under
+ * physics simulation, and optionally use a special ability defined
+ * by a strategy.
+ *
+ * This class encapsulates common behavior such as velocity handling, birds coordinates,
+ * launch state, and ability usage, while concrete bird types define
+ * specific visuals and behaviors.
+ *
+ * The class utilizes the Strategy design pattern via {@link AbilityStrategy}
+ * to allow different birds to have unique abilities.
+ */
 public abstract class Bird extends GameObject {
-
+    /** Reference to the level the bird belongs to */
     private Level currentLevel;
+    /** Strategy defining the bird's special ability */
     private AbilityStrategy strategy;
+    /** horizontal velocity of the bird*/
     private double velocityX = 0;
+    /** vertical velocity of the bird*/
     private double velocityY = 0;
+    /** Indicates whether the bird has been launched */
     private boolean isLaunched = false;
+    /** Indicates whether the bird is allowed to be launched */
     private boolean canBeLaunched = true;
+    /** Indicates whether the bird's ability has been used */
     protected boolean abilityUsed = false;
 
+    /**
+     * Constructs a bird with a specific ability strategy.
+     *
+     * @param x        initial x-coordinate
+     * @param y        initial y-coordinate
+     * @param width    width of the bird
+     * @param height   height of the bird
+     * @param mass     mass used in physics calculations
+     * @param level    the level the bird belongs to
+     * @param strategy the ability strategy assigned to the bird
+     */
     public Bird(double x, double y, double width, double height, double mass, Level level, AbilityStrategy strategy) {
         super(x, y, width, height, mass);
         this.strategy = strategy;
         this.currentLevel = level;
     }
+
+
+    /**
+     * Constructs a bird without a special ability.
+     *
+     * @param x      initial x-coordinate
+     * @param y      initial y-coordinate
+     * @param width  width of the bird
+     * @param height height of the bird
+     * @param mass   mass used in physics calculations
+     * @param level  the level the bird belongs to
+     */
 
     public Bird(double x, double y, double width, double height, double mass, Level level) {
         this(x, y, width, height, mass, level, null);
@@ -50,10 +92,16 @@ public abstract class Bird extends GameObject {
         this.velocityY = velocityY;
     }
 
+    /**
+     * Marks the bird as launched.
+     */
     public void launch() {
         this.isLaunched = true;
     }
-    
+
+    /**
+     * @return true if the bird can be launched
+     */
     public boolean canBeLaunched() {
         return canBeLaunched;
     }
@@ -78,6 +126,11 @@ public abstract class Bird extends GameObject {
         return this.strategy;
     }
 
+    /**
+     * Executes the bird's special ability.
+     *
+     * The ability can only be used once and only if a strategy is assigned.
+     */
     public void useAbility() {
         if (!getAbilityUse() && getStrategy() != null) {
             getStrategy().useAbility(this);
