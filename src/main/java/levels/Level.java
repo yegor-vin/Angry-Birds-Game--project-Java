@@ -328,7 +328,7 @@ public abstract class Level {
         }
 
         /**
-         * Determines whether the explosion effect has finished.
+         * Determines whether the explosion effect has finished or not.
          *
          * @return true if the current time minus initial time is greater than duration , false otherwise
          */
