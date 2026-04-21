@@ -6,7 +6,7 @@ import javafx.scene.image.Image;
 import levels.Level;
 
 /**
- * Concrete implementation of a {@link Bomb} representing a bomb bird.
+ * Concrete implementation of a {@link Bird} representing a bomb bird.
  *
  * This bird type is rendered using a specific image and can utilize
  * a special ability defined by an {@link AbilityStrategy}.
