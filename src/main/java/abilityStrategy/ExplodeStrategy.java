@@ -7,8 +7,29 @@ import objects.Pig;
 import java.util.ArrayList;
 import java.util.List;
 
+
+/**
+ * Concrete implementation of {@link AbilityStrategy} that provides
+ * an explosive ability for a bird.
+ *
+ * When activated, the bird creates an explosion at its current position,
+ * damaging nearby pigs and obstacles within a defined radius.
+ *
+ * Damage decreases linearly with distance from the explosion center,
+ * meaning objects closer to the center receive more damage.
+ */
 public class ExplodeStrategy implements AbilityStrategy {
 
+    /**
+     * Implements useAbility method. Executes the explosion ability.
+     * This method:
+     * - Marks the bird's ability as used
+     * - Creates a visual explosion effect
+     * - Applies area-of-effect damage to nearby pigs and obstacles
+     * - Reduces the bird's velocity after the explosion
+     *
+     * @param bird the bird triggering the explosion
+     */
     @Override
     public void useAbility(Bird bird) {
         bird.setAbilityUse();

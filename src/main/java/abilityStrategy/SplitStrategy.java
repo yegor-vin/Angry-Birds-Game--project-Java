@@ -4,8 +4,30 @@ import abilityStrategy.AbilityStrategy;
 import objects.Bird;
 import objects.Blue;
 
+/**
+ * Concrete implementation of {@link AbilityStrategy} that provides
+ * a splitting ability for a bird.
+ *
+ * When activated, the original bird creates two additional birds that
+ * diverge vertically, allowing the player to hit multiple targets or
+ * increase the area of impact.
+ *
+ * The spawned birds inherit the original bird's position and horizontal
+ * velocity, but their vertical velocities are adjusted to create
+ * separation.
+ */
 public class SplitStrategy implements AbilityStrategy {
 
+    /**
+     * Implements useAbility method. Executes the split ability.
+     * This method:
+     * - Marks the ability as used
+     * - Creates two new birds at the current position
+     * - Assigns them modified velocities (upward and downward)
+     * - Adds them to the current level
+     *
+     * @param bird the bird triggering the split ability
+     */
     @Override
     public void useAbility(Bird bird) {
         bird.setAbilityUse();

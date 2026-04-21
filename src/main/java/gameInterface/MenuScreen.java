@@ -23,16 +23,15 @@ import gameEngine.Game;
  * which delegate control to the {@link Game} instance or the system.
  */
 public class MenuScreen extends Pane {
-
+    /**
+     * Constructs the main menu screen.
+     * Initializes UI components, applies styling, loads graphical resources,
+     * and registers event handlers for user interaction.
+     *
+     * @param game the main game instance used for screen navigation
+     */
     public MenuScreen(Game game) {
 
-        /**
-         * Constructs the main menu screen.
-         * Initializes UI components, applies styling, loads graphical resources,
-         * and registers event handlers for user interaction.
-         *
-         * @param game the main game instance used for screen navigation
-         */
         Button playButton = new Button("PLAY");
         Button exitButton = new Button("");
 
