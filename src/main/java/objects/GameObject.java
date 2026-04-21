@@ -1,28 +1,39 @@
 package objects;
 
+
 import javafx.scene.canvas.GraphicsContext;
 
 
 /**
  * Abstract base class representing a generic object in the game world.
- *
+ * <p>
  * A game object defines common physical properties such as position,
  * size, and mass. It also provides basic functionality like intersection
  * detection and rendering.
- *
+ * <p>
  * All interactive entities in the game (e.g., birds, pigs, obstacles)
  * extend this class and implement their own rendering logic.
  */
 public abstract class GameObject {
-    /** X-coordinate of the object */
+    /**
+     * X-coordinate of the object
+     */
     private double x;
-    /** Y-coordinate of the object */
+    /**
+     * Y-coordinate of the object
+     */
     private double y;
-    /** Width of the object */
+    /**
+     * Width of the object
+     */
     private double width;
-    /** Height of the object */
+    /**
+     * Height of the object
+     */
     private double height;
-    /** Mass of the object */
+    /**
+     * Mass of the object
+     */
     private double mass;
 
     /**
@@ -73,7 +84,7 @@ public abstract class GameObject {
 
     /**
      * Abstract method that renders the object.
-     *
+     * <p>
      * Must be implemented by subclasses to define how the object
      * is drawn on the screen.
      *
@@ -83,7 +94,7 @@ public abstract class GameObject {
 
     /**
      * Checks whether this object intersects with another object by comparing their bounding boxes.
-     *
+     * <p>
      * Uses axis-aligned bounding box collision detection.
      *
      * @param other the other game object

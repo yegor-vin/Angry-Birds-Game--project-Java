@@ -1,17 +1,24 @@
 package tests;
 
+import Exceptions.IllegalLevelParameterException;
 import levels.Level1;
 import objects.Pig;
 import org.junit.jupiter.api.Test;
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 import objects.Bird;
+
+import static org.junit.jupiter.api.Assertions.*;
 
 class LevelTest {
 
     @Test
-    void levelWinTest_allPigsDead() {
+    void levelConstructor_negativeValues_throwsException() {
+        assertThrows(IllegalLevelParameterException.class, () -> {
+            new Level1(-1, 2, 3);
+        });
+    }
+
+    @Test
+    void levelWinTest_allPigsDead() throws IllegalLevelParameterException {
         Level1 level = new Level1(2, 2, 3);
         level.initLevel();
         for (Pig pig : level.getPigs()) {
@@ -23,7 +30,7 @@ class LevelTest {
     }
 
     @Test
-    void levelWinTest_allPigsAlive() {
+    void levelWinTest_allPigsAlive() throws IllegalLevelParameterException {
         Level1 level = new Level1(2, 2, 3);
         level.initLevel();
         for (Pig pig : level.getPigs()) {
@@ -35,7 +42,7 @@ class LevelTest {
     }
 
     @Test
-    void levelLoseTest_noBirds_noPigs() {
+    void levelLoseTest_noBirds_noPigs() throws IllegalLevelParameterException {
         Level1 level = new Level1(0, 0, 3);
         level.initLevel();
 
@@ -45,7 +52,7 @@ class LevelTest {
     }
 
     @Test
-    void levelLoseTest_noBirds_PigsAlive() {
+    void levelLoseTest_noBirds_PigsAlive() throws IllegalLevelParameterException {
         Level1 level = new Level1(0, 3, 3);
         level.initLevel();
 
@@ -55,7 +62,7 @@ class LevelTest {
     }
 
     @Test
-    void levelLoseTest_BirdsExist_noPigs() {
+    void levelLoseTest_BirdsExist_noPigs() throws IllegalLevelParameterException {
         Level1 level = new Level1(2, 0, 3);
         level.initLevel();
 
@@ -66,7 +73,7 @@ class LevelTest {
 
 
     @Test
-    void levelNextBirdTest_BirdExists() {
+    void levelNextBirdTest_BirdExists() throws IllegalLevelParameterException {
         Level1 level = new Level1(2, 2, 3);
         level.initLevel();
 
@@ -77,7 +84,7 @@ class LevelTest {
     }
 
     @Test
-    void levelNextBirdTest_NoBirds() {
+    void levelNextBirdTest_NoBirds() throws IllegalLevelParameterException {
         Level1 level = new Level1(0, 2, 3);
         level.initLevel();
 
@@ -88,7 +95,7 @@ class LevelTest {
     }
 
     @Test
-    void levelScoreAddTest() {
+    void levelScoreAddTest() throws IllegalLevelParameterException{
         Level1 level = new Level1(0, 2, 3);
 
         level.addScore(10);

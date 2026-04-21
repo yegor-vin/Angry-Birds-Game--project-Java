@@ -1,5 +1,6 @@
 package levels;
 
+import Exceptions.IllegalLevelParameterException;
 import abilityStrategy.ExplodeStrategy;
 import abilityStrategy.SpeedStrategy;
 import abilityStrategy.SplitStrategy;
@@ -7,32 +8,48 @@ import objects.*;
 
 /**
  * Concrete implementation of a game level 4.
- *
+ * <p>
  * This class defines the initial configuration of Level 4, including
  * the number and placement of birds, pigs, and obstacles.
- *
+ * <p>
  * The level uses {@link Bomb} and {@link Chuck} birds with a {@link SpeedStrategy} and {@link ExplodeStrategy},
  * and constructs a predefined obstacle structure made of stones and wooden elements.
- *
+ * <p>
  * The layout and composition of entities are determined by the parameters
  * provided to the constructor.
  */
 public class Level4 extends Level {
-    /** Number of birds available to the player */
+    /**
+     * Number of birds available to the player
+     */
     private int numberOfBirds;
-    /** Number of pigs in the level */
+    /**
+     * Number of pigs in the level
+     */
     private int numberOfPigs;
-    /** Number of obstacles in the level */
+    /**
+     * Number of obstacles in the level
+     */
     private int numberOfObstacles;
 
     /**
-     * Constructs Level 4 with the specified configuration.
+     * Constructs a Level4 instance with the specified number of birds, pigs, and obstacles.
      *
-     * @param numberOfBirds      number of birds to initialize
-     * @param numberOfPigs       number of pigs to initialize
-     * @param numberOfObstacles  number of obstacles to initialize
+     * This constructor validates input parameters to ensure that the level is created
+     * in a consistent and valid state. Negative values are not allowed and will result
+     * in an exception.
+     *
+     * @param numberOfBirds      the number of birds available to the player
+     * @param numberOfPigs       the number of pigs present in the level
+     * @param numberOfObstacles  the number of obstacles placed in the level
+     *
+     * @throws IllegalLevelParameterException if any of the provided parameters are negative
      */
-    public Level4(int numberOfBirds, int numberOfPigs, int numberOfObstacles) {
+    public Level4(int numberOfBirds, int numberOfPigs, int numberOfObstacles) throws IllegalLevelParameterException {
+
+        if (numberOfBirds < 0 || numberOfPigs < 0 || numberOfObstacles < 0) {
+            throw new IllegalLevelParameterException("Parameters can't be negative");
+        }
         this.numberOfBirds = numberOfBirds;
         this.numberOfPigs = numberOfPigs;
         this.numberOfObstacles = numberOfObstacles;
@@ -41,12 +58,12 @@ public class Level4 extends Level {
 
     /**
      * Initializes the level by creating and positioning all game entities, overrides the Level class method "initLevel".
-     *
+     * <p>
      * This includes:
      * - Spawning birds at the starting position
      * - Placing pigs at predefined coordinates
      * - Constructing a multi-layer obstacle structure
-     *
+     * <p>
      * Obstacles are arranged using conditional logic to form a vertical
      * structure composed of stones and wooden elements.
      */

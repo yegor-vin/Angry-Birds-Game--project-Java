@@ -1,5 +1,6 @@
 package gameEngine;
 
+import Exceptions.IllegalLevelParameterException;
 import gameInterface.*;
 import javafx.animation.AnimationTimer;
 import javafx.animation.PauseTransition;
@@ -21,7 +22,7 @@ import objects.Slingshot;
 
 /**
  * Main game class for the Angry Birds application.
- *
+ * <p>
  * This class is responsible for:
  * - Initializing the JavaFX application
  * - Managing scenes and screens (menu, levels, win/lose)
@@ -30,25 +31,45 @@ import objects.Slingshot;
  */
 
 public class Game extends Application {
-    /** Current active level */
+    /**
+     * Current active level
+     */
     private Level currentLevel;
-    /** Graphics content used for drawing */
+    /**
+     * Graphics content used for drawing
+     */
     private GraphicsContext gc;
-    /** Canvas for reading game objects */
+    /**
+     * Canvas for reading game objects
+     */
     private Canvas canvas;
-    /** Current active bird */
+    /**
+     * Current active bird
+     */
     private Bird currentBird;
-    /** Physics engine for handling movement and collisions */
+    /**
+     * Physics engine for handling movement and collisions
+     */
     private PhysicsEngine physicsEngine;
-    /** Handles user input (mouse interactions) */
+    /**
+     * Handles user input (mouse interactions)
+     */
     private InputHandler inputHandler;
-    /** Slingshot used to launch birds */
+    /**
+     * Slingshot used to launch birds
+     */
     private Slingshot slingshot;
-    /** Root container for all UI elements */
+    /**
+     * Root container for all UI elements
+     */
     private StackPane root;
-    /** Currently displayed screen */
+    /**
+     * Currently displayed screen
+     */
     private Pane currentScreen;
-    /** Provides pause before Victory and Defeat screens are set */
+    /**
+     * Provides pause before Victory and Defeat screens are set
+     */
     private PauseTransition pause;
 
     /**
@@ -131,73 +152,154 @@ public class Game extends Application {
 
     }
 
-    /** Displays the main menu screen */
+    /**
+     * Displays the main menu screen
+     */
     public void selectMenuScreen() {
         setScreen(new MenuScreen(this));
 
 
     }
-    /** Displays the level selection screen */
+
+    /**
+     * Displays the level selection screen
+     */
     public void selectLevelScreen() {
 
         setScreen(new LevelScreen(this));
 
 
     }
-    /** Displays the game screen */
+
+    /**
+     * Displays the game screen
+     */
     public void levelScreen() {
         setScreen(new GameScreen(this));
 
     }
-    /** Set level 1 as current level, start and initialize it */
+
+    /**
+     * Initializes and starts Level 1 of the game.
+     *
+     * This method creates a new {@link Level1} instance with predefined parameters,
+     * configures the slingshot, initializes game objects, and prepares the first bird
+     * for launching. After setup, the game transitions to the level screen.
+     *
+     * If invalid parameters are provided during level creation, an
+     * {@link IllegalLevelParameterException} is caught and logged.
+     */
     public void setLevel1() {
-        this.currentLevel = new Level1(3, 2, 12);
-        currentLevel.setSlingshot(slingshot);
-        currentLevel.initLevel();
-        currentBird = currentLevel.nextBird();
-        slingshot.setBird(currentBird);
+        try {
 
-        levelScreen();
+            this.currentLevel = new Level1(3, 2, 12);
+            currentLevel.setSlingshot(slingshot);
+            currentLevel.initLevel();
+            currentBird = currentLevel.nextBird();
+            slingshot.setBird(currentBird);
+
+            levelScreen();
+        } catch (IllegalLevelParameterException e) {
+            e.printStackTrace();
+        }
     }
-    /** Set level 2 as current level, start and initialize it */
+
+    /**
+     * Initializes and starts Level 2 of the game.
+     *
+     * This method creates a new {@link Level2} instance with predefined parameters,
+     * configures the slingshot, initializes game objects, and prepares the first bird
+     * for launching. After setup, the game transitions to the level screen.
+     *
+     * If invalid parameters are provided during level creation, an
+     * {@link IllegalLevelParameterException} is caught and logged.
+     */
     public void setLevel2() {
-        this.currentLevel = new Level2(3, 3, 9);
-        currentLevel.setSlingshot(slingshot);
-        currentLevel.initLevel();
-        currentBird = currentLevel.nextBird();
-        slingshot.setBird(currentBird);
+        try {
 
-        levelScreen();
+            this.currentLevel = new Level2(3, 3, 9);
+            currentLevel.setSlingshot(slingshot);
+            currentLevel.initLevel();
+            currentBird = currentLevel.nextBird();
+            slingshot.setBird(currentBird);
+
+            levelScreen();
+        } catch (IllegalLevelParameterException e) {
+            e.printStackTrace();
+        }
     }
-    /** Set level 3 as current level, start and initialize it */
+
+    /**
+     * Initializes and starts Level 3 of the game.
+     *
+     * This method creates a new {@link Level3} instance with predefined parameters,
+     * configures the slingshot, initializes game objects, and prepares the first bird
+     * for launching. After setup, the game transitions to the level screen.
+     *
+     * If invalid parameters are provided during level creation, an
+     * {@link IllegalLevelParameterException} is caught and logged.
+     */
     public void setLevel3() {
-        this.currentLevel = new Level3(4, 4, 15);
-        currentLevel.setSlingshot(slingshot);
-        currentLevel.initLevel();
-        currentBird = currentLevel.nextBird();
-        slingshot.setBird(currentBird);
+        try {
+            this.currentLevel = new Level3(4, 4, 15);
+            currentLevel.setSlingshot(slingshot);
+            currentLevel.initLevel();
+            currentBird = currentLevel.nextBird();
+            slingshot.setBird(currentBird);
 
-        levelScreen();
+            levelScreen();
+        } catch (IllegalLevelParameterException e) {
+            e.printStackTrace();
+        }
     }
-    /** Set level 4 as current level, start and initialize it */
+
+    /**
+     * Initializes and starts Level 4 of the game.
+     *
+     * This method creates a new {@link Level4} instance with predefined parameters,
+     * configures the slingshot, initializes game objects, and prepares the first bird
+     * for launching. After setup, the game transitions to the level screen.
+     *
+     * If invalid parameters are provided during level creation, an
+     * {@link IllegalLevelParameterException} is caught and logged.
+     */
     public void setLevel4() {
-        this.currentLevel = new Level4(3, 3, 8);
-        currentLevel.setSlingshot(slingshot);
-        currentLevel.initLevel();
-        currentBird = currentLevel.nextBird();
-        slingshot.setBird(currentBird);
+        try {
 
-        levelScreen();
+            this.currentLevel = new Level4(3, 3, 8);
+            currentLevel.setSlingshot(slingshot);
+            currentLevel.initLevel();
+            currentBird = currentLevel.nextBird();
+            slingshot.setBird(currentBird);
+
+            levelScreen();
+        } catch (IllegalLevelParameterException e) {
+            e.printStackTrace();
+        }
     }
-    /** Set level 5 as current level, start and initialize it */
-    public void setLevel5() {
-        this.currentLevel = new Level5(4, 4, 16);
-        currentLevel.setSlingshot(slingshot);
-        currentLevel.initLevel();
-        currentBird = currentLevel.nextBird();
-        slingshot.setBird(currentBird);
 
-        levelScreen();
+    /**
+     * Initializes and starts Level 5 of the game.
+     *
+     * This method creates a new {@link Level5} instance with predefined parameters,
+     * configures the slingshot, initializes game objects, and prepares the first bird
+     * for launching. After setup, the game transitions to the level screen.
+     *
+     * If invalid parameters are provided during level creation, an
+     * {@link IllegalLevelParameterException} is caught and logged.
+     */
+    public void setLevel5() {
+        try {
+            this.currentLevel = new Level5(4, 4, 16);
+            currentLevel.setSlingshot(slingshot);
+            currentLevel.initLevel();
+            currentBird = currentLevel.nextBird();
+            slingshot.setBird(currentBird);
+
+            levelScreen();
+        } catch (IllegalLevelParameterException e) {
+            e.printStackTrace();
+        }
     }
 
     /**
@@ -210,6 +312,7 @@ public class Game extends Application {
         }
 
     }
+
     /**
      * Exits the level, resets level and returning on level select screen.
      */
@@ -256,6 +359,7 @@ public class Game extends Application {
             }
         }
     }
+
     /**
      * Handles mouse press event on slingshot
      */
@@ -293,6 +397,7 @@ public class Game extends Application {
         setScreen(new WinScreen(this));
 
     }
+
     /**
      * Displays lose screen.
      */

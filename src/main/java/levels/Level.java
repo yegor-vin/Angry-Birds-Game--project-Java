@@ -3,6 +3,7 @@ package levels;
 import java.util.List;
 import java.util.ArrayList;
 
+import Exceptions.IllegalLevelParameterException;
 import gameEngine.PhysicsEngine;
 import javafx.scene.paint.Color;
 import objects.Bird;
@@ -13,35 +14,53 @@ import objects.Slingshot;
 
 /**
  * Abstract base class representing a game level.
- *
+ * <p>
  * A level encapsulates all game entities (birds, pigs, obstacles),
  * game state (score, current bird), and core gameplay logic such as
  * updating physics, checking win/lose conditions, and rendering objects.
- *
+ * <p>
  * Concrete level implementations must extend this class and provide
  * initialization logic via {@link #initLevel()}.
- *
+ * <p>
  * This class follows a centralized game loop design, where the {@link #update(PhysicsEngine)}
  * method is called repeatedly to advance the simulation.
  */
 public abstract class Level {
-    /** List of all birds in the level */
+    /**
+     * List of all birds in the level
+     */
     private List<Bird> birds;
-    /** List of all pigs in the level */
+    /**
+     * List of all pigs in the level
+     */
     private List<Pig> pigs;
-    /** List of all obstacles in the level */
+    /**
+     * List of all obstacles in the level
+     */
     private List<Obstacle> obstacles;
-    /** Current score */
+    /**
+     * Current score
+     */
     private int score;
-    /** Index of next bird to launch */
+    /**
+     * Index of next bird to launch
+     */
     private int currentBirdIndex;
-    /** Coordinate representing the ground level */
+    /**
+     * Coordinate representing the ground level
+     */
     private double groundLevel = 940;
-    /** Slingshot used to launch birds */
+    /**
+     * Slingshot used to launch birds
+     */
     private Slingshot slingshot;
-    /** Temporary list for newly spawned birds */
+    /**
+     * Temporary list for newly spawned birds
+     */
     private List<Bird> newBirds = new ArrayList<>();
-    /** List of explosion effects */
+    /**
+     * List of explosion effects
+     */
     private List<ExplosionEffect> explosions = new ArrayList<>();
 
 
@@ -57,6 +76,7 @@ public abstract class Level {
         currentBirdIndex = 0;
 
     }
+
     /**
      * Updates the state of the level.
      *
@@ -85,7 +105,7 @@ public abstract class Level {
         for (int i = 0; i < obstacles.size(); i++) {
             if (obstacles.get(i).isDead()) {
 
-                switch(obstacles.get(i).getType()) {
+                switch (obstacles.get(i).getType()) {
                     case "Glass":
                         addScore(100);
                         break;
@@ -264,26 +284,36 @@ public abstract class Level {
      * This effect is used to provide visual feedback when objects are destroyed.
      * It expands from a central point while gradually fading out over a fixed
      * duration.
-     *
+     * <p>
      * The animation is time-based, using the system clock to calculate progress.
      * As time passes:
      * -The radius increases proportionally
      * -The opacity (alpha) decreases
-     *
+     * <p>
      * This class is defined as a static inner class because it is only relevant
      * within the context of {@link Level} and does not depend on instance members
      * of the outer class.
      */
     private static class ExplosionEffect {
-        /** X-coordinate and Y-coordinate of the explosion center, maximum radius of explosion */
+        /**
+         * X-coordinate and Y-coordinate of the explosion center, maximum radius of explosion
+         */
         private double x, y, radius;
-        /** Current radius based on animation progress */
+        /**
+         * Current radius based on animation progress
+         */
         private double currentRadius = 0;
-        /** Current transparency value */
+        /**
+         * Current transparency value
+         */
         private double alpha = 1.0;
-        /** Timestamp when the effect started */
+        /**
+         * Timestamp when the effect started
+         */
         private long startTime;
-        /** Duration of the effect in milliseconds */
+        /**
+         * Duration of the effect in milliseconds
+         */
         private long duration = 100;
 
 

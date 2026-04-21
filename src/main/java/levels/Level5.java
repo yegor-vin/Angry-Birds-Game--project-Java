@@ -1,38 +1,56 @@
 package levels;
 
+import Exceptions.IllegalLevelParameterException;
 import abilityStrategy.ExplodeStrategy;
 import objects.*;
 
 
 /**
  * Concrete implementation of a game level 5.
- *
+ * <p>
  * This class defines the initial configuration of Level 5, including
  * the number and placement of birds, pigs, and obstacles.
- *
+ * <p>
  * The level uses {@link Bomb} and {@link Terence} birds with a {@link ExplodeStrategy},
  * and constructs a predefined obstacle structure made of stone elements.
- *
+ * <p>
  * The layout and composition of entities are determined by the parameters
  * provided to the constructor.
  */
 public class Level5 extends Level {
-    /** Number of birds available to the player */
+    /**
+     * Number of birds available to the player
+     */
     private int numberOfBirds;
-    /** Number of pigs in the level */
+    /**
+     * Number of pigs in the level
+     */
     private int numberOfPigs;
-    /** Number of obstacles in the level */
+    /**
+     * Number of obstacles in the level
+     */
     private int numberOfObstacles;
 
 
     /**
-     * Constructs Level 5 with the specified configuration.
+     * Constructs a Level5 instance with the specified number of birds, pigs, and obstacles.
      *
-     * @param numberOfBirds      number of birds to initialize
-     * @param numberOfPigs       number of pigs to initialize
-     * @param numberOfObstacles  number of obstacles to initialize
+     * This constructor validates input parameters to ensure that the level is created
+     * in a consistent and valid state. Negative values are not allowed and will result
+     * in an exception.
+     *
+     * @param numberOfBirds      the number of birds available to the player
+     * @param numberOfPigs       the number of pigs present in the level
+     * @param numberOfObstacles  the number of obstacles placed in the level
+     *
+     * @throws IllegalLevelParameterException if any of the provided parameters are negative
      */
-    public Level5(int numberOfBirds, int numberOfPigs, int numberOfObstacles) {
+    public Level5(int numberOfBirds, int numberOfPigs, int numberOfObstacles) throws IllegalLevelParameterException {
+
+        if (numberOfBirds < 0 || numberOfPigs < 0 || numberOfObstacles < 0) {
+            throw new IllegalLevelParameterException("Parameters can't be negative");
+        }
+
         this.numberOfBirds = numberOfBirds;
         this.numberOfPigs = numberOfPigs;
         this.numberOfObstacles = numberOfObstacles;
@@ -42,15 +60,15 @@ public class Level5 extends Level {
 
     /**
      * Initializes the level by creating and positioning all game entities, overrides the Level class method "initLevel".
-     *
+     * <p>
      * This includes:
      * - Spawning birds at the starting position
      * - Placing pigs at predefined coordinates
      * - Constructing a multi-layer obstacle structure
-     *
+     * <p>
      * Obstacles are arranged using conditional logic to form a vertical
      * structure composed of stone elements.
-     *
+     * <p>
      * As this level is final, it includes special pig (king pig)
      */
     @Override
@@ -107,16 +125,12 @@ public class Level5 extends Level {
                     getObstacles().add(new Obstacle((1000), (840 - 223), 97, 17, "Stone", 10));
 
                 }
-            }
-            else if (i == 8) {
+            } else if (i == 8) {
                 getObstacles().add(new Obstacle((1000 + 178), (840 - 202), 17, 90, "Stone", 10));
-            }
-            else if (i == 9) {
+            } else if (i == 9) {
                 getObstacles().add(new Obstacle((1000 + 98), (840 - 223), 97, 17, "Stone", 10));
 
-            }
-
-            else if (i > 9 && i < 13) {
+            } else if (i > 9 && i < 13) {
                 if (i == 10) {
                     getObstacles().add(new Obstacle((1000), (840 - 315), 17, 90, "Stone", 10));
 
@@ -127,18 +141,13 @@ public class Level5 extends Level {
                     getObstacles().add(new Obstacle((1000), (840 - 336), 97, 17, "Stone", 10));
 
                 }
-            }
-
-            else if (i == 13) {
+            } else if (i == 13) {
                 getObstacles().add(new Obstacle((1000 + 178), (840 - 315), 17, 90, "Stone", 10));
-            }
-            else if (i == 14) {
+            } else if (i == 14) {
                 getObstacles().add(new Obstacle((1000 + 98), (840 - 336), 97, 17, "Stone", 10));
 
-            }
-
-            else if (i == 15) {
-                getObstacles().add(new Obstacle((1450), 840 , 100, 80, "Stone", 15));
+            } else if (i == 15) {
+                getObstacles().add(new Obstacle((1450), 840, 100, 80, "Stone", 15));
 
             }
         }
