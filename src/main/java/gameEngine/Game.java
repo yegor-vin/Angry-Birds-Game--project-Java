@@ -175,7 +175,6 @@ public class Game extends Application {
 
         setScreen(new LevelScreen(this));
         logger.debug("Level selection screen displayed");
-
     }
 
     /**
@@ -419,8 +418,6 @@ public class Game extends Application {
     public void setWinScreen() {
         setScreen(new WinScreen(this));
         logger.info("Level victory");
-
-
     }
 
     /**

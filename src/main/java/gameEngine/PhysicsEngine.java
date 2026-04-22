@@ -31,7 +31,7 @@ public class PhysicsEngine {
      * @param bird, the bird to update coords.
      * */
 
-    public void applyGravity(Bird bird) {
+    private void applyGravity(Bird bird) {
         bird.setVelocityY(bird.getVelocityY() + gravity * deltaTime);
 
 
@@ -136,11 +136,9 @@ public class PhysicsEngine {
      * @return true if object and bird intersect, false otherwise
      */
 
-    public boolean checkCollision(Bird bird, GameObject object) {
+    private boolean checkCollision(Bird bird, GameObject object) {
         return bird.intersects(object);
     }
-
-
 
     /**
      * Resolves collision between a bird and a game object.
@@ -153,7 +151,7 @@ public class PhysicsEngine {
      * @param obj object hit (Pig or Obstacle)
      * @param bird the bird causing collision
      */
-    public void resolveCollision(GameObject obj, Bird bird) {
+    private void resolveCollision(GameObject obj, Bird bird) {
         double birdCenterX = bird.getX() + bird.getWidth() / 2;
         double birdCenterY = bird.getY() + bird.getHeight() / 2;
         double objCenterX = obj.getX() + obj.getWidth() / 2;
