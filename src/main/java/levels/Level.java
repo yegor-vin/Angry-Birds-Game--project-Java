@@ -2,8 +2,6 @@ package levels;
 
 import java.util.List;
 import java.util.ArrayList;
-
-import Exceptions.IllegalLevelParameterException;
 import gameEngine.PhysicsEngine;
 import javafx.scene.paint.Color;
 import objects.Bird;
@@ -11,6 +9,8 @@ import objects.Pig;
 import objects.Obstacle;
 import javafx.scene.canvas.GraphicsContext;
 import objects.Slingshot;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Abstract base class representing a game level.
@@ -62,6 +62,11 @@ public abstract class Level {
      * List of explosion effects
      */
     private List<ExplosionEffect> explosions = new ArrayList<>();
+    /**
+     * Event logger for logging events
+     */
+    private Logger logger = LoggerFactory.getLogger(Slingshot.class);
+
 
 
     /**
@@ -100,6 +105,7 @@ public abstract class Level {
                 pigs.remove(i);
                 addScore(500);
                 i--;
+                logger.debug("Pig destroyed");
             }
         }
         for (int i = 0; i < obstacles.size(); i++) {
@@ -118,6 +124,7 @@ public abstract class Level {
                 }
                 obstacles.remove(i);
                 i--;
+                logger.debug("Obstacle destroyed");
             }
         }
 

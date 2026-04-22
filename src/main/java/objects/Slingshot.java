@@ -3,48 +3,84 @@ package objects;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.paint.Color;
 import javafx.scene.image.Image;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 
 /**
  * Represents a slingshot used to launch birds in the game.
- *
+ * <p>
  * The slingshot allows the player to drag a loaded bird within a limited range
  * and release it to launch with a velocity proportional to the drag distance.
- *
+ * <p>
  * It also provides a visual trajectory preview while dragging, based on
  * projectile motion equations.
  */
 public class Slingshot {
-    /** Center X-coordinate of the slingshot */
+    /**
+     * Center X-coordinate of the slingshot
+     */
     private double centerX;
-    /** Center Y-coordinate of the slingshot */
+    /**
+     * Center Y-coordinate of the slingshot
+     */
     private double centerY;
-    /** Maximum distance that bird can be dragged */
+    /**
+     * Maximum distance that bird can be dragged
+     */
     private double maxDistance;
-    /** Multiplier controlling launch velocity (power) */
+    /**
+     * Multiplier controlling launch velocity (power)
+     */
     private double power = 8.0;
-    /** Indicates whether the bird is currently being dragged */
+    /**
+     * Indicates whether the bird is currently being dragged
+     */
     private boolean isDragged = false;
-    /** Image used to render the slingshot */
+    /**
+     * Image used to render the slingshot
+     */
     private Image image;
-    /** Width of the slingshot */
+    /**
+     * Width of the slingshot
+     */
     private double width;
-    /** Height of the slingshot */
+    /**
+     * Height of the slingshot
+     */
     private double height;
-    /** Vertical offset of the elastic band */
+    /**
+     * Vertical offset of the elastic band
+     */
     private double bandOffsetY = 170.0;
-    /** Horizontal offset of the elastic band */
+    /**
+     * Horizontal offset of the elastic band
+     */
     private double bandOffsetX = 30.0;
-    /** Resting X position of the loaded bird */
+    /**
+     * Resting X position of the loaded bird
+     */
     private double restX;
-    /** Resting Y position of the loaded bird */
+    /**
+     * Resting Y position of the loaded bird
+     */
     private double restY;
-    /** Current dragged X position */
+    /**
+     * Current dragged X position
+     */
     private double currentX;
-    /** Current dragged Y position */
+    /**
+     * Current dragged Y position
+     */
     private double currentY;
-    /** Current loaded bird */
+    /**
+     * Current loaded bird
+     */
     private Bird loadedBird;
+    /**
+     * Event logger for logging events
+     */
+    private Logger logger = LoggerFactory.getLogger(Slingshot.class);
 
 
     /**
@@ -133,7 +169,7 @@ public class Slingshot {
 
     /**
      * Handles mouse release events and launches the bird.
-     *
+     * <p>
      * The launch velocity is calculated based on the displacement
      * from the resting position and power of slingshot is applied.
      */
@@ -153,6 +189,8 @@ public class Slingshot {
         loadedBird.launch();
 
         loadedBird = null;
+
+        logger.debug("Bird launched");
     }
 
     /**
@@ -178,20 +216,19 @@ public class Slingshot {
                 double t = i * tStep;
                 double nextX = simX + simVX * t;
                 double nextY = simY + simVY * t + 0.5 * gravity * t * t;
-                
-                double dotSize = 8;
-                
-                g.fillOval(nextX - dotSize/2, nextY - dotSize/2, dotSize, dotSize);
-            }
 
+                double dotSize = 8;
+
+                g.fillOval(nextX - dotSize / 2, nextY - dotSize / 2, dotSize, dotSize);
+            }
 
 
             g.setStroke(Color.rgb(48, 23, 8));
             g.setLineWidth(10);
 
 
-            g.strokeLine(centerX - 20, centerY - height + 30, loadedBird.getX() + loadedBird.getWidth()/2, loadedBird.getY() + loadedBird.getHeight()/2);
-            g.strokeLine(centerX + 20, centerY - height + 30, loadedBird.getX() + loadedBird.getWidth()/2, loadedBird.getY() + loadedBird.getHeight()/2);
+            g.strokeLine(centerX - 20, centerY - height + 30, loadedBird.getX() + loadedBird.getWidth() / 2, loadedBird.getY() + loadedBird.getHeight() / 2);
+            g.strokeLine(centerX + 20, centerY - height + 30, loadedBird.getX() + loadedBird.getWidth() / 2, loadedBird.getY() + loadedBird.getHeight() / 2);
         }
     }
 }

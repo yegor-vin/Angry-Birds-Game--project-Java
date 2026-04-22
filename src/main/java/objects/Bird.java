@@ -4,38 +4,58 @@ package objects;
 import levels.Level;
 
 
-
 import abilityStrategy.AbilityStrategy;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Abstract base class representing a bird in the game.
- *
+ * <p>
  * A bird is a dynamic game object that can be launched, move under
  * physics simulation, and optionally use a special ability defined
  * by a strategy.
- *
+ * <p>
  * This class encapsulates common behavior such as velocity handling, birds coordinates,
  * launch state, and ability usage, while concrete bird types define
  * specific visuals and behaviors.
- *
+ * <p>
  * The class utilizes the Strategy design pattern via {@link AbilityStrategy}
  * to allow different birds to have unique abilities.
  */
 public abstract class Bird extends GameObject {
-    /** Reference to the level the bird belongs to */
+    /**
+     * Reference to the level the bird belongs to
+     */
     private Level currentLevel;
-    /** Strategy defining the bird's special ability */
+    /**
+     * Strategy defining the bird's special ability
+     */
     private AbilityStrategy strategy;
-    /** horizontal velocity of the bird*/
+    /**
+     * horizontal velocity of the bird
+     */
     private double velocityX = 0;
-    /** vertical velocity of the bird*/
+    /**
+     * vertical velocity of the bird
+     */
     private double velocityY = 0;
-    /** Indicates whether the bird has been launched */
+    /**
+     * Indicates whether the bird has been launched
+     */
     private boolean isLaunched = false;
-    /** Indicates whether the bird is allowed to be launched */
+    /**
+     * Indicates whether the bird is allowed to be launched
+     */
     private boolean canBeLaunched = true;
-    /** Indicates whether the bird's ability has been used */
+    /**
+     * Indicates whether the bird's ability has been used
+     */
     protected boolean abilityUsed = false;
+    /**
+     * Event logger for logging events
+     */
+    private Logger logger = LoggerFactory.getLogger(Slingshot.class);
+
 
     /**
      * Constructs a bird with a specific ability strategy.
@@ -128,12 +148,14 @@ public abstract class Bird extends GameObject {
 
     /**
      * Executes the bird's special ability.
-     *
+     * <p>
      * The ability can only be used once and only if a strategy is assigned.
      */
     public void useAbility() {
         if (!getAbilityUse() && getStrategy() != null) {
             getStrategy().useAbility(this);
+            logger.debug("Ability used");
+
         }
     }
 

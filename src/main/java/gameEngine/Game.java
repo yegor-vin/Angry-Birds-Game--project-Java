@@ -205,7 +205,7 @@ public class Game extends Application {
             slingshot.setBird(currentBird);
 
             levelScreen();
-            logger.debug("Level 1 started and displayed");
+            logger.info("Level 1 started and displayed");
 
         } catch (IllegalLevelParameterException e) {
             logger.error("Detected invalid parameters for level 1");
@@ -233,7 +233,7 @@ public class Game extends Application {
             slingshot.setBird(currentBird);
 
             levelScreen();
-            logger.debug("Level 2 started and displayed");
+            logger.info("Level 2 started and displayed");
 
         } catch (IllegalLevelParameterException e) {
             logger.error("Detected invalid parameters for level 2");
@@ -260,7 +260,7 @@ public class Game extends Application {
             slingshot.setBird(currentBird);
 
             levelScreen();
-            logger.debug("Level 3 started and displayed");
+            logger.info("Level 3 started and displayed");
 
         } catch (IllegalLevelParameterException e) {
             logger.error("Detected invalid parameters for level 3");
@@ -288,7 +288,7 @@ public class Game extends Application {
             slingshot.setBird(currentBird);
 
             levelScreen();
-            logger.debug("Level 4 started and displayed");
+            logger.info("Level 4 started and displayed");
 
         } catch (IllegalLevelParameterException e) {
             logger.error("Detected invalid parameters for level 4");
@@ -315,7 +315,7 @@ public class Game extends Application {
             slingshot.setBird(currentBird);
 
             levelScreen();
-            logger.debug("Level 5 started and displayed");
+            logger.info("Level 5 started and displayed");
 
         } catch (IllegalLevelParameterException e) {
             logger.error("Detected invalid parameters for level 5");
@@ -342,6 +342,8 @@ public class Game extends Application {
         currentLevel = null;
         gc.clearRect(0, 0, canvas.getWidth(), canvas.getHeight());
         selectLevelScreen();
+        logger.info("Level exited");
+
     }
 
     /**
