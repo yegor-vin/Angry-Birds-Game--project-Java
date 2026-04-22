@@ -19,6 +19,8 @@ import objects.Bird;
 import gameEngine.InputHandler;
 import gameEngine.PhysicsEngine;
 import objects.Slingshot;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Main game class for the Angry Birds application.
@@ -71,6 +73,10 @@ public class Game extends Application {
      * Provides pause before Victory and Defeat screens are set
      */
     private PauseTransition pause;
+    /**
+     * Event logger for logging events
+     */
+    private Logger logger;
 
     /**
      * Entry point for JavaFX application.
@@ -94,6 +100,8 @@ public class Game extends Application {
         slingshot = new Slingshot(430, 930, 100, 150);
         physicsEngine = new PhysicsEngine();
         pause = new PauseTransition(Duration.seconds(1));
+        logger = LoggerFactory.getLogger(Game.class);
+        logger.info("Game launched successfully!");
 
 
         stage.setTitle("Angry Birds");
@@ -113,7 +121,6 @@ public class Game extends Application {
 
         stage.show();
         startGameLoop();
-
     }
 
     /**
@@ -157,7 +164,7 @@ public class Game extends Application {
      */
     public void selectMenuScreen() {
         setScreen(new MenuScreen(this));
-
+        logger.debug("Menu screen displayed");
 
     }
 
@@ -167,7 +174,7 @@ public class Game extends Application {
     public void selectLevelScreen() {
 
         setScreen(new LevelScreen(this));
-
+        logger.debug("Level selection screen displayed");
 
     }
 
@@ -176,7 +183,6 @@ public class Game extends Application {
      */
     public void levelScreen() {
         setScreen(new GameScreen(this));
-
     }
 
     /**
@@ -199,7 +205,10 @@ public class Game extends Application {
             slingshot.setBird(currentBird);
 
             levelScreen();
+            logger.debug("Level 1 started and displayed");
+
         } catch (IllegalLevelParameterException e) {
+            logger.error("Detected invalid parameters for level 1");
             e.printStackTrace();
         }
     }
@@ -224,7 +233,10 @@ public class Game extends Application {
             slingshot.setBird(currentBird);
 
             levelScreen();
+            logger.debug("Level 2 started and displayed");
+
         } catch (IllegalLevelParameterException e) {
+            logger.error("Detected invalid parameters for level 2");
             e.printStackTrace();
         }
     }
@@ -248,7 +260,10 @@ public class Game extends Application {
             slingshot.setBird(currentBird);
 
             levelScreen();
+            logger.debug("Level 3 started and displayed");
+
         } catch (IllegalLevelParameterException e) {
+            logger.error("Detected invalid parameters for level 3");
             e.printStackTrace();
         }
     }
@@ -273,7 +288,10 @@ public class Game extends Application {
             slingshot.setBird(currentBird);
 
             levelScreen();
+            logger.debug("Level 4 started and displayed");
+
         } catch (IllegalLevelParameterException e) {
+            logger.error("Detected invalid parameters for level 4");
             e.printStackTrace();
         }
     }
@@ -297,7 +315,10 @@ public class Game extends Application {
             slingshot.setBird(currentBird);
 
             levelScreen();
+            logger.debug("Level 5 started and displayed");
+
         } catch (IllegalLevelParameterException e) {
+            logger.error("Detected invalid parameters for level 5");
             e.printStackTrace();
         }
     }
@@ -395,6 +416,8 @@ public class Game extends Application {
      */
     public void setWinScreen() {
         setScreen(new WinScreen(this));
+        logger.info("Level victory");
+
 
     }
 
@@ -403,6 +426,7 @@ public class Game extends Application {
      */
     public void setLoseScreen() {
         setScreen(new LoseScreen(this));
+        logger.info("Level defeat");
     }
 
 
