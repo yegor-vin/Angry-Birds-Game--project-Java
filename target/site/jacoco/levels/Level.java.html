@@ -1,0 +1,377 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="ru"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Level.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">my-existing-project</a> &gt; <a href="index.source.html" class="el_package">levels</a> &gt; <span class="el_source">Level.java</span></div><h1>Level.java</h1><pre class="source lang-java linenums">package levels;
+
+import java.util.List;
+import java.util.ArrayList;
+import gameEngine.PhysicsEngine;
+import javafx.scene.paint.Color;
+import objects.Bird;
+import objects.Pig;
+import objects.Obstacle;
+import javafx.scene.canvas.GraphicsContext;
+import objects.Slingshot;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+/**
+ * Abstract base class representing a game level.
+ * &lt;p&gt;
+ * A level encapsulates all game entities (birds, pigs, obstacles),
+ * game state (score, current bird), and core gameplay logic such as
+ * updating physics, checking win/lose conditions, and rendering objects.
+ * &lt;p&gt;
+ * Concrete level implementations must extend this class and provide
+ * initialization logic via {@link #initLevel()}.
+ * &lt;p&gt;
+ * This class follows a centralized game loop design, where the {@link #update(PhysicsEngine)}
+ * method is called repeatedly to advance the simulation.
+ */
+public abstract class Level {
+    /**
+     * List of all birds in the level
+     */
+    private List&lt;Bird&gt; birds;
+    /**
+     * List of all pigs in the level
+     */
+    private List&lt;Pig&gt; pigs;
+    /**
+     * List of all obstacles in the level
+     */
+    private List&lt;Obstacle&gt; obstacles;
+    /**
+     * Current score
+     */
+    private int score;
+    /**
+     * Index of next bird to launch
+     */
+    private int currentBirdIndex;
+    /**
+     * Coordinate representing the ground level
+     */
+<span class="fc" id="L52">    private double groundLevel = 940;</span>
+    /**
+     * Slingshot used to launch birds
+     */
+    private Slingshot slingshot;
+    /**
+     * Temporary list for newly spawned birds
+     */
+<span class="fc" id="L60">    private List&lt;Bird&gt; newBirds = new ArrayList&lt;&gt;();</span>
+    /**
+     * List of explosion effects
+     */
+<span class="fc" id="L64">    private List&lt;ExplosionEffect&gt; explosions = new ArrayList&lt;&gt;();</span>
+    /**
+     * Event logger for logging events
+     */
+<span class="fc" id="L68">    private Logger logger = LoggerFactory.getLogger(Slingshot.class);</span>
+
+
+
+    /**
+     * Constructs a new level with empty entity collections
+     * and default initial state.
+     */
+<span class="fc" id="L76">    public Level() {</span>
+<span class="fc" id="L77">        birds = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L78">        pigs = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L79">        obstacles = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L80">        score = 0;</span>
+<span class="fc" id="L81">        currentBirdIndex = 0;</span>
+
+<span class="fc" id="L83">    }</span>
+
+    /**
+     * Updates the state of the level.
+     *
+     * Applies physics to all birds, processes collisions and removals,
+     * updates score, and manages temporary effects such as explosions.
+     *
+     * @param physicsEngine the physics engine used to update object motion
+     */
+    public void update(PhysicsEngine physicsEngine) {
+
+
+<span class="fc bfc" id="L96" title="All 2 branches covered.">        for (Bird bird : birds) {</span>
+<span class="fc" id="L97">            physicsEngine.update(bird, this);</span>
+<span class="fc" id="L98">        }</span>
+
+<span class="fc" id="L100">        birds.addAll(newBirds);</span>
+<span class="fc" id="L101">        newBirds.clear();</span>
+
+<span class="fc bfc" id="L103" title="All 2 branches covered.">        for (int i = 0; i &lt; pigs.size(); i++) {</span>
+<span class="pc bpc" id="L104" title="1 of 2 branches missed.">            if (pigs.get(i).isDead()) {</span>
+<span class="nc" id="L105">                pigs.remove(i);</span>
+<span class="nc" id="L106">                addScore(500);</span>
+<span class="nc" id="L107">                i--;</span>
+<span class="nc" id="L108">                logger.debug(&quot;Pig destroyed&quot;);</span>
+            }
+        }
+<span class="fc bfc" id="L111" title="All 2 branches covered.">        for (int i = 0; i &lt; obstacles.size(); i++) {</span>
+<span class="pc bpc" id="L112" title="1 of 2 branches missed.">            if (obstacles.get(i).isDead()) {</span>
+
+<span class="nc bnc" id="L114" title="All 4 branches missed.">                switch (obstacles.get(i).getType()) {</span>
+                    case &quot;Glass&quot;:
+<span class="nc" id="L116">                        addScore(100);</span>
+<span class="nc" id="L117">                        break;</span>
+                    case &quot;Wood&quot;:
+<span class="nc" id="L119">                        addScore(200);</span>
+<span class="nc" id="L120">                        break;</span>
+                    case &quot;Stone&quot;:
+<span class="nc" id="L122">                        addScore(300);</span>
+                        break;
+                }
+<span class="nc" id="L125">                obstacles.remove(i);</span>
+<span class="nc" id="L126">                i--;</span>
+<span class="nc" id="L127">                logger.debug(&quot;Obstacle destroyed&quot;);</span>
+            }
+        }
+
+<span class="fc" id="L131">        explosions.removeIf(ExplosionEffect::isFinished);</span>
+
+<span class="fc" id="L133">    }</span>
+
+    /**
+     * Checks whether the player has won the level.
+     *
+     * @return true if all pigs are destroyed, false otherwise
+     */
+    public boolean checkWinCondition() {
+<span class="fc bfc" id="L141" title="All 2 branches covered.">        for (Pig pig : pigs) {</span>
+<span class="fc bfc" id="L142" title="All 2 branches covered.">            if (!pig.isDead()) {</span>
+
+<span class="fc" id="L144">                return false;</span>
+            }
+<span class="fc" id="L146">        }</span>
+<span class="fc" id="L147">        return true;</span>
+    }
+
+    /**
+     * Checks whether the player has lost the level.
+     *
+     * @return true if no more birds can be launched and the level is not won
+     */
+    public boolean checkLoseCondition() {
+<span class="fc" id="L156">        int launchableBirdsCount = 0;</span>
+<span class="fc bfc" id="L157" title="All 2 branches covered.">        for (Bird bird : birds) {</span>
+<span class="pc bpc" id="L158" title="1 of 2 branches missed.">            if (bird.canBeLaunched()) {</span>
+<span class="fc" id="L159">                launchableBirdsCount++;</span>
+            }
+<span class="fc" id="L161">        }</span>
+
+<span class="fc bfc" id="L163" title="All 4 branches covered.">        return currentBirdIndex &gt;= launchableBirdsCount &amp;&amp; !checkWinCondition();</span>
+    }
+
+    /**
+     * Returns the next available bird for launching.
+     *
+     * @return the next launchable bird, or null if none are available
+     */
+    public Bird nextBird() {
+<span class="fc bfc" id="L172" title="All 2 branches covered.">        while (currentBirdIndex &lt; birds.size()) {</span>
+<span class="fc" id="L173">            Bird next = birds.get(currentBirdIndex);</span>
+<span class="fc" id="L174">            currentBirdIndex++;</span>
+
+<span class="pc bpc" id="L176" title="1 of 2 branches missed.">            if (next.canBeLaunched()) {</span>
+<span class="fc" id="L177">                return next;</span>
+            }
+<span class="nc" id="L179">        }</span>
+<span class="fc" id="L180">        return null;</span>
+    }
+
+    /**
+     * Adds points to the current score.
+     *
+     * @param points number of points to add
+     */
+    public void addScore(int points) {
+<span class="fc" id="L189">        score += points;</span>
+<span class="fc" id="L190">    }</span>
+
+    public int getScore() {
+<span class="fc" id="L193">        return score;</span>
+    }
+
+    public double getGroundLevel() {
+<span class="fc" id="L197">        return groundLevel;</span>
+    }
+
+    /**
+     * Resets the level state to initial values.
+     */
+    public void resetLevel() {
+<span class="fc" id="L204">        currentBirdIndex = 0;</span>
+<span class="fc" id="L205">        birds.clear();</span>
+<span class="fc" id="L206">        pigs.clear();</span>
+<span class="fc" id="L207">        obstacles.clear();</span>
+<span class="fc" id="L208">        score = 0;</span>
+<span class="fc" id="L209">        explosions.clear();</span>
+<span class="fc" id="L210">        resetSlingshot();</span>
+
+<span class="fc" id="L212">    }</span>
+
+    public List&lt;Bird&gt; getBirds() {
+<span class="fc" id="L215">        return birds;</span>
+    }
+
+    public List&lt;Pig&gt; getPigs() {
+<span class="fc" id="L219">        return pigs;</span>
+    }
+
+    public List&lt;Obstacle&gt; getObstacles() {
+<span class="fc" id="L223">        return obstacles;</span>
+    }
+
+    public void setSlingshot(Slingshot slingshot) {
+<span class="fc" id="L227">        this.slingshot = slingshot;</span>
+<span class="fc" id="L228">    }</span>
+
+    /**
+     * Resets the slingshot value to null.
+     */
+    public void resetSlingshot() {
+<span class="fc" id="L234">        this.slingshot = null;</span>
+<span class="fc" id="L235">    }</span>
+
+    /**
+     * Adds a new bird to be included in the next update cycle.
+     *
+     * @param bird the bird to add
+     */
+    public void addBird(Bird bird) {
+<span class="fc" id="L243">        newBirds.add(bird);</span>
+<span class="fc" id="L244">    }</span>
+
+    /**
+     * Creates ExplosionEffect object and adds it to explosions list.
+     *
+     * @param x      x-coordinate
+     * @param y      y-coordinate
+     * @param radius maximum explosion radius
+     */
+    public void addExplosion(double x, double y, double radius) {
+<span class="fc" id="L254">        explosions.add(new ExplosionEffect(x, y, radius));</span>
+<span class="fc" id="L255">    }</span>
+
+    /**
+     * Initializes level-specific objects and layout.
+     * Must be implemented by subclasses.
+     */
+    public abstract void initLevel();
+
+
+    /**
+     * Renders all objects in the level.
+     *
+     * @param g the graphics context used for drawing
+     */
+    public void drawObject(GraphicsContext g) {
+<span class="fc bfc" id="L270" title="All 2 branches covered.">        for (Bird bird : birds) {</span>
+<span class="fc" id="L271">            bird.draw(g);</span>
+<span class="fc" id="L272">        }</span>
+<span class="fc bfc" id="L273" title="All 2 branches covered.">        for (Pig pig : getPigs()) {</span>
+<span class="fc" id="L274">            pig.draw(g);</span>
+<span class="fc" id="L275">        }</span>
+
+<span class="fc" id="L277">        slingshot.draw(g);</span>
+
+<span class="fc bfc" id="L279" title="All 2 branches covered.">        for (Obstacle o : getObstacles()) {</span>
+<span class="fc" id="L280">            o.draw(g);</span>
+<span class="fc" id="L281">        }</span>
+
+
+<span class="pc bpc" id="L284" title="1 of 2 branches missed.">        for (ExplosionEffect e : explosions) {</span>
+<span class="nc" id="L285">            e.draw(g);</span>
+<span class="nc" id="L286">        }</span>
+<span class="fc" id="L287">    }</span>
+
+    /**
+     * Represents a short-lived explosion visual effect.
+     * This effect is used to provide visual feedback when objects are destroyed.
+     * It expands from a central point while gradually fading out over a fixed
+     * duration.
+     * &lt;p&gt;
+     * The animation is time-based, using the system clock to calculate progress.
+     * As time passes:
+     * -The radius increases proportionally
+     * -The opacity (alpha) decreases
+     * &lt;p&gt;
+     * This class is defined as a static inner class because it is only relevant
+     * within the context of {@link Level} and does not depend on instance members
+     * of the outer class.
+     */
+    private static class ExplosionEffect {
+        /**
+         * X-coordinate and Y-coordinate of the explosion center, maximum radius of explosion
+         */
+        private double x, y, radius;
+        /**
+         * Current radius based on animation progress
+         */
+<span class="fc" id="L312">        private double currentRadius = 0;</span>
+        /**
+         * Current transparency value
+         */
+<span class="fc" id="L316">        private double alpha = 1.0;</span>
+        /**
+         * Timestamp when the effect started
+         */
+        private long startTime;
+        /**
+         * Duration of the effect in milliseconds
+         */
+<span class="fc" id="L324">        private long duration = 100;</span>
+
+
+        /**
+         * Constructs a new explosion effect at the specified position, with the given radius, sets starting time.
+         *
+         * @param x      x-coordinate of the explosion center
+         * @param y      y-coordinate of the explosion center
+         * @param radius maximum radius of the explosion
+         */
+<span class="fc" id="L334">        public ExplosionEffect(double x, double y, double radius) {</span>
+<span class="fc" id="L335">            this.x = x;</span>
+<span class="fc" id="L336">            this.y = y;</span>
+<span class="fc" id="L337">            this.radius = radius;</span>
+<span class="fc" id="L338">            this.startTime = System.currentTimeMillis();</span>
+<span class="fc" id="L339">        }</span>
+
+        /**
+         * Renders the explosion effect.
+         * &lt;p&gt;
+         * The effect expands and fades based on elapsed time since creation.
+         * &lt;/p&gt;
+         *
+         * @param g the graphics context used for drawing
+         */
+        public void draw(GraphicsContext g) {
+<span class="nc" id="L350">            long elapsed = System.currentTimeMillis() - startTime;</span>
+<span class="nc" id="L351">            double progress = (double) elapsed / duration;</span>
+
+<span class="nc bnc" id="L353" title="All 2 branches missed.">            if (progress &gt; 1.0) progress = 1.0;</span>
+
+<span class="nc" id="L355">            currentRadius = radius * progress;</span>
+<span class="nc" id="L356">            alpha = 1.0 - progress;</span>
+
+<span class="nc" id="L358">            g.setGlobalAlpha(alpha);</span>
+<span class="nc" id="L359">            g.setFill(Color.BLACK);</span>
+<span class="nc" id="L360">            g.fillOval(x - currentRadius, y - currentRadius, currentRadius * 2, currentRadius * 2);</span>
+<span class="nc" id="L361">            g.setStroke(Color.YELLOW);</span>
+<span class="nc" id="L362">            g.setLineWidth(3);</span>
+<span class="nc" id="L363">            g.strokeOval(x - currentRadius, y - currentRadius, currentRadius * 2, currentRadius * 2);</span>
+<span class="nc" id="L364">            g.setGlobalAlpha(1.0);</span>
+<span class="nc" id="L365">        }</span>
+
+        /**
+         * Determines whether the explosion effect has finished or not.
+         *
+         * @return true if the current time minus initial time is greater than duration , false otherwise
+         */
+        public boolean isFinished() {
+<span class="nc bnc" id="L373" title="All 2 branches missed.">            return System.currentTimeMillis() - startTime &gt; duration;</span>
+        }
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.11.202310140853</span></div></body></html>

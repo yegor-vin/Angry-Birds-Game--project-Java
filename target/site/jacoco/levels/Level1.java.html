@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="ru"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Level1.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">my-existing-project</a> &gt; <a href="index.source.html" class="el_package">levels</a> &gt; <span class="el_source">Level1.java</span></div><h1>Level1.java</h1><pre class="source lang-java linenums">package levels;
+
+
+import Exceptions.IllegalLevelParameterException;
+import objects.Blue;
+import objects.Obstacle;
+import objects.Pig;
+import abilityStrategy.SplitStrategy;
+
+
+/**
+ * Concrete implementation of a game level 1.
+ * &lt;p&gt;
+ * This class defines the initial configuration of Level 1, including
+ * the number and placement of birds, pigs, and obstacles.
+ * &lt;p&gt;
+ * The level uses {@link Blue} birds with a {@link SplitStrategy},
+ * and constructs a predefined obstacle structure made of glass elements.
+ * &lt;p&gt;
+ * The layout and composition of entities are determined by the parameters
+ * provided to the constructor.
+ */
+public class Level1 extends Level {
+    /**
+     * Number of birds available to the player
+     */
+    private int numberOfBirds;
+    /**
+     * Number of pigs in the level
+     */
+    private int numberOfPigs;
+    /**
+     * Number of obstacles in the level
+     */
+    private int numberOfObstacles;
+
+
+    /**
+     * Constructs a Level1 instance with the specified number of birds, pigs, and obstacles.
+     *
+     * This constructor validates input parameters to ensure that the level is created
+     * in a consistent and valid state. Negative values are not allowed and will result
+     * in an exception.
+     *
+     * @param numberOfBirds      the number of birds available to the player
+     * @param numberOfPigs       the number of pigs present in the level
+     * @param numberOfObstacles  the number of obstacles placed in the level
+     *
+     * @throws IllegalLevelParameterException if any of the provided parameters are negative
+     */
+    public Level1(int numberOfBirds, int numberOfPigs, int numberOfObstacles) throws IllegalLevelParameterException {
+<span class="fc" id="L52">        super();</span>
+
+<span class="pc bpc" id="L54" title="2 of 6 branches missed.">        if (numberOfBirds &lt; 0 || numberOfPigs &lt; 0 || numberOfObstacles &lt; 0) {</span>
+<span class="fc" id="L55">            throw new IllegalLevelParameterException(&quot;Parameters can't be negative&quot;);</span>
+        }
+
+<span class="fc" id="L58">        this.numberOfBirds = numberOfBirds;</span>
+<span class="fc" id="L59">        this.numberOfPigs = numberOfPigs;</span>
+<span class="fc" id="L60">        this.numberOfObstacles = numberOfObstacles;</span>
+<span class="fc" id="L61">    }</span>
+
+
+    /**
+     * Initializes the level by creating and positioning all game entities, overrides the Level class method &quot;initLevel&quot;.
+     * &lt;p&gt;
+     * This includes:
+     * - Spawning birds at the starting position
+     * - Placing pigs at predefined coordinates
+     * - Constructing a multi-layer obstacle structure
+     * &lt;p&gt;
+     * Obstacles are arranged using conditional logic to form a vertical
+     * structure composed of glass elements.
+     */
+    @Override
+    public void initLevel() {
+<span class="fc bfc" id="L77" title="All 2 branches covered.">        for (int i = 0; i &lt; numberOfBirds; i++) {</span>
+<span class="fc" id="L78">            getBirds().add(new Blue((370 - i * 50), 880, 60.0, 60.0, 1, new SplitStrategy(), this));</span>
+        }
+
+<span class="fc bfc" id="L81" title="All 2 branches covered.">        for (int i = 0; i &lt; numberOfPigs; i++) {</span>
+<span class="fc bfc" id="L82" title="All 2 branches covered.">            if (i == 0) {</span>
+<span class="fc" id="L83">                getPigs().add(new Pig((1010), (840), 70, 70, 3, false));</span>
+
+            } else {
+<span class="fc" id="L86">                getPigs().add(new Pig((1100), (840 - 170), 70, 70, 3, false));</span>
+
+            }
+
+        }
+
+<span class="fc bfc" id="L92" title="All 2 branches covered.">        for (int i = 0; i &lt; numberOfObstacles; i++) {</span>
+<span class="fc bfc" id="L93" title="All 2 branches covered.">            if (i &lt; 2) {</span>
+<span class="fc" id="L94">                getObstacles().add(new Obstacle((1000 + 80 * i), 840, 10, 90, &quot;Glass&quot;, 1.5));</span>
+<span class="fc bfc" id="L95" title="All 4 branches covered.">            } else if (i &gt; 2 &amp;&amp; i &lt; 5) {</span>
+<span class="fc bfc" id="L96" title="All 2 branches covered.">                if (i == 3) {</span>
+<span class="fc" id="L97">                    getObstacles().add(new Obstacle((1000 + 90), 840, 10, 90, &quot;Glass&quot;, 1.5));</span>
+                } else {
+<span class="fc" id="L99">                    getObstacles().add(new Obstacle((1000 + 170), 840, 10, 90, &quot;Glass&quot;, 1.5));</span>
+                }
+<span class="fc bfc" id="L101" title="All 2 branches covered.">            } else if (i == 2) {</span>
+<span class="fc" id="L102">                getObstacles().add(new Obstacle((1000), (840 - 92), 90, 10, &quot;Glass&quot;, 1.5));</span>
+
+<span class="fc bfc" id="L104" title="All 2 branches covered.">            } else if (i == 5) {</span>
+<span class="fc" id="L105">                getObstacles().add(new Obstacle((1000 + 90), (840 - 92), 90, 10, &quot;Glass&quot;, 1.5));</span>
+
+<span class="pc bpc" id="L107" title="1 of 4 branches missed.">            } else if (i &lt; 8 &amp;&amp; i &gt; 5) {</span>
+<span class="fc bfc" id="L108" title="All 2 branches covered.">                if (i == 6) {</span>
+<span class="fc" id="L109">                    getObstacles().add(new Obstacle((1000 + 90), (840 - 190), 10, 90, &quot;Glass&quot;, 1.5));</span>
+
+                } else {
+<span class="fc" id="L112">                    getObstacles().add(new Obstacle((1000 + 170), (840 - 190), 10, 90, &quot;Glass&quot;, 1.5));</span>
+
+                }
+
+<span class="fc bfc" id="L116" title="All 2 branches covered.">            } else if (i == 8) {</span>
+<span class="fc" id="L117">                getObstacles().add(new Obstacle((1000 + 90), (840 - 200), 90, 10, &quot;Glass&quot;, 1.5));</span>
+
+<span class="pc bpc" id="L119" title="1 of 4 branches missed.">            } else if (i &gt; 8 &amp;&amp; i &lt; 11) {</span>
+<span class="fc bfc" id="L120" title="All 2 branches covered.">                if (i == 9) {</span>
+<span class="fc" id="L121">                    getObstacles().add(new Obstacle((1000 + 90), (840 - 290), 10, 90, &quot;Glass&quot;, 1.5));</span>
+
+                } else {
+<span class="fc" id="L124">                    getObstacles().add(new Obstacle((1000 + 170), (840 - 290), 10, 90, &quot;Glass&quot;, 1.5));</span>
+
+                }
+
+<span class="pc bpc" id="L128" title="1 of 2 branches missed.">            } else if (i == 11) {</span>
+<span class="fc" id="L129">                getObstacles().add(new Obstacle((1000 + 90), (840 - 330), 90, 10, &quot;Glass&quot;, 1.5));</span>
+
+            }
+
+        }
+<span class="fc" id="L134">    }</span>
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.11.202310140853</span></div></body></html>

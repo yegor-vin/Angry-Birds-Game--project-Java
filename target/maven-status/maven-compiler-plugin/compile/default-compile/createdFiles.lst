@@ -8,10 +8,12 @@ gameInterface\WinScreen.class
 abilityStrategy\ExplodeStrategy.class
 gameEngine\Game$1.class
 gameInterface\MenuScreen.class
+fileMain\Main.class
 levels\Level.class
 abilityStrategy\AbilityStrategy.class
 objects\Chuck.class
 gameInterface\PauseOverlay.class
+Exceptions\IllegalLevelParameterException.class
 abilityStrategy\SplitStrategy.class
 objects\Bomb.class
 levels\Level$ExplosionEffect.class

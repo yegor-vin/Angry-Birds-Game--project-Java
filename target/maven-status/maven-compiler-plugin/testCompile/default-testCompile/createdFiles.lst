@@ -1,1 +1,7 @@
+tests\SlingshotTest.class
+tests\PhysicsEngineTest.class
+tests\GameTest.class
+tests\PigTest.class
+tests\ObstacleTest.class
 tests\LevelTest.class
+tests\AbilitiesTest.class

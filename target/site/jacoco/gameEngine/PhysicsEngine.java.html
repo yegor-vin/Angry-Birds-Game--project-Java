@@ -1,0 +1,215 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="ru"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>PhysicsEngine.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">my-existing-project</a> &gt; <a href="index.source.html" class="el_package">gameEngine</a> &gt; <span class="el_source">PhysicsEngine.java</span></div><h1>PhysicsEngine.java</h1><pre class="source lang-java linenums">package gameEngine;
+
+import levels.Level;
+import objects.Bird;
+import objects.GameObject;
+import objects.Pig;
+import objects.Obstacle;
+
+import java.util.List;
+import java.util.ArrayList;
+
+/**
+ * Handles all physics calculations in the game.
+ *
+ * Responsible for:
+ * - Applying gravity and motion updates
+ * - Detecting and resolving collisions
+ * - Simulating object interactions (birds, pigs, obstacles)
+ * - Handling chain reactions (falling structures)
+ */
+
+<span class="fc" id="L22">public class PhysicsEngine {</span>
+    /** Gravity applied to bird*/
+<span class="fc" id="L24">    private double gravity = 400;</span>
+    /** Time per one frame*/
+<span class="fc" id="L26">    private double deltaTime = 0.016; // Approximately 60 FPS</span>
+
+    /**
+     * Applies gravity on launched bird and updates its position.
+     *
+     * @param bird, the bird to update coords.
+     * */
+
+    public void applyGravity(Bird bird) {
+<span class="fc" id="L35">        bird.setVelocityY(bird.getVelocityY() + gravity * deltaTime);</span>
+
+
+<span class="fc" id="L38">        bird.setX(bird.getX() + bird.getVelocityX() * deltaTime);</span>
+<span class="fc" id="L39">        bird.setY(bird.getY() + bird.getVelocityY() * deltaTime);</span>
+<span class="fc" id="L40">    }</span>
+
+    /**
+     * Updates physics for the current frame.
+     *
+     * Handles:
+     * - Bird movement
+     * - Ground collision (bounce + friction)
+     * - Collision with pigs and obstacles
+     * - Chain reaction effects
+     *
+     * @param bird current active bird
+     * @param level current level state
+     */
+
+    public void update(Bird bird, Level level) {
+<span class="fc bfc" id="L56" title="All 4 branches covered.">        if (bird != null &amp;&amp; bird.getIsLaunched()) {</span>
+<span class="fc" id="L57">            applyGravity(bird);</span>
+
+<span class="fc bfc" id="L59" title="All 2 branches covered.">            if (bird.getY() + bird.getHeight() &gt;= level.getGroundLevel()) {</span>
+<span class="fc" id="L60">                bird.setAbilityUse();</span>
+<span class="fc" id="L61">                bird.setY(level.getGroundLevel() - bird.getHeight());</span>
+<span class="fc" id="L62">                bird.setVelocityY(bird.getVelocityY() * -0.3); // Bounce</span>
+<span class="fc" id="L63">                bird.setVelocityX(bird.getVelocityX() * 0.95); // Friction</span>
+
+<span class="fc bfc" id="L65" title="All 2 branches covered.">                if (Math.abs(bird.getVelocityX()) &lt; 5) bird.setVelocityX(0);</span>
+<span class="fc bfc" id="L66" title="All 2 branches covered.">                if (Math.abs(bird.getVelocityY()) &lt; 5) bird.setVelocityY(0);</span>
+            }
+
+<span class="pc bpc" id="L69" title="1 of 2 branches missed.">            if (level.getPigs() != null) {</span>
+<span class="fc bfc" id="L70" title="All 2 branches covered.">                for (Pig pig : level.getPigs()) {</span>
+<span class="pc bpc" id="L71" title="1 of 2 branches missed.">                    if (checkCollision(bird, pig)) {</span>
+<span class="fc" id="L72">                        resolveCollision(pig, bird);</span>
+                    }
+<span class="fc" id="L74">                }</span>
+            }
+
+<span class="fc bfc" id="L77" title="All 2 branches covered.">            for (Obstacle o : level.getObstacles()) {</span>
+<span class="pc bpc" id="L78" title="2 of 4 branches missed.">                if (!o.isDead() &amp;&amp; checkCollision(bird, o)) {</span>
+<span class="fc" id="L79">                    resolveCollision(o, bird);</span>
+                }
+<span class="fc" id="L81">            }</span>
+        }
+
+<span class="fc" id="L84">        handleChainReaction(level);</span>
+<span class="fc" id="L85">    }</span>
+
+    /**
+     * Simulates falling of unsupported objects (chain reactions).
+     *
+     * Objects without ground or structural support will fall down.
+     *
+     * @param level current level
+     */
+
+    public void handleChainReaction(Level level) {
+<span class="fc" id="L96">        List&lt;GameObject&gt; dynamicObjects = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L97">        dynamicObjects.addAll(level.getPigs());</span>
+<span class="fc" id="L98">        dynamicObjects.addAll(level.getObstacles());</span>
+
+<span class="fc bfc" id="L100" title="All 2 branches covered.">        for (GameObject obj : dynamicObjects) {</span>
+<span class="pc bpc" id="L101" title="1 of 4 branches missed.">            if (obj instanceof Obstacle &amp;&amp; ((Obstacle) obj).isDead()) continue;</span>
+<span class="pc bpc" id="L102" title="1 of 4 branches missed.">            if (obj instanceof Pig &amp;&amp; ((Pig) obj).isDead()) continue;</span>
+
+<span class="fc" id="L104">            boolean hasSupport = false;</span>
+
+
+<span class="fc bfc" id="L107" title="All 2 branches covered.">            if (obj.getY() + obj.getHeight() &gt;= level.getGroundLevel() - 1) {</span>
+<span class="fc" id="L108">                hasSupport = true;</span>
+            } else {
+
+<span class="fc bfc" id="L111" title="All 2 branches covered.">                for (GameObject other : dynamicObjects) {</span>
+<span class="fc bfc" id="L112" title="All 2 branches covered.">                    if (obj == other) continue;</span>
+<span class="pc bpc" id="L113" title="1 of 4 branches missed.">                    if (other instanceof Obstacle &amp;&amp; ((Obstacle) other).isDead()) continue;</span>
+<span class="pc bpc" id="L114" title="1 of 4 branches missed.">                    if (other instanceof Pig &amp;&amp; ((Pig) other).isDead()) continue;</span>
+
+<span class="fc bfc" id="L116" title="All 2 branches covered.">                    if (Math.abs(obj.getX() - other.getX()) &lt; Math.max(obj.getWidth(), other.getWidth()) &amp;&amp;</span>
+<span class="fc bfc" id="L117" title="All 2 branches covered.">                            Math.abs((obj.getY() + obj.getHeight()) - other.getY()) &lt; 2) {</span>
+<span class="fc" id="L118">                        hasSupport = true;</span>
+<span class="fc" id="L119">                        break;</span>
+                    }
+<span class="fc" id="L121">                }</span>
+            }
+
+
+<span class="fc bfc" id="L125" title="All 2 branches covered.">            if (!hasSupport) {</span>
+<span class="fc" id="L126">                obj.setY(obj.getY() + 80 * deltaTime);</span>
+            }
+<span class="fc" id="L128">        }</span>
+<span class="fc" id="L129">    }</span>
+
+    /**
+     *Checking for collisions between bird and object
+     *
+     * @param bird the bird
+     * @param object the target object to check collision with
+     * @return true if object and bird intersect, false otherwise
+     */
+
+    public boolean checkCollision(Bird bird, GameObject object) {
+<span class="fc" id="L140">        return bird.intersects(object);</span>
+    }
+
+    /**
+     * Resolves collision between a bird and a game object.
+     *
+     * Handles:
+     * - Damage calculation
+     * - Velocity changes for bird(bounce, slowdown)
+     * - Position correction of bird
+     *
+     * @param obj object hit (Pig or Obstacle)
+     * @param bird the bird causing collision
+     */
+    public void resolveCollision(GameObject obj, Bird bird) {
+<span class="fc" id="L155">        double birdCenterX = bird.getX() + bird.getWidth() / 2;</span>
+<span class="fc" id="L156">        double birdCenterY = bird.getY() + bird.getHeight() / 2;</span>
+<span class="fc" id="L157">        double objCenterX = obj.getX() + obj.getWidth() / 2;</span>
+<span class="fc" id="L158">        double objCenterY = obj.getY() + obj.getHeight() / 2;</span>
+
+<span class="fc" id="L160">        double dx = birdCenterX - objCenterX;</span>
+<span class="fc" id="L161">        double dy = birdCenterY - objCenterY;</span>
+
+<span class="fc" id="L163">        double combinedHalfWidth = (bird.getWidth() + obj.getWidth()) / 2;</span>
+<span class="fc" id="L164">        double combinedHalfHeight = (bird.getHeight() + obj.getHeight()) / 2;</span>
+
+<span class="fc" id="L166">        double overlapX = combinedHalfWidth - Math.abs(dx);</span>
+<span class="fc" id="L167">        double overlapY = combinedHalfHeight - Math.abs(dy);</span>
+
+
+<span class="fc" id="L170">        double speed = Math.sqrt(bird.getVelocityX() * bird.getVelocityX() + bird.getVelocityY() * bird.getVelocityY());</span>
+<span class="fc" id="L171">        double damage = 0.1 * bird.getMass() * speed;</span>
+
+<span class="fc bfc" id="L173" title="All 2 branches covered.">        if (obj instanceof Pig) {</span>
+<span class="fc" id="L174">            ((Pig) obj).takeDamage(damage);</span>
+<span class="pc bpc" id="L175" title="1 of 2 branches missed.">        } else if (obj instanceof Obstacle) {</span>
+<span class="fc" id="L176">            ((Obstacle) obj).takeDamage(damage);</span>
+        }
+
+<span class="pc bpc" id="L179" title="1 of 4 branches missed.">        if (overlapY &lt; overlapX &amp;&amp; dy &lt; 0) {</span>
+<span class="fc" id="L180">            bird.setVelocityY(Math.abs(bird.getVelocityY()) * -0.6);</span>
+<span class="fc" id="L181">            bird.setVelocityX(bird.getVelocityX() * 1.15);</span>
+<span class="fc" id="L182">            bird.setY(obj.getY() - bird.getHeight() - 5);</span>
+<span class="fc" id="L183">            return;</span>
+        }
+
+<span class="fc" id="L186">        double birdMass = bird.getMass();</span>
+<span class="fc" id="L187">        double objMass = obj.getMass();</span>
+
+<span class="fc" id="L189">        double slowdown = birdMass / (birdMass + (objMass * 0.5));</span>
+<span class="fc" id="L190">        slowdown = Math.max(0.2, Math.min(0.95, slowdown));</span>
+
+<span class="fc" id="L192">        bird.setVelocityX(bird.getVelocityX() * slowdown);</span>
+<span class="fc" id="L193">        bird.setVelocityY(bird.getVelocityY() * slowdown);</span>
+
+<span class="fc" id="L195">        double bounceChance = objMass / birdMass;</span>
+
+<span class="pc bpc" id="L197" title="1 of 2 branches missed.">        if (bounceChance &gt; 2.0) {</span>
+<span class="nc" id="L198">            double bounceFactor = 0.3;</span>
+<span class="nc bnc" id="L199" title="All 2 branches missed.">            if (overlapX &lt; overlapY) {</span>
+<span class="nc" id="L200">                bird.setVelocityX(bird.getVelocityX() * -bounceFactor);</span>
+<span class="nc bnc" id="L201" title="All 2 branches missed.">                bird.setX(bird.getX() + (dx &gt; 0 ? 5 : -5));</span>
+            } else {
+<span class="nc" id="L203">                bird.setVelocityY(bird.getVelocityY() * -bounceFactor);</span>
+<span class="nc bnc" id="L204" title="All 2 branches missed.">                bird.setY(bird.getY() + (dy &gt; 0 ? 5 : -5));</span>
+            }
+<span class="nc" id="L206">        } else {</span>
+<span class="pc bpc" id="L207" title="1 of 2 branches missed.">            if (overlapX &lt; overlapY) {</span>
+<span class="pc bpc" id="L208" title="1 of 2 branches missed.">                bird.setX(bird.getX() + (dx &gt; 0 ? 3 : -3));</span>
+            } else {
+<span class="nc bnc" id="L210" title="All 2 branches missed.">                bird.setY(bird.getY() + (dy &gt; 0 ? 3 : -3));</span>
+            }
+        }
+<span class="fc" id="L213">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.11.202310140853</span></div></body></html>

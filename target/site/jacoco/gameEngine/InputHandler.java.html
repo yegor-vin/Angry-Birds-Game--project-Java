@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="ru"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>InputHandler.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">my-existing-project</a> &gt; <a href="index.source.html" class="el_package">gameEngine</a> &gt; <span class="el_source">InputHandler.java</span></div><h1>InputHandler.java</h1><pre class="source lang-java linenums">package gameEngine;
+
+import javafx.scene.input.MouseEvent;
+import javafx.scene.canvas.Canvas;
+import objects.Bird;
+
+/**
+ * Handles user input (mouse events) for the game.
+ *
+ * This class connects mouse interactions on the canvas
+ * with the game logic such as launching birds or activating abilities.
+ */
+
+public class InputHandler {
+    /** Reference to the main game class instance */
+    private Game game;
+
+    /**
+     * Creates an input handler and binds mouse events to the canvas.
+     *
+     * @param canvas the canvas on which mouse events are detected
+     * @param game reference to the main game object
+     */
+
+<span class="fc" id="L25">    public InputHandler(Canvas canvas, Game game) {</span>
+<span class="fc" id="L26">        this.game = game;</span>
+
+<span class="fc" id="L28">        canvas.setOnMousePressed(this::mousePressed);</span>
+<span class="fc" id="L29">        canvas.setOnMouseDragged(this::mouseDragged);</span>
+<span class="fc" id="L30">        canvas.setOnMouseReleased(this::mouseReleased);</span>
+<span class="fc" id="L31">    }</span>
+
+
+    /**
+     * Handles mouse press events.
+     *
+     * If a bird is already launched, triggers its special ability.
+     * Otherwise, delegates the event to the game (slingshot interaction).
+     *
+     * @param e mouse event containing cursor position
+     */
+    private void mousePressed(MouseEvent e) {
+<span class="nc" id="L43">        Bird currentBird = game.getCurrentBird();</span>
+
+<span class="nc bnc" id="L45" title="All 4 branches missed.">        if (currentBird != null &amp;&amp; currentBird.getIsLaunched()) {</span>
+<span class="nc" id="L46">            currentBird.useAbility();</span>
+        } else {
+<span class="nc" id="L48">            game.onMousePressed(e.getX(), e.getY());</span>
+        }
+
+<span class="nc" id="L51">    }</span>
+    /**
+     * Handles mouse drag events.
+     * Used for pulling the slingshot.
+     *
+     * @param e mouse event containing cursor position
+     */
+    private void mouseDragged(MouseEvent e) {
+<span class="nc" id="L59">        game.onMouseDragged(e.getX(), e.getY());</span>
+<span class="nc" id="L60">    }</span>
+
+    /**
+     * Handles mouse release events.
+     * Used for releasing the slingshot and launching the bird.
+     *
+     * @param e mouse event containing cursor position
+     */
+    private void mouseReleased(MouseEvent e) {
+<span class="nc" id="L69">        game.onMouseReleased(e.getX(), e.getY());</span>
+<span class="nc" id="L70">    }</span>
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.11.202310140853</span></div></body></html>

@@ -1,0 +1,217 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="ru"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Slingshot.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">my-existing-project</a> &gt; <a href="index.source.html" class="el_package">objects</a> &gt; <span class="el_source">Slingshot.java</span></div><h1>Slingshot.java</h1><pre class="source lang-java linenums">package objects;
+
+import javafx.scene.canvas.GraphicsContext;
+import javafx.scene.paint.Color;
+import javafx.scene.image.Image;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+
+/**
+ * Represents a slingshot used to launch birds in the game.
+ * &lt;p&gt;
+ * The slingshot allows the player to drag a loaded bird within a limited range
+ * and release it to launch with a velocity proportional to the drag distance.
+ * &lt;p&gt;
+ * It also provides a visual trajectory preview while dragging, based on
+ * projectile motion equations.
+ */
+public class Slingshot extends GameObject {
+    /**
+     * Maximum distance that bird can be dragged
+     */
+    private double maxDistance;
+    /**
+     * Multiplier controlling launch velocity (power)
+     */
+<span class="fc" id="L27">    private double power = 8.0;</span>
+    /**
+     * Indicates whether the bird is currently being dragged
+     */
+<span class="fc" id="L31">    private boolean isDragged = false;</span>
+    /**
+     * Image used to render the slingshot
+     */
+    private Image image;
+    /**
+     * Vertical offset of the elastic band
+     */
+<span class="fc" id="L39">    private double bandOffsetY = 170.0;</span>
+    /**
+     * Horizontal offset of the elastic band
+     */
+<span class="fc" id="L43">    private double bandOffsetX = 30.0;</span>
+    /**
+     * Resting X position of the loaded bird
+     */
+    private double restX;
+    /**
+     * Resting Y position of the loaded bird
+     */
+    private double restY;
+    /**
+     * Current dragged X position
+     */
+    private double currentX;
+    /**
+     * Current dragged Y position
+     */
+    private double currentY;
+    /**
+     * Current loaded bird
+     */
+    private Bird loadedBird;
+    /**
+     * Event logger for logging events
+     */
+<span class="fc" id="L67">    private Logger logger = LoggerFactory.getLogger(Slingshot.class);</span>
+
+
+    /**
+     * Constructs a slingshot at a given position and size, sets maxDistance and Image values.
+     *
+     * @param x      center x-coordinate
+     * @param y      center y-coordinate
+     * @param width  width of the slingshot
+     * @param height height of the slingshot
+     */
+    public Slingshot(double x, double y, double width, double height) {
+<span class="fc" id="L79">        super(x, y, width, height);</span>
+<span class="fc" id="L80">        this.maxDistance = width;</span>
+
+<span class="fc" id="L82">        image = new Image(getClass().getResourceAsStream(&quot;/images/slingshot.png&quot;));</span>
+<span class="fc" id="L83">    }</span>
+
+    /**
+     * Loads a bird into the slingshot and positions it at the resting point.
+     *
+     * @param bird the bird to be loaded
+     */
+    public void setBird(Bird bird) {
+<span class="fc" id="L91">        this.loadedBird = bird;</span>
+<span class="fc" id="L92">        restX = getX() - this.bandOffsetX;</span>
+<span class="fc" id="L93">        restY = getY() - this.bandOffsetY;</span>
+<span class="pc bpc" id="L94" title="1 of 2 branches missed.">        if (loadedBird != null) {</span>
+<span class="fc" id="L95">            bird.setX(restX);</span>
+<span class="fc" id="L96">            bird.setY(restY);</span>
+
+        }
+<span class="fc" id="L99">    }</span>
+
+    /**
+     * Handles mouse press events to initiate dragging, if user presses on screen on distance more than 100px from slingshot,
+     * it doesn't activate the slingshot.
+     *
+     * @param x x-coordinate of the mouse
+     * @param y y-coordinate of the mouse
+     */
+    public void onMousePressed(double x, double y) {
+<span class="fc bfc" id="L109" title="All 2 branches covered.">        if (loadedBird == null) return;</span>
+
+
+<span class="fc" id="L112">        double hitRadius = 100;</span>
+<span class="fc" id="L113">        double dx = x - restX;</span>
+<span class="fc" id="L114">        double dy = y - restY;</span>
+<span class="fc bfc" id="L115" title="All 2 branches covered.">        if (Math.sqrt(dx * dx + dy * dy) &lt; hitRadius) {</span>
+<span class="fc" id="L116">            isDragged = true;</span>
+<span class="fc" id="L117">            this.currentX = x;</span>
+<span class="fc" id="L118">            this.currentY = y;</span>
+        }
+
+<span class="fc" id="L121">    }</span>
+
+    /**
+     * Handles mouse drag events to update the bird's position.
+     * The drag distance is clamped to a maximum radius.
+     *
+     * @param x current mouse x-coordinate
+     * @param y current mouse y-coordinate
+     */
+    public void onMouseDragged(double x, double y) {
+<span class="pc bpc" id="L131" title="1 of 4 branches missed.">        if (!isDragged || loadedBird == null) return;</span>
+
+<span class="fc" id="L133">        double dx = x - restX;</span>
+<span class="fc" id="L134">        double dy = y - restY;</span>
+
+<span class="fc" id="L136">        double distance = Math.sqrt(dx * dx + dy * dy);</span>
+
+<span class="fc bfc" id="L138" title="All 2 branches covered.">        if (distance &gt; maxDistance) {</span>
+<span class="fc" id="L139">            double scale = maxDistance / distance;</span>
+<span class="fc" id="L140">            dx *= scale;</span>
+<span class="fc" id="L141">            dy *= scale;</span>
+        }
+
+<span class="fc" id="L144">        currentX = dx + restX;</span>
+<span class="fc" id="L145">        currentY = dy + restY;</span>
+
+<span class="fc" id="L147">        loadedBird.setX(currentX);</span>
+<span class="fc" id="L148">        loadedBird.setY(currentY);</span>
+<span class="fc" id="L149">    }</span>
+
+    /**
+     * Handles mouse release events and launches the bird.
+     * &lt;p&gt;
+     * The launch velocity is calculated based on the displacement
+     * from the resting position and power of slingshot is applied.
+     */
+    public void onMouseReleased() {
+<span class="pc bpc" id="L158" title="2 of 4 branches missed.">        if (!isDragged || loadedBird == null) return;</span>
+
+<span class="fc" id="L160">        isDragged = false;</span>
+
+<span class="fc" id="L162">        double dx = restX - currentX;</span>
+<span class="fc" id="L163">        double dy = restY - currentY;</span>
+
+<span class="fc" id="L165">        double velocityX = dx * power;</span>
+<span class="fc" id="L166">        double velocityY = dy * power;</span>
+
+<span class="fc" id="L168">        loadedBird.setVelocityX(velocityX);</span>
+<span class="fc" id="L169">        loadedBird.setVelocityY(velocityY);</span>
+<span class="fc" id="L170">        loadedBird.launch();</span>
+
+<span class="fc" id="L172">        loadedBird = null;</span>
+
+<span class="fc" id="L174">        logger.debug(&quot;Bird launched&quot;);</span>
+<span class="fc" id="L175">    }</span>
+
+    /**
+     * Renders the slingshot and, if applicable, the trajectory preview.
+     *
+     * @param g the graphics context used for drawing
+     */
+    @Override
+    public void draw(GraphicsContext g) {
+<span class="fc" id="L184">        g.drawImage(image, getX() - getWidth() / 2,</span>
+<span class="fc" id="L185">                getY() - getHeight(), getWidth(), getHeight());</span>
+
+<span class="pc bpc" id="L187" title="3 of 4 branches missed.">        if (isDragged &amp;&amp; loadedBird != null) {</span>
+<span class="nc" id="L188">            double simX = loadedBird.getX() + loadedBird.getWidth() / 2;</span>
+<span class="nc" id="L189">            double simY = loadedBird.getY() + loadedBird.getHeight() / 2;</span>
+<span class="nc" id="L190">            double simVX = (restX - currentX) * power;</span>
+<span class="nc" id="L191">            double simVY = (restY - currentY) * power;</span>
+<span class="nc" id="L192">            double gravity = 400;</span>
+<span class="nc" id="L193">            double tStep = 0.13;</span>
+
+<span class="nc" id="L195">            g.setFill(Color.WHITE);</span>
+<span class="nc" id="L196">            g.setGlobalAlpha(1.0);</span>
+<span class="nc bnc" id="L197" title="All 2 branches missed.">            for (int i = 1; i &lt; 7; i++) {</span>
+<span class="nc" id="L198">                double t = i * tStep;</span>
+<span class="nc" id="L199">                double nextX = simX + simVX * t;</span>
+<span class="nc" id="L200">                double nextY = simY + simVY * t + 0.5 * gravity * t * t;</span>
+
+<span class="nc" id="L202">                double dotSize = 8;</span>
+
+<span class="nc" id="L204">                g.fillOval(nextX - dotSize / 2, nextY - dotSize / 2, dotSize, dotSize);</span>
+            }
+
+
+<span class="nc" id="L208">            g.setStroke(Color.rgb(48, 23, 8));</span>
+<span class="nc" id="L209">            g.setLineWidth(10);</span>
+
+
+<span class="nc" id="L212">            g.strokeLine(getX() - 20, getY() + - getHeight() + 30, loadedBird.getX() + loadedBird.getWidth() / 2, loadedBird.getY() + loadedBird.getHeight() / 2);</span>
+<span class="nc" id="L213">            g.strokeLine(getX() + 20, getY() - getHeight() + 30, loadedBird.getX() + loadedBird.getWidth() / 2, loadedBird.getY() + loadedBird.getHeight() / 2);</span>
+        }
+<span class="fc" id="L215">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.11.202310140853</span></div></body></html>

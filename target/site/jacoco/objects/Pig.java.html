@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="ru"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Pig.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">my-existing-project</a> &gt; <a href="index.source.html" class="el_package">objects</a> &gt; <span class="el_source">Pig.java</span></div><h1>Pig.java</h1><pre class="source lang-java linenums">package objects;
+
+import javafx.scene.canvas.GraphicsContext;
+import javafx.scene.paint.Color;
+import objects.GameObject;
+import javafx.scene.image.Image;
+
+
+/**
+ * Represents a pig (target) in the game.
+ *
+ * Pigs are destructible game objects that the player must eliminate
+ * to complete a level. Each pig has a health value and is removed
+ * when its health reaches zero.
+ *
+ * There are two types of pigs:
+ * - Standard pig
+ * - King pig (visually distinct, appears on level 5)
+ *
+ * The type affects only the visual representation, not the behavior.
+ */
+public class Pig extends GameObject {
+    /** Current health of the pig */
+<span class="fc" id="L24">    private double health = 150;</span>
+    /** Image used for rendering pigs */
+    private Image image;
+    /** Defines if the pig is king or not */
+    private boolean isKing;
+
+
+    /**
+     * Constructs a pig with specified properties.
+     *
+     * @param x       x-coordinate
+     * @param y       y-coordinate
+     * @param width   width of the pig
+     * @param height  height of the pig
+     * @param mass    mass used for physics calculations
+     * @param isKing  true if this is a king pig, false otherwise
+     */
+    public Pig(double x, double y, double width, double height, double mass, boolean isKing) {
+<span class="fc" id="L42">        super(x, y, width, height, mass);</span>
+<span class="fc" id="L43">        this.isKing = isKing;</span>
+<span class="fc bfc" id="L44" title="All 2 branches covered.">        if (isKing) {</span>
+<span class="fc" id="L45">            image = new Image(getClass().getResourceAsStream(&quot;/images/kingPig.png&quot;));</span>
+        } else {
+<span class="fc" id="L47">            image = new Image(getClass().getResourceAsStream(&quot;/images/pig.png&quot;));</span>
+        }
+<span class="fc" id="L49">    }</span>
+
+    /**
+     * Applies damage to the pig.
+     *
+     * @param damage amount of damage to subtract from health
+     */
+    public void takeDamage(double damage) {
+<span class="fc" id="L57">        this.health -= damage;</span>
+<span class="fc" id="L58">    }</span>
+
+    /**
+     * Checks whether the pig is destroyed.
+     *
+     * @return true if health is less than or equal to zero
+     */
+    public boolean isDead() {
+<span class="fc bfc" id="L66" title="All 2 branches covered.">        return this.health &lt;= 0;</span>
+    }
+
+    /**
+     * Renders the pig on the screen.
+     *
+     * @param g the graphics context used for drawing
+     */
+    @Override
+    public void draw(GraphicsContext g) {
+<span class="fc" id="L76">        g.drawImage(image, getX(), getY(), getWidth(), getHeight());</span>
+
+<span class="fc" id="L78">    }</span>
+}
+
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.11.202310140853</span></div></body></html>

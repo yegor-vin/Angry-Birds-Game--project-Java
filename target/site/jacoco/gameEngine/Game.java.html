@@ -1,0 +1,467 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="ru"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Game.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">my-existing-project</a> &gt; <a href="index.source.html" class="el_package">gameEngine</a> &gt; <span class="el_source">Game.java</span></div><h1>Game.java</h1><pre class="source lang-java linenums">package gameEngine;
+
+import Exceptions.IllegalLevelParameterException;
+import gameInterface.*;
+import javafx.animation.AnimationTimer;
+import javafx.animation.PauseTransition;
+import javafx.application.Application;
+import javafx.stage.Stage;
+import javafx.scene.Scene;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
+import javafx.scene.layout.StackPane;
+import javafx.scene.layout.Pane;
+import javafx.util.Duration;
+import levels.*;
+import javafx.scene.canvas.Canvas;
+import javafx.scene.canvas.GraphicsContext;
+import objects.Bird;
+import gameEngine.InputHandler;
+import gameEngine.PhysicsEngine;
+import objects.Slingshot;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+/**
+ * Main game class for the Angry Birds application.
+ * &lt;p&gt;
+ * This class is responsible for:
+ * - Initializing the JavaFX application
+ * - Managing scenes and screens (menu, levels, win/lose)
+ * - Handling the game loop (update + render)
+ * - Controlling level transitions and game state
+ */
+
+<span class="fc" id="L35">public class Game extends Application {</span>
+    /**
+     * Current active level
+     */
+    private Level currentLevel;
+    /**
+     * Graphics content used for drawing
+     */
+    private GraphicsContext gc;
+    /**
+     * Canvas for reading game objects
+     */
+    private Canvas canvas;
+    /**
+     * Current active bird
+     */
+    private Bird currentBird;
+    /**
+     * Physics engine for handling movement and collisions
+     */
+    private PhysicsEngine physicsEngine;
+    /**
+     * Handles user input (mouse interactions)
+     */
+    private InputHandler inputHandler;
+    /**
+     * Slingshot used to launch birds
+     */
+    private Slingshot slingshot;
+    /**
+     * Root container for all UI elements
+     */
+    private StackPane root;
+    /**
+     * Currently displayed screen
+     */
+    private Pane currentScreen;
+    /**
+     * Provides pause before Victory and Defeat screens are set
+     */
+    private PauseTransition pause;
+    /**
+     * Event logger for logging events
+     */
+    private Logger logger;
+
+    /**
+     * Entry point for JavaFX application.
+     * Initializes UI components, scene, and starts the game loop.
+     *
+     * @param stage primary application window
+     */
+    @Override
+    public void start(Stage stage) {
+
+<span class="fc" id="L90">        root = new StackPane();</span>
+<span class="fc" id="L91">        Scene scene = new Scene(root);</span>
+<span class="fc" id="L92">        scene.getStylesheets().add(getClass().getResource(&quot;/styles/style.css&quot;).toExternalForm());</span>
+
+<span class="fc" id="L94">        canvas = new Canvas();</span>
+<span class="fc" id="L95">        canvas.widthProperty().bind(root.widthProperty());</span>
+<span class="fc" id="L96">        canvas.heightProperty().bind(root.heightProperty());</span>
+<span class="fc" id="L97">        gc = canvas.getGraphicsContext2D();</span>
+
+<span class="fc" id="L99">        inputHandler = new InputHandler(canvas, this);</span>
+<span class="fc" id="L100">        slingshot = new Slingshot(430, 930, 100, 150);</span>
+<span class="fc" id="L101">        physicsEngine = new PhysicsEngine();</span>
+<span class="fc" id="L102">        pause = new PauseTransition(Duration.seconds(1));</span>
+<span class="fc" id="L103">        logger = LoggerFactory.getLogger(Game.class);</span>
+<span class="fc" id="L104">        logger.info(&quot;Game launched successfully!&quot;);</span>
+
+
+<span class="fc" id="L107">        stage.setTitle(&quot;Angry Birds&quot;);</span>
+<span class="fc" id="L108">        stage.setFullScreen(true);</span>
+
+<span class="fc" id="L110">        ImageView background = new ImageView(new Image(getClass().getResource(&quot;/images/background.jpg&quot;).toExternalForm()));</span>
+
+<span class="fc" id="L112">        background.fitWidthProperty().bind(scene.widthProperty());</span>
+<span class="fc" id="L113">        background.fitHeightProperty().bind(scene.heightProperty());</span>
+<span class="fc" id="L114">        background.setPreserveRatio(false);</span>
+
+<span class="fc" id="L116">        root.getChildren().add(background);</span>
+<span class="fc" id="L117">        root.getChildren().add(canvas);</span>
+<span class="fc" id="L118">        selectMenuScreen();</span>
+<span class="fc" id="L119">        stage.setScene(scene);</span>
+<span class="fc" id="L120">        stage.setFullScreen(true);</span>
+
+<span class="fc" id="L122">        stage.show();</span>
+<span class="fc" id="L123">        startGameLoop();</span>
+<span class="fc" id="L124">    }</span>
+
+    /**
+     * Starts the main game loop using AnimationTimer.
+     * Continuously updates and renders the game.
+     */
+    private void startGameLoop() {
+<span class="fc" id="L131">        new AnimationTimer() {</span>
+            @Override
+            public void handle(long now) {
+<span class="fc bfc" id="L134" title="All 2 branches covered.">                if (currentLevel != null) {</span>
+<span class="fc" id="L135">                    update();</span>
+<span class="fc" id="L136">                    render();</span>
+                }
+<span class="fc" id="L138">            }</span>
+<span class="fc" id="L139">        }.start();</span>
+<span class="fc" id="L140">    }</span>
+
+    /**
+     * Sets the current visible screen.
+     * Removes the previous screen and adds the new one.
+     *
+     * @param screen the new screen to display
+     */
+    public void setScreen(Pane screen) {
+
+<span class="fc bfc" id="L150" title="All 2 branches covered.">        if (currentScreen != null) {</span>
+<span class="fc" id="L151">            root.getChildren().remove(currentScreen);</span>
+        }
+<span class="fc" id="L153">        currentScreen = screen;</span>
+
+<span class="fc" id="L155">        screen.prefWidthProperty().bind(root.widthProperty());</span>
+<span class="fc" id="L156">        screen.prefHeightProperty().bind(root.heightProperty());</span>
+
+<span class="fc" id="L158">        root.getChildren().add(screen);</span>
+
+<span class="fc" id="L160">    }</span>
+
+    /**
+     * Displays the main menu screen
+     */
+    public void selectMenuScreen() {
+<span class="fc" id="L166">        setScreen(new MenuScreen(this));</span>
+<span class="fc" id="L167">        logger.debug(&quot;Menu screen displayed&quot;);</span>
+
+<span class="fc" id="L169">    }</span>
+
+    /**
+     * Displays the level selection screen
+     */
+    public void selectLevelScreen() {
+
+<span class="fc" id="L176">        setScreen(new LevelScreen(this));</span>
+<span class="fc" id="L177">        logger.debug(&quot;Level selection screen displayed&quot;);</span>
+<span class="fc" id="L178">    }</span>
+
+    /**
+     * Displays the game screen
+     */
+    public void levelScreen() {
+<span class="fc" id="L184">        setScreen(new GameScreen(this));</span>
+<span class="fc" id="L185">    }</span>
+
+    /**
+     * Initializes and starts Level 1 of the game.
+     *
+     * This method creates a new {@link Level1} instance with predefined parameters,
+     * configures the slingshot, initializes game objects, and prepares the first bird
+     * for launching. After setup, the game transitions to the level screen.
+     *
+     * If invalid parameters are provided during level creation, an
+     * {@link IllegalLevelParameterException} is caught and logged.
+     */
+    public void setLevel1() {
+        try {
+
+<span class="fc" id="L200">            this.currentLevel = new Level1(3, 2, 12);</span>
+<span class="fc" id="L201">            currentLevel.setSlingshot(slingshot);</span>
+<span class="fc" id="L202">            currentLevel.initLevel();</span>
+<span class="fc" id="L203">            currentBird = currentLevel.nextBird();</span>
+<span class="fc" id="L204">            slingshot.setBird(currentBird);</span>
+
+<span class="fc" id="L206">            levelScreen();</span>
+<span class="fc" id="L207">            logger.info(&quot;Level 1 started and displayed&quot;);</span>
+
+<span class="nc" id="L209">        } catch (IllegalLevelParameterException e) {</span>
+<span class="nc" id="L210">            logger.error(&quot;Detected invalid parameters for level 1&quot;);</span>
+<span class="nc" id="L211">            e.printStackTrace();</span>
+<span class="fc" id="L212">        }</span>
+<span class="fc" id="L213">    }</span>
+
+    /**
+     * Initializes and starts Level 2 of the game.
+     *
+     * This method creates a new {@link Level2} instance with predefined parameters,
+     * configures the slingshot, initializes game objects, and prepares the first bird
+     * for launching. After setup, the game transitions to the level screen.
+     *
+     * If invalid parameters are provided during level creation, an
+     * {@link IllegalLevelParameterException} is caught and logged.
+     */
+    public void setLevel2() {
+        try {
+
+<span class="fc" id="L228">            this.currentLevel = new Level2(3, 3, 9);</span>
+<span class="fc" id="L229">            currentLevel.setSlingshot(slingshot);</span>
+<span class="fc" id="L230">            currentLevel.initLevel();</span>
+<span class="fc" id="L231">            currentBird = currentLevel.nextBird();</span>
+<span class="fc" id="L232">            slingshot.setBird(currentBird);</span>
+
+<span class="fc" id="L234">            levelScreen();</span>
+<span class="fc" id="L235">            logger.info(&quot;Level 2 started and displayed&quot;);</span>
+
+<span class="nc" id="L237">        } catch (IllegalLevelParameterException e) {</span>
+<span class="nc" id="L238">            logger.error(&quot;Detected invalid parameters for level 2&quot;);</span>
+<span class="nc" id="L239">            e.printStackTrace();</span>
+<span class="fc" id="L240">        }</span>
+<span class="fc" id="L241">    }</span>
+
+    /**
+     * Initializes and starts Level 3 of the game.
+     *
+     * This method creates a new {@link Level3} instance with predefined parameters,
+     * configures the slingshot, initializes game objects, and prepares the first bird
+     * for launching. After setup, the game transitions to the level screen.
+     *
+     * If invalid parameters are provided during level creation, an
+     * {@link IllegalLevelParameterException} is caught and logged.
+     */
+    public void setLevel3() {
+        try {
+<span class="fc" id="L255">            this.currentLevel = new Level3(4, 4, 15);</span>
+<span class="fc" id="L256">            currentLevel.setSlingshot(slingshot);</span>
+<span class="fc" id="L257">            currentLevel.initLevel();</span>
+<span class="fc" id="L258">            currentBird = currentLevel.nextBird();</span>
+<span class="fc" id="L259">            slingshot.setBird(currentBird);</span>
+
+<span class="fc" id="L261">            levelScreen();</span>
+<span class="fc" id="L262">            logger.info(&quot;Level 3 started and displayed&quot;);</span>
+
+<span class="nc" id="L264">        } catch (IllegalLevelParameterException e) {</span>
+<span class="nc" id="L265">            logger.error(&quot;Detected invalid parameters for level 3&quot;);</span>
+<span class="nc" id="L266">            e.printStackTrace();</span>
+<span class="fc" id="L267">        }</span>
+<span class="fc" id="L268">    }</span>
+
+    /**
+     * Initializes and starts Level 4 of the game.
+     *
+     * This method creates a new {@link Level4} instance with predefined parameters,
+     * configures the slingshot, initializes game objects, and prepares the first bird
+     * for launching. After setup, the game transitions to the level screen.
+     *
+     * If invalid parameters are provided during level creation, an
+     * {@link IllegalLevelParameterException} is caught and logged.
+     */
+    public void setLevel4() {
+        try {
+
+<span class="fc" id="L283">            this.currentLevel = new Level4(3, 3, 8);</span>
+<span class="fc" id="L284">            currentLevel.setSlingshot(slingshot);</span>
+<span class="fc" id="L285">            currentLevel.initLevel();</span>
+<span class="fc" id="L286">            currentBird = currentLevel.nextBird();</span>
+<span class="fc" id="L287">            slingshot.setBird(currentBird);</span>
+
+<span class="fc" id="L289">            levelScreen();</span>
+<span class="fc" id="L290">            logger.info(&quot;Level 4 started and displayed&quot;);</span>
+
+<span class="nc" id="L292">        } catch (IllegalLevelParameterException e) {</span>
+<span class="nc" id="L293">            logger.error(&quot;Detected invalid parameters for level 4&quot;);</span>
+<span class="nc" id="L294">            e.printStackTrace();</span>
+<span class="fc" id="L295">        }</span>
+<span class="fc" id="L296">    }</span>
+
+    /**
+     * Initializes and starts Level 5 of the game.
+     *
+     * This method creates a new {@link Level5} instance with predefined parameters,
+     * configures the slingshot, initializes game objects, and prepares the first bird
+     * for launching. After setup, the game transitions to the level screen.
+     *
+     * If invalid parameters are provided during level creation, an
+     * {@link IllegalLevelParameterException} is caught and logged.
+     */
+    public void setLevel5() {
+        try {
+<span class="fc" id="L310">            this.currentLevel = new Level5(4, 4, 16);</span>
+<span class="fc" id="L311">            currentLevel.setSlingshot(slingshot);</span>
+<span class="fc" id="L312">            currentLevel.initLevel();</span>
+<span class="fc" id="L313">            currentBird = currentLevel.nextBird();</span>
+<span class="fc" id="L314">            slingshot.setBird(currentBird);</span>
+
+<span class="fc" id="L316">            levelScreen();</span>
+<span class="fc" id="L317">            logger.info(&quot;Level 5 started and displayed&quot;);</span>
+
+<span class="nc" id="L319">        } catch (IllegalLevelParameterException e) {</span>
+<span class="nc" id="L320">            logger.error(&quot;Detected invalid parameters for level 5&quot;);</span>
+<span class="nc" id="L321">            e.printStackTrace();</span>
+<span class="fc" id="L322">        }</span>
+<span class="fc" id="L323">    }</span>
+
+    /**
+     * Renders all game objects onto the canvas.
+     */
+    private void render() {
+<span class="fc" id="L329">        gc.clearRect(0, 0, canvas.getWidth(), canvas.getHeight());</span>
+<span class="pc bpc" id="L330" title="1 of 2 branches missed.">        if (this.currentLevel != null) {</span>
+<span class="fc" id="L331">            currentLevel.drawObject(gc);</span>
+        }
+
+<span class="fc" id="L334">    }</span>
+
+    /**
+     * Exits the level, resets level and returning on level select screen.
+     */
+    public void exitLevel() {
+<span class="fc" id="L340">        currentLevel.resetLevel();</span>
+<span class="fc" id="L341">        currentLevel = null;</span>
+<span class="fc" id="L342">        gc.clearRect(0, 0, canvas.getWidth(), canvas.getHeight());</span>
+<span class="fc" id="L343">        selectLevelScreen();</span>
+<span class="fc" id="L344">        logger.info(&quot;Level exited&quot;);</span>
+
+<span class="fc" id="L346">    }</span>
+
+    /**
+     * Updates game logic, including physics and win/lose conditions, setting next bird in slingshot if launched bird is stopped.
+     */
+    private void update() {
+<span class="fc" id="L352">        currentLevel.update(physicsEngine);</span>
+
+<span class="pc bpc" id="L354" title="1 of 2 branches missed.">        if (currentScreen instanceof GameScreen) {</span>
+<span class="fc" id="L355">            ((GameScreen) currentScreen).updateScore(currentLevel.getScore());</span>
+        }
+
+<span class="pc bpc" id="L358" title="1 of 2 branches missed.">        if (currentBird != null) {</span>
+<span class="pc bpc" id="L359" title="1 of 2 branches missed.">            if (currentBird.getIsLaunched()) {</span>
+
+<span class="nc bnc" id="L361" title="All 4 branches missed.">                boolean isStopped = Math.abs(currentBird.getVelocityX()) &lt; 1.0 &amp;&amp; Math.abs(currentBird.getVelocityY()) &lt; 1.0;</span>
+<span class="nc bnc" id="L362" title="All 2 branches missed.">                if (isStopped) {</span>
+<span class="nc bnc" id="L363" title="All 2 branches missed.">                    if (currentLevel.checkWinCondition()) {</span>
+
+<span class="nc" id="L365">                        pause.setOnFinished(event -&gt; {</span>
+<span class="nc" id="L366">                            setWinScreen();</span>
+<span class="nc" id="L367">                        });</span>
+                        ;
+<span class="nc" id="L369">                        pause.play();</span>
+<span class="nc bnc" id="L370" title="All 2 branches missed.">                    } else if (currentLevel.checkLoseCondition()) {</span>
+<span class="nc" id="L371">                        pause.setOnFinished(event -&gt; {</span>
+<span class="nc" id="L372">                            setLoseScreen();</span>
+<span class="nc" id="L373">                        });</span>
+                        ;
+<span class="nc" id="L375">                        pause.play();</span>
+                    }
+
+<span class="nc" id="L378">                    currentBird = currentLevel.nextBird();</span>
+<span class="nc" id="L379">                    slingshot.setBird(currentBird);</span>
+                }
+            }
+        }
+<span class="fc" id="L383">    }</span>
+
+    /**
+     * Handles mouse press event on slingshot
+     */
+    public void onMousePressed(double x, double y) {
+<span class="nc" id="L389">        slingshot.onMousePressed(x, y);</span>
+
+<span class="nc" id="L391">    }</span>
+
+    /**
+     * Handles mouse drag event on slingshot.
+     */
+    public void onMouseDragged(double x, double y) {
+<span class="nc" id="L397">        slingshot.onMouseDragged(x, y);</span>
+<span class="nc" id="L398">    }</span>
+
+    /**
+     * Handles mouse release event on slingshot
+     */
+    public void onMouseReleased(double x, double y) {
+<span class="nc" id="L404">        slingshot.onMouseReleased();</span>
+<span class="nc" id="L405">    }</span>
+
+    public Bird getCurrentBird() {
+<span class="fc" id="L408">        return currentBird;</span>
+    }
+
+    public Level getCurrentLevel() {
+<span class="fc" id="L412">        return currentLevel;</span>
+    }
+
+    /**
+     * Displays win screen.
+     */
+    public void setWinScreen() {
+<span class="nc" id="L419">        setScreen(new WinScreen(this));</span>
+<span class="nc" id="L420">        logger.info(&quot;Level victory&quot;);</span>
+<span class="nc" id="L421">    }</span>
+
+    /**
+     * Displays lose screen.
+     */
+    public void setLoseScreen() {
+<span class="nc" id="L427">        setScreen(new LoseScreen(this));</span>
+<span class="nc" id="L428">        logger.info(&quot;Level defeat&quot;);</span>
+<span class="nc" id="L429">    }</span>
+
+
+    /**
+     * Restarts the current level.
+     */
+    public void restartLevel() {
+<span class="fc" id="L436">        currentLevel.resetLevel();</span>
+
+<span class="pc bpc" id="L438" title="1 of 2 branches missed.">        if (currentLevel instanceof Level1) {</span>
+<span class="nc" id="L439">            setLevel1();</span>
+<span class="pc bpc" id="L440" title="1 of 2 branches missed.">        } else if (currentLevel instanceof Level2) {</span>
+<span class="fc" id="L441">            setLevel2();</span>
+<span class="nc bnc" id="L442" title="All 2 branches missed.">        } else if (currentLevel instanceof Level3) {</span>
+<span class="nc" id="L443">            setLevel3();</span>
+<span class="nc bnc" id="L444" title="All 2 branches missed.">        } else if (currentLevel instanceof Level4) {</span>
+<span class="nc" id="L445">            setLevel4();</span>
+<span class="nc bnc" id="L446" title="All 2 branches missed.">        } else if (currentLevel instanceof Level5) {</span>
+<span class="nc" id="L447">            setLevel5();</span>
+        }
+<span class="fc" id="L449">    }</span>
+
+    /**
+     * Starts next level based on current level.
+     */
+    public void startNextLevel() {
+<span class="fc bfc" id="L455" title="All 2 branches covered.">        if (currentLevel instanceof Level1) {</span>
+<span class="fc" id="L456">            setLevel2();</span>
+<span class="fc bfc" id="L457" title="All 2 branches covered.">        } else if (currentLevel instanceof Level2) {</span>
+<span class="fc" id="L458">            setLevel3();</span>
+<span class="fc bfc" id="L459" title="All 2 branches covered.">        } else if (currentLevel instanceof Level3) {</span>
+<span class="fc" id="L460">            setLevel4();</span>
+<span class="pc bpc" id="L461" title="1 of 2 branches missed.">        } else if (currentLevel instanceof Level4) {</span>
+<span class="fc" id="L462">            setLevel5();</span>
+        }
+<span class="fc" id="L464">    }</span>
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.11.202310140853</span></div></body></html>

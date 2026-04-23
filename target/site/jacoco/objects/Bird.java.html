@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="ru"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Bird.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">my-existing-project</a> &gt; <a href="index.source.html" class="el_package">objects</a> &gt; <span class="el_source">Bird.java</span></div><h1>Bird.java</h1><pre class="source lang-java linenums">package objects;
+
+
+import levels.Level;
+
+
+import abilityStrategy.AbilityStrategy;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+/**
+ * Abstract base class representing a bird in the game.
+ * &lt;p&gt;
+ * A bird is a dynamic game object that can be launched, move under
+ * physics simulation, and optionally use a special ability defined
+ * by a strategy.
+ * &lt;p&gt;
+ * This class encapsulates common behavior such as velocity handling, birds coordinates,
+ * launch state, and ability usage, while concrete bird types define
+ * specific visuals and behaviors.
+ * &lt;p&gt;
+ * The class utilizes the Strategy design pattern via {@link AbilityStrategy}
+ * to allow different birds to have unique abilities.
+ */
+public abstract class Bird extends GameObject {
+    /**
+     * Reference to the level the bird belongs to
+     */
+    private Level currentLevel;
+    /**
+     * Strategy defining the bird's special ability
+     */
+    private AbilityStrategy strategy;
+    /**
+     * horizontal velocity of the bird
+     */
+<span class="fc" id="L37">    private double velocityX = 0;</span>
+    /**
+     * vertical velocity of the bird
+     */
+<span class="fc" id="L41">    private double velocityY = 0;</span>
+    /**
+     * Indicates whether the bird has been launched
+     */
+<span class="fc" id="L45">    private boolean isLaunched = false;</span>
+    /**
+     * Indicates whether the bird is allowed to be launched
+     */
+<span class="fc" id="L49">    private boolean canBeLaunched = true;</span>
+    /**
+     * Indicates whether the bird's ability has been used
+     */
+<span class="fc" id="L53">    protected boolean abilityUsed = false;</span>
+    /**
+     * Event logger for logging events
+     */
+<span class="fc" id="L57">    private Logger logger = LoggerFactory.getLogger(Slingshot.class);</span>
+
+
+    /**
+     * Constructs a bird with a specific ability strategy.
+     *
+     * @param x        initial x-coordinate
+     * @param y        initial y-coordinate
+     * @param width    width of the bird
+     * @param height   height of the bird
+     * @param mass     mass used in physics calculations
+     * @param level    the level the bird belongs to
+     * @param strategy the ability strategy assigned to the bird
+     */
+    public Bird(double x, double y, double width, double height, double mass, Level level, AbilityStrategy strategy) {
+<span class="fc" id="L72">        super(x, y, width, height, mass);</span>
+<span class="fc" id="L73">        this.strategy = strategy;</span>
+<span class="fc" id="L74">        this.currentLevel = level;</span>
+<span class="fc" id="L75">    }</span>
+
+
+    /**
+     * Constructs a bird without a special ability.
+     *
+     * @param x      initial x-coordinate
+     * @param y      initial y-coordinate
+     * @param width  width of the bird
+     * @param height height of the bird
+     * @param mass   mass used in physics calculations
+     * @param level  the level the bird belongs to
+     */
+
+    public Bird(double x, double y, double width, double height, double mass, Level level) {
+<span class="fc" id="L90">        this(x, y, width, height, mass, level, null);</span>
+<span class="fc" id="L91">    }</span>
+
+
+    public double getVelocityX() {
+<span class="fc" id="L95">        return this.velocityX;</span>
+    }
+
+    public double getVelocityY() {
+<span class="fc" id="L99">        return this.velocityY;</span>
+    }
+
+
+    public boolean getIsLaunched() {
+<span class="fc" id="L104">        return this.isLaunched;</span>
+    }
+
+    public void setVelocityX(double velocityX) {
+<span class="fc" id="L108">        this.velocityX = velocityX;</span>
+<span class="fc" id="L109">    }</span>
+
+    public void setVelocityY(double velocityY) {
+<span class="fc" id="L112">        this.velocityY = velocityY;</span>
+<span class="fc" id="L113">    }</span>
+
+    /**
+     * Marks the bird as launched.
+     */
+    public void launch() {
+<span class="fc" id="L119">        this.isLaunched = true;</span>
+<span class="fc" id="L120">    }</span>
+
+    /**
+     * @return true if the bird can be launched
+     */
+    public boolean canBeLaunched() {
+<span class="fc" id="L126">        return canBeLaunched;</span>
+    }
+
+    public void setCanBeLaunched(boolean canBeLaunched) {
+<span class="fc" id="L130">        this.canBeLaunched = canBeLaunched;</span>
+<span class="fc" id="L131">    }</span>
+
+    public boolean getAbilityUse() {
+<span class="fc" id="L134">        return this.abilityUsed;</span>
+    }
+
+    public void setAbilityUse() {
+<span class="fc" id="L138">        this.abilityUsed = true;</span>
+<span class="fc" id="L139">    }</span>
+
+    public Level getCurrentLevel() {
+<span class="fc" id="L142">        return this.currentLevel;</span>
+    }
+
+    public AbilityStrategy getStrategy() {
+<span class="fc" id="L146">        return this.strategy;</span>
+    }
+
+    /**
+     * Executes the bird's special ability.
+     * &lt;p&gt;
+     * The ability can only be used once and only if a strategy is assigned.
+     */
+    public void useAbility() {
+<span class="pc bpc" id="L155" title="2 of 4 branches missed.">        if (!getAbilityUse() &amp;&amp; getStrategy() != null) {</span>
+<span class="fc" id="L156">            getStrategy().useAbility(this);</span>
+<span class="fc" id="L157">            logger.debug(&quot;Ability used&quot;);</span>
+
+        }
+<span class="fc" id="L160">    }</span>
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.11.202310140853</span></div></body></html>

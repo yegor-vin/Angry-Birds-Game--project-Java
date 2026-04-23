@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="ru"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>SplitStrategy.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">my-existing-project</a> &gt; <a href="index.source.html" class="el_package">abilityStrategy</a> &gt; <span class="el_source">SplitStrategy.java</span></div><h1>SplitStrategy.java</h1><pre class="source lang-java linenums">package abilityStrategy;
+
+import abilityStrategy.AbilityStrategy;
+import objects.Bird;
+import objects.Blue;
+
+/**
+ * Concrete implementation of {@link AbilityStrategy} that provides
+ * a splitting ability for a bird.
+ *
+ * When activated, the original bird creates two additional birds that
+ * diverge vertically, allowing the player to hit multiple targets or
+ * increase the area of impact.
+ *
+ * The spawned birds inherit the original bird's position and horizontal
+ * velocity, but their vertical velocities are adjusted to create
+ * separation.
+ */
+<span class="fc" id="L19">public class SplitStrategy implements AbilityStrategy {</span>
+
+    /**
+     * Implements useAbility method. Executes the split ability.
+     * This method:
+     * - Marks the ability as used
+     * - Creates two new birds at the current position
+     * - Assigns them modified velocities (upward and downward)
+     * - Adds them to the current level
+     *
+     * @param bird the bird triggering the split ability
+     */
+    @Override
+    public void useAbility(Bird bird) {
+<span class="fc" id="L33">        bird.setAbilityUse();</span>
+
+
+<span class="fc" id="L36">        Bird upperBird = new Blue(bird.getX(), bird.getY(), 60.0, 60.0, 1, this, bird.getCurrentLevel());</span>
+<span class="fc" id="L37">        upperBird.setAbilityUse();</span>
+
+<span class="fc" id="L39">        Bird lowerBird = new Blue(bird.getX(), bird.getY(), 60.0, 60.0, 1, this, bird.getCurrentLevel());</span>
+<span class="fc" id="L40">        lowerBird.setAbilityUse();</span>
+
+<span class="fc" id="L42">        upperBird.launch();</span>
+<span class="fc" id="L43">        lowerBird.launch();</span>
+
+<span class="fc" id="L45">        upperBird.setCanBeLaunched(false);</span>
+<span class="fc" id="L46">        lowerBird.setCanBeLaunched(false);</span>
+
+<span class="fc" id="L48">        upperBird.setVelocityX(bird.getVelocityX());</span>
+<span class="fc" id="L49">        upperBird.setVelocityY(bird.getVelocityY() - 80);</span>
+
+<span class="fc" id="L51">        lowerBird.setVelocityX(bird.getVelocityX());</span>
+<span class="fc" id="L52">        lowerBird.setVelocityY(bird.getVelocityY() + 80);</span>
+
+<span class="fc" id="L54">        bird.getCurrentLevel().addBird(upperBird);</span>
+<span class="fc" id="L55">        bird.getCurrentLevel().addBird(lowerBird);</span>
+
+<span class="fc" id="L57">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.11.202310140853</span></div></body></html>

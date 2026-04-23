@@ -1,8 +1,10 @@
 package tests;
 
 import Exceptions.IllegalLevelParameterException;
+import javafx.application.Platform;
 import levels.Level1;
 import objects.Pig;
+import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.Test;
 import objects.Bird;
 
@@ -105,4 +107,8 @@ class LevelTest {
 
     }
 
+    @AfterAll
+    static void tearDown() {
+        Platform.exit();
+    }
 }
