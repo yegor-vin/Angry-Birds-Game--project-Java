@@ -53,6 +53,10 @@ public abstract class GameObject {
         this.mass = mass;
     }
 
+    public GameObject(double x, double y, double width, double height) {
+        this(x, y, width, height, 0);
+    }
+
     public double getX() {
         return this.x;
     }

@@ -348,7 +348,7 @@ public class Game extends Application {
     /**
      * Updates game logic, including physics and win/lose conditions, setting next bird in slingshot if launched bird is stopped.
      */
-    public void update() {
+    private void update() {
         currentLevel.update(physicsEngine);
 
         if (currentScreen instanceof GameScreen) {

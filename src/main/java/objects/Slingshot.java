@@ -16,15 +16,7 @@ import org.slf4j.LoggerFactory;
  * It also provides a visual trajectory preview while dragging, based on
  * projectile motion equations.
  */
-public class Slingshot {
-    /**
-     * Center X-coordinate of the slingshot
-     */
-    private double centerX;
-    /**
-     * Center Y-coordinate of the slingshot
-     */
-    private double centerY;
+public class Slingshot extends GameObject {
     /**
      * Maximum distance that bird can be dragged
      */
@@ -41,14 +33,6 @@ public class Slingshot {
      * Image used to render the slingshot
      */
     private Image image;
-    /**
-     * Width of the slingshot
-     */
-    private double width;
-    /**
-     * Height of the slingshot
-     */
-    private double height;
     /**
      * Vertical offset of the elastic band
      */
@@ -92,10 +76,7 @@ public class Slingshot {
      * @param height height of the slingshot
      */
     public Slingshot(double x, double y, double width, double height) {
-        this.centerX = x;
-        this.centerY = y;
-        this.width = width;
-        this.height = height;
+        super(x, y, width, height);
         this.maxDistance = width;
 
         image = new Image(getClass().getResourceAsStream("/images/slingshot.png"));
@@ -108,8 +89,8 @@ public class Slingshot {
      */
     public void setBird(Bird bird) {
         this.loadedBird = bird;
-        restX = this.centerX - this.bandOffsetX;
-        restY = this.centerY - this.bandOffsetY;
+        restX = getX() - this.bandOffsetX;
+        restY = getY() - this.bandOffsetY;
         if (loadedBird != null) {
             bird.setX(restX);
             bird.setY(restY);
@@ -198,9 +179,10 @@ public class Slingshot {
      *
      * @param g the graphics context used for drawing
      */
+    @Override
     public void draw(GraphicsContext g) {
-        g.drawImage(image, centerX - width / 2,
-                centerY - height, width, height);
+        g.drawImage(image, getX() - getWidth() / 2,
+                getY() - getHeight(), getWidth(), getHeight());
 
         if (isDragged && loadedBird != null) {
             double simX = loadedBird.getX() + loadedBird.getWidth() / 2;
@@ -227,8 +209,8 @@ public class Slingshot {
             g.setLineWidth(10);
 
 
-            g.strokeLine(centerX - 20, centerY - height + 30, loadedBird.getX() + loadedBird.getWidth() / 2, loadedBird.getY() + loadedBird.getHeight() / 2);
-            g.strokeLine(centerX + 20, centerY - height + 30, loadedBird.getX() + loadedBird.getWidth() / 2, loadedBird.getY() + loadedBird.getHeight() / 2);
+            g.strokeLine(getX() - 20, getY() + - getHeight() + 30, loadedBird.getX() + loadedBird.getWidth() / 2, loadedBird.getY() + loadedBird.getHeight() / 2);
+            g.strokeLine(getX() + 20, getY() - getHeight() + 30, loadedBird.getX() + loadedBird.getWidth() / 2, loadedBird.getY() + loadedBird.getHeight() / 2);
         }
     }
 }
