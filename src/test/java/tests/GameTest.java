@@ -22,7 +22,6 @@ public class GameTest {
         try {
             Platform.startup(latch::countDown);
         } catch (IllegalStateException e) {
-            // Platform already started
             latch.countDown();
         }
         latch.await();

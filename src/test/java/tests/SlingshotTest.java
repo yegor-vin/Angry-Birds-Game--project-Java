@@ -34,9 +34,7 @@ public class SlingshotTest {
 
     @BeforeEach
     void setUp() {
-        // Initialize slingshot at (500, 500) with width 100, height 100
         slingshot = new Slingshot(500, 500, 100, 100);
-        // We can use a real Red bird since Platform is initialized
         bird = new Red(0, 0, 50, 50, 1.0, null);
     }
 

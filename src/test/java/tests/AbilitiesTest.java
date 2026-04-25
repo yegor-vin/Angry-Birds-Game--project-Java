@@ -54,10 +54,10 @@ public class AbilitiesTest {
     void testSplitAbility() {
         bird = new Blue(400, 500, 60, 60, 2, new SplitStrategy(), level);
         level.getBirds().add(bird);
-        
+
         bird.useAbility();
         level.update(new PhysicsEngine());
-        
+
         assertEquals(3, level.getBirds().size());
     }
 
@@ -66,20 +66,15 @@ public class AbilitiesTest {
         bird = new Chuck(100, 100, 60, 60, 2, new SpeedStrategy(), level);
         bird.setVelocityY(100);
         bird.setVelocityX(100);
-        
+
         bird.useAbility();
-        
+
         assertEquals(200, bird.getVelocityY());
         assertEquals(200, bird.getVelocityX());
     }
 
     @Test
     void testExplodeAbility() {
-
-        ExplodeStrategy explodeStrategy = new ExplodeStrategy();
-        bird = new Bomb(100, 100, 60, 60, 2, explodeStrategy, level);
-        bird.setVelocityX(100);
-        bird.setVelocityY(100);
 
 
         when(mockPigInRange.getX()).thenReturn(140.0);
@@ -102,8 +97,8 @@ public class AbilitiesTest {
         Level spyLevel = spy(level);
         doReturn(Arrays.asList(mockPigInRange, mockPigOutOfRange)).when(spyLevel).getPigs();
         doReturn(Arrays.asList(mockObstacleInRange)).when(spyLevel).getObstacles();
-        
-        Bird testBird = new Bomb(100, 100, 60, 60, 2, explodeStrategy, spyLevel);
+
+        Bird testBird = new Bomb(100, 100, 60, 60, 2, new ExplodeStrategy(), spyLevel);
         testBird.setVelocityX(100);
         testBird.setVelocityY(100);
 
@@ -114,11 +109,11 @@ public class AbilitiesTest {
         verify(mockPigInRange).takeDamage(anyDouble());
         verify(mockPigOutOfRange, never()).takeDamage(anyDouble());
         verify(mockObstacleInRange).takeDamage(anyDouble());
-        
+
 
         assertEquals(30.0, testBird.getVelocityX(), 0.01);
         assertEquals(30.0, testBird.getVelocityY(), 0.01);
-        
+
         verify(spyLevel).addExplosion(eq(130.0), eq(130.0), eq(200.0));
         assertTrue(testBird.getAbilityUse());
     }

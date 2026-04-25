@@ -52,7 +52,14 @@ public abstract class GameObject {
         this.height = height;
         this.mass = mass;
     }
-
+    /**
+     * Constructs a game object with specified position, size, without mass.
+     *
+     * @param x      initial x-coordinate
+     * @param y      initial y-coordinate
+     * @param width  width of the object
+     * @param height height of the object
+     */
     public GameObject(double x, double y, double width, double height) {
         this(x, y, width, height, 0);
     }

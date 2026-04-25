@@ -25,9 +25,9 @@ public class InputHandler {
 <span class="fc" id="L25">    public InputHandler(Canvas canvas, Game game) {</span>
 <span class="fc" id="L26">        this.game = game;</span>
 
-<span class="fc" id="L28">        canvas.setOnMousePressed(this::mousePressed);</span>
-<span class="fc" id="L29">        canvas.setOnMouseDragged(this::mouseDragged);</span>
-<span class="fc" id="L30">        canvas.setOnMouseReleased(this::mouseReleased);</span>
+<span class="pc" id="L28">        canvas.setOnMousePressed(e -&gt; this.mousePressed(e));</span>
+<span class="pc" id="L29">        canvas.setOnMouseDragged(e -&gt; this.mouseDragged(e));</span>
+<span class="pc" id="L30">        canvas.setOnMouseReleased(e -&gt; this.mouseReleased(e));</span>
 <span class="fc" id="L31">    }</span>
 
 

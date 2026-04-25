@@ -25,9 +25,9 @@ public class InputHandler {
     public InputHandler(Canvas canvas, Game game) {
         this.game = game;
 
-        canvas.setOnMousePressed(this::mousePressed);
-        canvas.setOnMouseDragged(this::mouseDragged);
-        canvas.setOnMouseReleased(this::mouseReleased);
+        canvas.setOnMousePressed(e -> this.mousePressed(e));
+        canvas.setOnMouseDragged(e -> this.mouseDragged(e));
+        canvas.setOnMouseReleased(e -> this.mouseReleased(e));
     }
 
 

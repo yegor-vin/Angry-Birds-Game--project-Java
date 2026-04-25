@@ -75,10 +75,9 @@ public class Obstacle extends GameObject {
 
     /**
      * Renders the obstacle based on its type.
-     * <p>
+     *
      * Each type is drawn with a distinct color to visually differentiate
      * material properties.
-     * </p>
      *
      * @param g the graphics context used for drawing
      */

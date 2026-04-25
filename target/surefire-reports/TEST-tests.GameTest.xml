@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report-3.0.xsd" version="3.0" name="tests.GameTest" time="12.842" tests="9" errors="0" skipped="0" failures="0">
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report-3.0.xsd" version="3.0" name="tests.GameTest" time="10.371" tests="9" errors="0" skipped="0" failures="0">
   <properties>
     <property name="java.specification.version" value="21"/>
     <property name="javafx.runtime.version" value="21.0.10+2"/>
@@ -18,7 +18,7 @@
     <property name="sun.java.launcher" value="SUN_STANDARD"/>
     <property name="user.country" value="RU"/>
     <property name="sun.boot.library.path" value="C:\Program Files\Eclipse Adoptium\jdk-21.0.10.7-hotspot\bin"/>
-    <property name="sun.java.command" value="C:\Users\Vitaliy\AppData\Local\Temp\surefire520271666118145777\surefirebooter-20260423234311407_3.jar C:\Users\Vitaliy\AppData\Local\Temp\surefire520271666118145777 2026-04-23T23-43-11_266-jvmRun1 surefire-20260423234311407_1tmp surefire_0-20260423234311407_2tmp"/>
+    <property name="sun.java.command" value="C:\Users\Vitaliy\AppData\Local\Temp\surefire5327445949681833339\surefirebooter-20260425183819787_3.jar C:\Users\Vitaliy\AppData\Local\Temp\surefire5327445949681833339 2026-04-25T18-38-19_645-jvmRun1 surefire-20260425183819787_1tmp surefire_0-20260425183819787_2tmp"/>
     <property name="jdk.debug" value="release"/>
     <property name="surefire.test.class.path" value="D:\Informatics\OOP\Project Angry Birds\Angry Birds game\target\test-classes;D:\Informatics\OOP\Project Angry Birds\Angry Birds game\target\classes;C:\Users\Vitaliy\.m2\repository\org\openjfx\javafx-controls\21.0.10\javafx-controls-21.0.10.jar;C:\Users\Vitaliy\.m2\repository\org\openjfx\javafx-controls\21.0.10\javafx-controls-21.0.10-win.jar;C:\Users\Vitaliy\.m2\repository\org\openjfx\javafx-graphics\21.0.10\javafx-graphics-21.0.10.jar;C:\Users\Vitaliy\.m2\repository\org\openjfx\javafx-graphics\21.0.10\javafx-graphics-21.0.10-win.jar;C:\Users\Vitaliy\.m2\repository\org\openjfx\javafx-base\21.0.10\javafx-base-21.0.10.jar;C:\Users\Vitaliy\.m2\repository\org\openjfx\javafx-base\21.0.10\javafx-base-21.0.10-win.jar;C:\Users\Vitaliy\.m2\repository\org\junit\jupiter\junit-jupiter\5.11.0\junit-jupiter-5.11.0.jar;C:\Users\Vitaliy\.m2\repository\org\junit\jupiter\junit-jupiter-api\5.11.0\junit-jupiter-api-5.11.0.jar;C:\Users\Vitaliy\.m2\repository\org\opentest4j\opentest4j\1.3.0\opentest4j-1.3.0.jar;C:\Users\Vitaliy\.m2\repository\org\junit\platform\junit-platform-commons\1.11.0\junit-platform-commons-1.11.0.jar;C:\Users\Vitaliy\.m2\repository\org\apiguardian\apiguardian-api\1.1.2\apiguardian-api-1.1.2.jar;C:\Users\Vitaliy\.m2\repository\org\junit\jupiter\junit-jupiter-params\5.11.0\junit-jupiter-params-5.11.0.jar;C:\Users\Vitaliy\.m2\repository\org\junit\jupiter\junit-jupiter-engine\5.11.0\junit-jupiter-engine-5.11.0.jar;C:\Users\Vitaliy\.m2\repository\org\junit\platform\junit-platform-engine\1.11.0\junit-platform-engine-1.11.0.jar;C:\Users\Vitaliy\.m2\repository\org\mockito\mockito-core\5.14.2\mockito-core-5.14.2.jar;C:\Users\Vitaliy\.m2\repository\net\bytebuddy\byte-buddy\1.15.4\byte-buddy-1.15.4.jar;C:\Users\Vitaliy\.m2\repository\net\bytebuddy\byte-buddy-agent\1.15.4\byte-buddy-agent-1.15.4.jar;C:\Users\Vitaliy\.m2\repository\org\objenesis\objenesis\3.3\objenesis-3.3.jar;C:\Users\Vitaliy\.m2\repository\org\slf4j\slf4j-api\2.0.12\slf4j-api-2.0.12.jar;C:\Users\Vitaliy\.m2\repository\ch\qos\logback\logback-classic\1.4.14\logback-classic-1.4.14.jar;C:\Users\Vitaliy\.m2\repository\ch\qos\logback\logback-core\1.4.14\logback-core-1.4.14.jar;"/>
     <property name="sun.cpu.endian" value="little"/>
@@ -33,7 +33,7 @@
     <property name="line.separator" value="&#10;"/>
     <property name="java.vm.specification.vendor" value="Oracle Corporation"/>
     <property name="java.specification.name" value="Java Platform API Specification"/>
-    <property name="surefire.real.class.path" value="C:\Users\Vitaliy\AppData\Local\Temp\surefire520271666118145777\surefirebooter-20260423234311407_3.jar"/>
+    <property name="surefire.real.class.path" value="C:\Users\Vitaliy\AppData\Local\Temp\surefire5327445949681833339\surefirebooter-20260425183819787_3.jar"/>
     <property name="user.script" value=""/>
     <property name="sun.management.compiler" value="HotSpot 64-Bit Tiered Compilers"/>
     <property name="java.runtime.version" value="21.0.10+7-LTS"/>
@@ -54,7 +54,7 @@
     <property name="java.vm.specification.name" value="Java Virtual Machine Specification"/>
     <property name="sun.os.patch.level" value=""/>
     <property name="native.encoding" value="Cp1251"/>
-    <property name="java.library.path" value="C:\Program Files\Eclipse Adoptium\jdk-21.0.10.7-hotspot\bin;C:\WINDOWS\Sun\Java\bin;C:\WINDOWS\system32;C:\WINDOWS;C:\Program Files\Eclipse Adoptium\jdk-21.0.10.7-hotspot\bin;C:\Program Files\Amazon Corretto\jdk11.0.29_7\bin;C:\ProgramData\Oracle\Java\javapath;C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Windows\System32\OpenSSH\;C:\Program Files\NVIDIA Corporation\NVIDIA NvDLISR;C:\Program Files (x86)\NVIDIA Corporation\PhysX\Common;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\Program Files\Git\cmd;C:\Users\Vitaliy\AppData\Roaming\nvm;C:\Program Files\nodejs;C:\Program Files\Eclipse Adoptium\jdk-21.0.10.7-hotspot\bin;C:\Users\Vitaliy\AppData\Local\Programs\Python\Python39\Scripts\;C:\Users\Vitaliy\AppData\Local\Programs\Python\Python39\;C:\Users\Vitaliy\AppData\Local\Programs\Python\Python310\Scripts\;C:\Users\Vitaliy\AppData\Local\Programs\Python\Python310\;C:\Users\Vitaliy\AppData\Local\Microsoft\WindowsApps;C:\Users\Vitaliy\AppData\Local\Programs\Microsoft VS Code\bin;C:\Users\Vitaliy\AppData\Roaming\nvm;C:\Program Files\nodejs;C:\MinGW\bin;C:\Users\Vitaliy\MikTex\miktex\bin\x64\;D:\Информатика\MikTex\miktex\bin\x64\;C:\Program Files\Maven\apache-maven-3.9.15-bin\apache-maven-3.9.15\bin;;."/>
+    <property name="java.library.path" value="C:\Program Files\Eclipse Adoptium\jdk-21.0.10.7-hotspot\bin;C:\WINDOWS\Sun\Java\bin;C:\WINDOWS\system32;C:\WINDOWS;C:\Program Files\Eclipse Adoptium\jdk-21.0.10.7-hotspot\bin;C:\Program Files\Amazon Corretto\jdk11.0.29_7\bin;C:\ProgramData\Oracle\Java\javapath;C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Windows\System32\OpenSSH\;C:\Program Files\NVIDIA Corporation\NVIDIA NvDLISR;C:\Program Files (x86)\NVIDIA Corporation\PhysX\Common;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\Program Files\Git\cmd;C:\Users\Vitaliy\AppData\Roaming\nvm;C:\Program Files\nodejs;C:\Program Files\Eclipse Adoptium\jdk-21.0.10.7-hotspot\bin;C:\Users\Vitaliy\AppData\Local\Programs\Python\Python39\Scripts\;C:\Users\Vitaliy\AppData\Local\Programs\Python\Python39\;C:\Users\Vitaliy\AppData\Local\Programs\Python\Python310\Scripts\;C:\Users\Vitaliy\AppData\Local\Programs\Python\Python310\;C:\Users\Vitaliy\AppData\Local\Microsoft\WindowsApps;C:\Users\Vitaliy\AppData\Local\Programs\Microsoft VS Code\bin;C:\Users\Vitaliy\AppData\Roaming\nvm;C:\Program Files\nodejs;C:\MinGW\bin;C:\Users\Vitaliy\MikTex\miktex\bin\x64\;D:\Informatics\MikTex\miktex\bin\x64;C:\Program Files\Maven\apache-maven-3.9.15-bin\apache-maven-3.9.15\bin;;."/>
     <property name="java.vm.info" value="mixed mode, sharing"/>
     <property name="stderr.encoding" value="Cp1251"/>
     <property name="java.vendor" value="Eclipse Adoptium"/>
@@ -63,46 +63,46 @@
     <property name="java.class.version" value="65.0"/>
     <property name="jacoco-agent.destfile" value="D:\Informatics\OOP\Project Angry Birds\Angry Birds game\target/jacoco.exec"/>
   </properties>
-  <testcase name="testExitLevel" classname="tests.GameTest" time="2.318">
-    <system-out><![CDATA[23:43:16.425 [JavaFX Application Thread] INFO gameEngine.Game -- Game launched successfully!
-23:43:16.709 [JavaFX Application Thread] DEBUG gameEngine.Game -- Menu screen displayed
-23:43:17.806 [JavaFX Application Thread] INFO gameEngine.Game -- Level 1 started and displayed
-23:43:17.814 [JavaFX Application Thread] DEBUG gameEngine.Game -- Level selection screen displayed
-23:43:17.814 [JavaFX Application Thread] INFO gameEngine.Game -- Level exited
+  <testcase name="testExitLevel" classname="tests.GameTest" time="2.389">
+    <system-out><![CDATA[18:38:24.894 [JavaFX Application Thread] INFO gameEngine.Game -- Game launched successfully!
+18:38:25.142 [JavaFX Application Thread] DEBUG gameEngine.Game -- Menu screen displayed
+18:38:26.265 [JavaFX Application Thread] INFO gameEngine.Game -- Level 1 started and displayed
+18:38:26.271 [JavaFX Application Thread] DEBUG gameEngine.Game -- Level selection screen displayed
+18:38:26.271 [JavaFX Application Thread] INFO gameEngine.Game -- Level exited
 ]]></system-out>
   </testcase>
-  <testcase name="testStartNextLevelProgression" classname="tests.GameTest" time="1.955">
-    <system-out><![CDATA[23:43:18.169 [JavaFX Application Thread] INFO gameEngine.Game -- Game launched successfully!
-23:43:18.184 [JavaFX Application Thread] DEBUG gameEngine.Game -- Menu screen displayed
-23:43:18.641 [JavaFX Application Thread] INFO gameEngine.Game -- Level 1 started and displayed
-23:43:18.890 [JavaFX Application Thread] INFO gameEngine.Game -- Level 2 started and displayed
-23:43:19.264 [JavaFX Application Thread] INFO gameEngine.Game -- Level 3 started and displayed
-23:43:19.517 [JavaFX Application Thread] INFO gameEngine.Game -- Level 4 started and displayed
-23:43:19.773 [JavaFX Application Thread] INFO gameEngine.Game -- Level 5 started and displayed
+  <testcase name="testStartNextLevelProgression" classname="tests.GameTest" time="1.501">
+    <system-out><![CDATA[18:38:26.568 [JavaFX Application Thread] INFO gameEngine.Game -- Game launched successfully!
+18:38:26.580 [JavaFX Application Thread] DEBUG gameEngine.Game -- Menu screen displayed
+18:38:26.947 [JavaFX Application Thread] INFO gameEngine.Game -- Level 1 started and displayed
+18:38:27.137 [JavaFX Application Thread] INFO gameEngine.Game -- Level 2 started and displayed
+18:38:27.399 [JavaFX Application Thread] INFO gameEngine.Game -- Level 3 started and displayed
+18:38:27.580 [JavaFX Application Thread] INFO gameEngine.Game -- Level 4 started and displayed
+18:38:27.776 [JavaFX Application Thread] INFO gameEngine.Game -- Level 5 started and displayed
 ]]></system-out>
   </testcase>
-  <testcase name="testScreenTransitionsDoNotThrow" classname="tests.GameTest" time="0.583">
-    <system-out><![CDATA[23:43:20.134 [JavaFX Application Thread] INFO gameEngine.Game -- Game launched successfully!
-23:43:20.149 [JavaFX Application Thread] DEBUG gameEngine.Game -- Menu screen displayed
-23:43:20.348 [JavaFX Application Thread] DEBUG gameEngine.Game -- Menu screen displayed
-23:43:20.350 [JavaFX Application Thread] DEBUG gameEngine.Game -- Level selection screen displayed
+  <testcase name="testScreenTransitionsDoNotThrow" classname="tests.GameTest" time="0.426">
+    <system-out><![CDATA[18:38:28.027 [JavaFX Application Thread] INFO gameEngine.Game -- Game launched successfully!
+18:38:28.037 [JavaFX Application Thread] DEBUG gameEngine.Game -- Menu screen displayed
+18:38:28.192 [JavaFX Application Thread] DEBUG gameEngine.Game -- Menu screen displayed
+18:38:28.196 [JavaFX Application Thread] DEBUG gameEngine.Game -- Level selection screen displayed
 ]]></system-out>
-    <system-err><![CDATA[Exception in thread "JavaFX Application Thread" ]]></system-err>
+    <system-err><![CDATA[Exception in thread "JavaFX Application Thread" org.opentest4j.AssertionFailedError: Unexpected exception thrown: java.lang.NullPointerException: Cannot invoke "levels.Level.getScore()" because the return value of "gameEngine.Game.getCurrentLevel()" is null
+]]></system-err>
   </testcase>
-  <testcase name="testRestartLevel" classname="tests.GameTest" time="0.969">
-    <system-out><![CDATA[23:43:20.678 [JavaFX Application Thread] INFO gameEngine.Game -- Game launched successfully!
-23:43:20.693 [JavaFX Application Thread] DEBUG gameEngine.Game -- Menu screen displayed
-23:43:21.130 [JavaFX Application Thread] INFO gameEngine.Game -- Level 2 started and displayed
-23:43:21.327 [JavaFX Application Thread] INFO gameEngine.Game -- Level 2 started and displayed
+  <testcase name="testRestartLevel" classname="tests.GameTest" time="0.84">
+    <system-out><![CDATA[18:38:28.509 [JavaFX Application Thread] INFO gameEngine.Game -- Game launched successfully!
+18:38:28.520 [JavaFX Application Thread] DEBUG gameEngine.Game -- Menu screen displayed
+18:38:28.868 [JavaFX Application Thread] INFO gameEngine.Game -- Level 2 started and displayed
+18:38:29.042 [JavaFX Application Thread] INFO gameEngine.Game -- Level 2 started and displayed
 ]]></system-out>
-    <system-err><![CDATA[org.opentest4j.AssertionFailedError: Unexpected exception thrown: java.lang.NullPointerException: Cannot invoke "levels.Level.getScore()" because the return value of "gameEngine.Game.getCurrentLevel()" is null
-	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:152)
+    <system-err><![CDATA[	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:152)
 	at org.junit.jupiter.api.AssertDoesNotThrow.createAssertionFailedError(AssertDoesNotThrow.java:84)
 	at org.junit.jupiter.api.AssertDoesNotThrow.assertDoesNotThrow(AssertDoesNotThrow.java:53)
 	at org.junit.jupiter.api.AssertDoesNotThrow.assertDoesNotThrow(AssertDoesNotThrow.java:36)
 	at org.junit.jupiter.api.Assertions.assertDoesNotThrow(Assertions.java:3199)
-	at tests.GameTest.lambda$testScreenTransitionsDoNotThrow$13(GameTest.java:138)
-	at tests.GameTest.lambda$runOnFxThread$14(GameTest.java:147)
+	at tests.GameTest.lambda$testScreenTransitionsDoNotThrow$13(GameTest.java:137)
+	at tests.GameTest.lambda$runOnFxThread$14(GameTest.java:146)
 	at com.sun.javafx.application.PlatformImpl.lambda$runLater$10(PlatformImpl.java:456)
 	at java.base/java.security.AccessController.doPrivileged(AccessController.java:400)
 	at com.sun.javafx.application.PlatformImpl.lambda$runLater$11(PlatformImpl.java:455)
@@ -113,39 +113,39 @@
 Caused by: java.lang.NullPointerException: Cannot invoke "levels.Level.getScore()" because the return value of "gameEngine.Game.getCurrentLevel()" is null
 	at gameInterface.WinScreen.<init>(WinScreen.java:77)
 	at gameEngine.Game.setWinScreen(Game.java:419)
-	at tests.GameTest.lambda$testScreenTransitionsDoNotThrow$11(GameTest.java:138)
+	at tests.GameTest.lambda$testScreenTransitionsDoNotThrow$11(GameTest.java:137)
 	at org.junit.jupiter.api.AssertDoesNotThrow.assertDoesNotThrow(AssertDoesNotThrow.java:49)
 	... 11 more
 ]]></system-err>
   </testcase>
-  <testcase name="testSetLevel1" classname="tests.GameTest" time="0.739">
-    <system-out><![CDATA[23:43:21.620 [JavaFX Application Thread] INFO gameEngine.Game -- Game launched successfully!
-23:43:21.633 [JavaFX Application Thread] DEBUG gameEngine.Game -- Menu screen displayed
-23:43:22.068 [JavaFX Application Thread] INFO gameEngine.Game -- Level 1 started and displayed
+  <testcase name="testSetLevel1" classname="tests.GameTest" time="0.652">
+    <system-out><![CDATA[18:38:29.289 [JavaFX Application Thread] INFO gameEngine.Game -- Game launched successfully!
+18:38:29.299 [JavaFX Application Thread] DEBUG gameEngine.Game -- Menu screen displayed
+18:38:29.695 [JavaFX Application Thread] INFO gameEngine.Game -- Level 1 started and displayed
 ]]></system-out>
   </testcase>
-  <testcase name="testSetLevel2" classname="tests.GameTest" time="0.98">
-    <system-out><![CDATA[23:43:22.473 [JavaFX Application Thread] INFO gameEngine.Game -- Game launched successfully!
-23:43:22.485 [JavaFX Application Thread] DEBUG gameEngine.Game -- Menu screen displayed
-23:43:23.049 [JavaFX Application Thread] INFO gameEngine.Game -- Level 2 started and displayed
+  <testcase name="testSetLevel2" classname="tests.GameTest" time="0.627">
+    <system-out><![CDATA[18:38:29.965 [JavaFX Application Thread] INFO gameEngine.Game -- Game launched successfully!
+18:38:29.975 [JavaFX Application Thread] DEBUG gameEngine.Game -- Menu screen displayed
+18:38:30.324 [JavaFX Application Thread] INFO gameEngine.Game -- Level 2 started and displayed
 ]]></system-out>
   </testcase>
-  <testcase name="testSetLevel3" classname="tests.GameTest" time="1.72">
-    <system-out><![CDATA[23:43:23.497 [JavaFX Application Thread] INFO gameEngine.Game -- Game launched successfully!
-23:43:23.517 [JavaFX Application Thread] DEBUG gameEngine.Game -- Menu screen displayed
-23:43:24.767 [JavaFX Application Thread] INFO gameEngine.Game -- Level 3 started and displayed
+  <testcase name="testSetLevel3" classname="tests.GameTest" time="1.362">
+    <system-out><![CDATA[18:38:30.826 [JavaFX Application Thread] INFO gameEngine.Game -- Game launched successfully!
+18:38:30.842 [JavaFX Application Thread] DEBUG gameEngine.Game -- Menu screen displayed
+18:38:31.687 [JavaFX Application Thread] INFO gameEngine.Game -- Level 3 started and displayed
 ]]></system-out>
   </testcase>
-  <testcase name="testSetLevel4" classname="tests.GameTest" time="1.815">
-    <system-out><![CDATA[23:43:25.326 [JavaFX Application Thread] INFO gameEngine.Game -- Game launched successfully!
-23:43:25.348 [JavaFX Application Thread] DEBUG gameEngine.Game -- Menu screen displayed
-23:43:26.586 [JavaFX Application Thread] INFO gameEngine.Game -- Level 4 started and displayed
+  <testcase name="testSetLevel4" classname="tests.GameTest" time="1.146">
+    <system-out><![CDATA[18:38:32.060 [JavaFX Application Thread] INFO gameEngine.Game -- Game launched successfully!
+18:38:32.075 [JavaFX Application Thread] DEBUG gameEngine.Game -- Menu screen displayed
+18:38:32.833 [JavaFX Application Thread] INFO gameEngine.Game -- Level 4 started and displayed
 ]]></system-out>
   </testcase>
-  <testcase name="testSetLevel5" classname="tests.GameTest" time="1.744">
-    <system-out><![CDATA[23:43:27.148 [JavaFX Application Thread] INFO gameEngine.Game -- Game launched successfully!
-23:43:27.166 [JavaFX Application Thread] DEBUG gameEngine.Game -- Menu screen displayed
-23:43:28.333 [JavaFX Application Thread] INFO gameEngine.Game -- Level 5 started and displayed
+  <testcase name="testSetLevel5" classname="tests.GameTest" time="1.404">
+    <system-out><![CDATA[18:38:33.354 [JavaFX Application Thread] INFO gameEngine.Game -- Game launched successfully!
+18:38:33.408 [JavaFX Application Thread] DEBUG gameEngine.Game -- Menu screen displayed
+18:38:34.235 [JavaFX Application Thread] INFO gameEngine.Game -- Level 5 started and displayed
 ]]></system-out>
   </testcase>
 </testsuite>

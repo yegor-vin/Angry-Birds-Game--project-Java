@@ -75,34 +75,33 @@ public class Obstacle extends GameObject {
 
     /**
      * Renders the obstacle based on its type.
-     * &lt;p&gt;
+     *
      * Each type is drawn with a distinct color to visually differentiate
      * material properties.
-     * &lt;/p&gt;
      *
      * @param g the graphics context used for drawing
      */
     @Override
     public void draw(GraphicsContext g) {
-<span class="pc bpc" id="L87" title="1 of 4 branches missed.">        switch (getType()) {</span>
+<span class="pc bpc" id="L86" title="1 of 4 branches missed.">        switch (getType()) {</span>
             case &quot;Glass&quot;:
-<span class="fc" id="L89">                g.setFill(Color.LIGHTBLUE);</span>
-<span class="fc" id="L90">                break;</span>
+<span class="fc" id="L88">                g.setFill(Color.LIGHTBLUE);</span>
+<span class="fc" id="L89">                break;</span>
             case &quot;Wood&quot;:
-<span class="fc" id="L92">                g.setFill(Color.DARKORANGE);</span>
-<span class="fc" id="L93">                break;</span>
+<span class="fc" id="L91">                g.setFill(Color.DARKORANGE);</span>
+<span class="fc" id="L92">                break;</span>
             case &quot;Stone&quot;:
-<span class="fc" id="L95">                g.setFill(Color.GREY);</span>
+<span class="fc" id="L94">                g.setFill(Color.GREY);</span>
                 break;
         }
         
 
-<span class="fc" id="L100">        g.fillRect(getX(), getY(), getWidth(), getHeight());</span>
+<span class="fc" id="L99">        g.fillRect(getX(), getY(), getWidth(), getHeight());</span>
         
 
-<span class="fc" id="L103">        g.setStroke(Color.BLACK);</span>
-<span class="fc" id="L104">        g.setLineWidth(0.5);</span>
-<span class="fc" id="L105">        g.strokeRect(getX(), getY(), getWidth(), getHeight());</span>
-<span class="fc" id="L106">    }</span>
+<span class="fc" id="L102">        g.setStroke(Color.BLACK);</span>
+<span class="fc" id="L103">        g.setLineWidth(0.5);</span>
+<span class="fc" id="L104">        g.strokeRect(getX(), getY(), getWidth(), getHeight());</span>
+<span class="fc" id="L105">    }</span>
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.11.202310140853</span></div></body></html>

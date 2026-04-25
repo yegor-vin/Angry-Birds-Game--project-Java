@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report-3.0.xsd" version="3.0" name="tests.PigTest" time="0.391" tests="4" errors="0" skipped="0" failures="0">
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report-3.0.xsd" version="3.0" name="tests.PigTest" time="0.292" tests="4" errors="0" skipped="0" failures="0">
   <properties>
     <property name="java.specification.version" value="21"/>
     <property name="javafx.runtime.version" value="21.0.10+2"/>
@@ -18,7 +18,7 @@
     <property name="sun.java.launcher" value="SUN_STANDARD"/>
     <property name="user.country" value="RU"/>
     <property name="sun.boot.library.path" value="C:\Program Files\Eclipse Adoptium\jdk-21.0.10.7-hotspot\bin"/>
-    <property name="sun.java.command" value="C:\Users\Vitaliy\AppData\Local\Temp\surefire520271666118145777\surefirebooter-20260423234311407_3.jar C:\Users\Vitaliy\AppData\Local\Temp\surefire520271666118145777 2026-04-23T23-43-11_266-jvmRun1 surefire-20260423234311407_1tmp surefire_0-20260423234311407_2tmp"/>
+    <property name="sun.java.command" value="C:\Users\Vitaliy\AppData\Local\Temp\surefire5327445949681833339\surefirebooter-20260425183819787_3.jar C:\Users\Vitaliy\AppData\Local\Temp\surefire5327445949681833339 2026-04-25T18-38-19_645-jvmRun1 surefire-20260425183819787_1tmp surefire_0-20260425183819787_2tmp"/>
     <property name="jdk.debug" value="release"/>
     <property name="surefire.test.class.path" value="D:\Informatics\OOP\Project Angry Birds\Angry Birds game\target\test-classes;D:\Informatics\OOP\Project Angry Birds\Angry Birds game\target\classes;C:\Users\Vitaliy\.m2\repository\org\openjfx\javafx-controls\21.0.10\javafx-controls-21.0.10.jar;C:\Users\Vitaliy\.m2\repository\org\openjfx\javafx-controls\21.0.10\javafx-controls-21.0.10-win.jar;C:\Users\Vitaliy\.m2\repository\org\openjfx\javafx-graphics\21.0.10\javafx-graphics-21.0.10.jar;C:\Users\Vitaliy\.m2\repository\org\openjfx\javafx-graphics\21.0.10\javafx-graphics-21.0.10-win.jar;C:\Users\Vitaliy\.m2\repository\org\openjfx\javafx-base\21.0.10\javafx-base-21.0.10.jar;C:\Users\Vitaliy\.m2\repository\org\openjfx\javafx-base\21.0.10\javafx-base-21.0.10-win.jar;C:\Users\Vitaliy\.m2\repository\org\junit\jupiter\junit-jupiter\5.11.0\junit-jupiter-5.11.0.jar;C:\Users\Vitaliy\.m2\repository\org\junit\jupiter\junit-jupiter-api\5.11.0\junit-jupiter-api-5.11.0.jar;C:\Users\Vitaliy\.m2\repository\org\opentest4j\opentest4j\1.3.0\opentest4j-1.3.0.jar;C:\Users\Vitaliy\.m2\repository\org\junit\platform\junit-platform-commons\1.11.0\junit-platform-commons-1.11.0.jar;C:\Users\Vitaliy\.m2\repository\org\apiguardian\apiguardian-api\1.1.2\apiguardian-api-1.1.2.jar;C:\Users\Vitaliy\.m2\repository\org\junit\jupiter\junit-jupiter-params\5.11.0\junit-jupiter-params-5.11.0.jar;C:\Users\Vitaliy\.m2\repository\org\junit\jupiter\junit-jupiter-engine\5.11.0\junit-jupiter-engine-5.11.0.jar;C:\Users\Vitaliy\.m2\repository\org\junit\platform\junit-platform-engine\1.11.0\junit-platform-engine-1.11.0.jar;C:\Users\Vitaliy\.m2\repository\org\mockito\mockito-core\5.14.2\mockito-core-5.14.2.jar;C:\Users\Vitaliy\.m2\repository\net\bytebuddy\byte-buddy\1.15.4\byte-buddy-1.15.4.jar;C:\Users\Vitaliy\.m2\repository\net\bytebuddy\byte-buddy-agent\1.15.4\byte-buddy-agent-1.15.4.jar;C:\Users\Vitaliy\.m2\repository\org\objenesis\objenesis\3.3\objenesis-3.3.jar;C:\Users\Vitaliy\.m2\repository\org\slf4j\slf4j-api\2.0.12\slf4j-api-2.0.12.jar;C:\Users\Vitaliy\.m2\repository\ch\qos\logback\logback-classic\1.4.14\logback-classic-1.4.14.jar;C:\Users\Vitaliy\.m2\repository\ch\qos\logback\logback-core\1.4.14\logback-core-1.4.14.jar;"/>
     <property name="sun.cpu.endian" value="little"/>
@@ -33,7 +33,7 @@
     <property name="line.separator" value="&#10;"/>
     <property name="java.vm.specification.vendor" value="Oracle Corporation"/>
     <property name="java.specification.name" value="Java Platform API Specification"/>
-    <property name="surefire.real.class.path" value="C:\Users\Vitaliy\AppData\Local\Temp\surefire520271666118145777\surefirebooter-20260423234311407_3.jar"/>
+    <property name="surefire.real.class.path" value="C:\Users\Vitaliy\AppData\Local\Temp\surefire5327445949681833339\surefirebooter-20260425183819787_3.jar"/>
     <property name="user.script" value=""/>
     <property name="sun.management.compiler" value="HotSpot 64-Bit Tiered Compilers"/>
     <property name="java.runtime.version" value="21.0.10+7-LTS"/>
@@ -54,7 +54,7 @@
     <property name="java.vm.specification.name" value="Java Virtual Machine Specification"/>
     <property name="sun.os.patch.level" value=""/>
     <property name="native.encoding" value="Cp1251"/>
-    <property name="java.library.path" value="C:\Program Files\Eclipse Adoptium\jdk-21.0.10.7-hotspot\bin;C:\WINDOWS\Sun\Java\bin;C:\WINDOWS\system32;C:\WINDOWS;C:\Program Files\Eclipse Adoptium\jdk-21.0.10.7-hotspot\bin;C:\Program Files\Amazon Corretto\jdk11.0.29_7\bin;C:\ProgramData\Oracle\Java\javapath;C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Windows\System32\OpenSSH\;C:\Program Files\NVIDIA Corporation\NVIDIA NvDLISR;C:\Program Files (x86)\NVIDIA Corporation\PhysX\Common;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\Program Files\Git\cmd;C:\Users\Vitaliy\AppData\Roaming\nvm;C:\Program Files\nodejs;C:\Program Files\Eclipse Adoptium\jdk-21.0.10.7-hotspot\bin;C:\Users\Vitaliy\AppData\Local\Programs\Python\Python39\Scripts\;C:\Users\Vitaliy\AppData\Local\Programs\Python\Python39\;C:\Users\Vitaliy\AppData\Local\Programs\Python\Python310\Scripts\;C:\Users\Vitaliy\AppData\Local\Programs\Python\Python310\;C:\Users\Vitaliy\AppData\Local\Microsoft\WindowsApps;C:\Users\Vitaliy\AppData\Local\Programs\Microsoft VS Code\bin;C:\Users\Vitaliy\AppData\Roaming\nvm;C:\Program Files\nodejs;C:\MinGW\bin;C:\Users\Vitaliy\MikTex\miktex\bin\x64\;D:\Информатика\MikTex\miktex\bin\x64\;C:\Program Files\Maven\apache-maven-3.9.15-bin\apache-maven-3.9.15\bin;;."/>
+    <property name="java.library.path" value="C:\Program Files\Eclipse Adoptium\jdk-21.0.10.7-hotspot\bin;C:\WINDOWS\Sun\Java\bin;C:\WINDOWS\system32;C:\WINDOWS;C:\Program Files\Eclipse Adoptium\jdk-21.0.10.7-hotspot\bin;C:\Program Files\Amazon Corretto\jdk11.0.29_7\bin;C:\ProgramData\Oracle\Java\javapath;C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Windows\System32\OpenSSH\;C:\Program Files\NVIDIA Corporation\NVIDIA NvDLISR;C:\Program Files (x86)\NVIDIA Corporation\PhysX\Common;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\Program Files\Git\cmd;C:\Users\Vitaliy\AppData\Roaming\nvm;C:\Program Files\nodejs;C:\Program Files\Eclipse Adoptium\jdk-21.0.10.7-hotspot\bin;C:\Users\Vitaliy\AppData\Local\Programs\Python\Python39\Scripts\;C:\Users\Vitaliy\AppData\Local\Programs\Python\Python39\;C:\Users\Vitaliy\AppData\Local\Programs\Python\Python310\Scripts\;C:\Users\Vitaliy\AppData\Local\Programs\Python\Python310\;C:\Users\Vitaliy\AppData\Local\Microsoft\WindowsApps;C:\Users\Vitaliy\AppData\Local\Programs\Microsoft VS Code\bin;C:\Users\Vitaliy\AppData\Roaming\nvm;C:\Program Files\nodejs;C:\MinGW\bin;C:\Users\Vitaliy\MikTex\miktex\bin\x64\;D:\Informatics\MikTex\miktex\bin\x64;C:\Program Files\Maven\apache-maven-3.9.15-bin\apache-maven-3.9.15\bin;;."/>
     <property name="java.vm.info" value="mixed mode, sharing"/>
     <property name="stderr.encoding" value="Cp1251"/>
     <property name="java.vendor" value="Eclipse Adoptium"/>
@@ -63,8 +63,8 @@
     <property name="java.class.version" value="65.0"/>
     <property name="jacoco-agent.destfile" value="D:\Informatics\OOP\Project Angry Birds\Angry Birds game\target/jacoco.exec"/>
   </properties>
-  <testcase name="testIsDeadAfterExactDamage" classname="tests.PigTest" time="0.072"/>
-  <testcase name="testKingPigInitialization" classname="tests.PigTest" time="0.087"/>
-  <testcase name="testIsDeadAfterOverDamage" classname="tests.PigTest" time="0.073"/>
-  <testcase name="testTakeDamage" classname="tests.PigTest" time="0.153"/>
+  <testcase name="testIsDeadAfterExactDamage" classname="tests.PigTest" time="0.068"/>
+  <testcase name="testKingPigInitialization" classname="tests.PigTest" time="0.063"/>
+  <testcase name="testIsDeadAfterOverDamage" classname="tests.PigTest" time="0.108"/>
+  <testcase name="testTakeDamage" classname="tests.PigTest" time="0.05"/>
 </testsuite>

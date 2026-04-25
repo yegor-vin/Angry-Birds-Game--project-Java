@@ -27,7 +27,6 @@ public class PigTest {
 
     @BeforeEach
     void setUp() {
-        // Initialize a standard pig for each test
         pig = new Pig(100, 100, 50, 50, 1.0, false);
     }
 
@@ -37,7 +36,6 @@ public class PigTest {
         pig.takeDamage(50);
         assertFalse(pig.isDead());
 
-        // Take another 50 damage. Total 100.
         pig.takeDamage(50);
         assertFalse(pig.isDead());
     }
